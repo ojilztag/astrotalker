@@ -629,9 +629,22 @@ html{scroll-behavior:smooth}
  }
  .home-clone #consultation .shared-consultation-card h2,
  .home-clone #consultation .shared-consultation-intro,
- .home-clone #consultation .shared-consultation-form label,
- .home-clone #consultation .shared-consultation-note p{
+ .home-clone #consultation .shared-consultation-form label{
    color:#242424!important;
+ }
+ /* Keep the dark information panel readable on mobile and desktop. */
+ .home-clone #consultation .shared-consultation-note{
+   background:#1e293b!important;
+   border-left:5px solid #e6c44b!important;
+   color:#f8fafc!important;
+ }
+ .home-clone #consultation .shared-consultation-note p{
+   color:#f8fafc!important;
+   opacity:1!important;
+ }
+ .home-clone #consultation .shared-consultation-note strong{
+   color:#f6d76b!important;
+   font-weight:700!important;
  }
  .home-clone .home-section{
    width:calc(100% - 28px)!important;max-width:620px;
