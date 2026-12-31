@@ -121,7 +121,7 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
    const selected=[...wheel.querySelectorAll(".astro-picker-option")].find(button=>String(button.dataset.value)===String(state[key]));
    if(selected){
     const wheelRect=wheel.getBoundingClientRect(),itemRect=selected.getBoundingClientRect();
-    const target=wheel.scrollTop+(itemRect.top-wheelRect.top)-(wheel.clientHeight-selected.offsetHeight)/2;
+    const target=selected.offsetTop-(wheel.clientHeight-selected.offsetHeight)/2;
     wheel.scrollTop=Math.max(0,Math.min(wheel.scrollHeight-wheel.clientHeight,target));
    }
    let scrollTimer;
