@@ -14,10 +14,10 @@ menuButton?.addEventListener("click",()=>{const open=nav.classList.toggle("open"
 document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");menuButton?.setAttribute("aria-expanded","false");}));
 document.querySelector("#year")?.replaceChildren(String(new Date().getFullYear()));
 document.querySelectorAll(".shared-consultation-form").forEach(form=>form.addEventListener("submit",event=>{
- event.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);
+ event.preventDefault();const data=new FormData(form);const requiredNames=["name","gender","dob","birthTime","consultationType","district"];for(const key of requiredNames){const control=form.querySelector(`[name="${key}"]`);if(!control||!String(data.get(key)||"").trim()){control?.setCustomValidity("Please select or enter this detail.");control?.reportValidity();control?.addEventListener("input",()=>control.setCustomValidity(""),{once:true});control?.addEventListener("change",()=>control.setCustomValidity(""),{once:true});return;}control.setCustomValidity("");}if(!form.reportValidity())return;
  const district=(data.get("district")||"Not specified").trim();
  const birthPlace=(data.get("birthPlace")||"").trim();
- const fields=[["Name",data.get("name")],["Mobile",data.get("mobile")],["Gender",data.get("gender")],["Date of Birth",data.get("dob")],["Time of Birth",data.get("birthTime")||"Not provided"],["Consultation Type",data.get("consultationType")],["Birth District",district]];
+ const fields=[["Name",data.get("name")],...(String(data.get("mobile")||"").trim()?[["Mobile",String(data.get("mobile")).trim()]]:[]),["Gender",data.get("gender")],["Date of Birth",data.get("dob")],["Time of Birth",data.get("birthTime")],["Consultation Type",data.get("consultationType")],["Birth District",district]];
  if(district==="Not from Kerala"&&birthPlace)fields.push(["Birth Place",birthPlace]);
  const isHoroscope=String(data.get("consultationType")||"").toLowerCase().includes("horoscope");
  const heading=isHoroscope?"ASTRO TALKER — HOROSCOPE CONSULTATION REQUEST":"ASTRO TALKER — CONSULTATION REQUEST";
