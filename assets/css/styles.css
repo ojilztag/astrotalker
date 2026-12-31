@@ -1012,3 +1012,17 @@ html body.home-clone #consultation.shared-consultation .shared-consultation-note
  .astro-picker-columns::after{height:42px!important}
  .astro-picker-actions{gap:10px!important;margin-top:14px!important}
 }
+
+/* Clear independent selection chips: each selected value is visibly filled;
+   remove the shared outline that crossed the three columns. */
+.astro-picker-columns::after{display:none!important;content:none!important}
+.astro-picker-wheel .astro-picker-option.is-selected{
+ background:linear-gradient(180deg,#f8e7a0 0%,#edc943 100%)!important;
+ color:#172033!important;-webkit-text-fill-color:#172033!important;
+ border:2px solid #a77d08!important;border-radius:9px!important;
+ font-size:17px!important;font-weight:950!important;
+ box-shadow:0 2px 7px rgba(120,85,0,.20)!important;
+ margin:0 2px!important;width:calc(100% - 4px)!important;
+}
+.astro-picker-wheel .astro-picker-option{transition:background-color .12s ease,color .12s ease!important}
+.astro-picker-wheel .astro-picker-option:focus-visible{outline:2px solid #8b690b!important;outline-offset:-2px!important}
