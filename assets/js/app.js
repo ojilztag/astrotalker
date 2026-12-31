@@ -68,7 +68,7 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
 }));
 
 
-/* Inline date/time wheel pickers: panels expand directly below the selected field. */
+/* Inline date/time wheel pickers — exact row-centre snapping. */
 (()=>{
  const dob=document.getElementById("consultDob"),time=document.getElementById("consultBirthTime");
  const datePanel=document.getElementById("consultDatePicker"),timePanel=document.getElementById("consultTimePicker");
@@ -76,118 +76,88 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
  const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
  const pad=n=>String(n).padStart(2,"0");
  const now=()=>new Date();
- const state={day:1,month:1,year:now().getFullYear(),hour:12,minute:0,ampm:"AM"};
+ const state={day:now().getDate(),month:now().getMonth()+1,year:now().getFullYear(),hour:12,minute:0,ampm:"AM"};
  let activePanel=null;
  function daysInMonth(){return new Date(state.year,state.month,0).getDate();}
+ function clampDate(){
+  const current=now();
+  const maxMonth=state.year===current.getFullYear()?current.getMonth()+1:12;
+  state.month=Math.min(state.month,maxMonth);
+  state.day=Math.min(state.day,daysInMonth());
+  if(state.year===current.getFullYear()&&state.month===current.getMonth()+1)state.day=Math.min(state.day,current.getDate());
+ }
  function optionsFor(key){
-  if(key==="day")return Array.from({length:daysInMonth()},(_,i)=>i+1);
-  if(key==="month")return months.map((_,i)=>i+1);
+  if(key==="day"){clampDate();return Array.from({length:daysInMonth()},(_,i)=>i+1).filter(d=>state.year!==now().getFullYear()||state.month!==now().getMonth()+1||d<=now().getDate());}
+  if(key==="month"){const limit=state.year===now().getFullYear()?now().getMonth()+1:12;return months.slice(0,limit).map((_,i)=>i+1);}
   if(key==="year"){const y=now().getFullYear();return Array.from({length:101},(_,i)=>y-i);}
   if(key==="hour")return Array.from({length:12},(_,i)=>i+1);
   if(key==="minute")return Array.from({length:60},(_,i)=>i);
   return ["AM","PM"];
  }
  function wheelValue(key,value){return key==="ampm"?String(value):Number(value);}
+ function centerOption(wheel,option,behavior){
+  if(!wheel||!option)return;
+  const top=option.offsetTop-(wheel.clientHeight-option.offsetHeight)/2;
+  wheel.scrollTo({top:Math.max(0,Math.min(wheel.scrollHeight-wheel.clientHeight,top)),behavior:behavior||"auto"});
+ }
  function renderPanel(panel,keys){
   keys.forEach(key=>{
    const wheel=panel.querySelector('[data-inline-wheel="'+key+'"]');if(!wheel)return;
    wheel.innerHTML="";
-   wheel.style.setProperty("height","180px","important");
-   wheel.style.setProperty("min-height","180px","important");
-   wheel.style.setProperty("max-height","180px","important");
-   wheel.style.setProperty("overflow-y","auto","important");
-   wheel.style.setProperty("display","block","important");
-   wheel.style.setProperty("background","#f8fafc","important");
-   wheel.style.setProperty("border","1px solid #d8dee8","important");
-   wheel.style.setProperty("border-radius","12px","important");
-   wheel.style.setProperty("scroll-snap-type","y mandatory","important");
-   wheel.style.setProperty("scrollbar-width","thin","important");
-   const topSpacer=document.createElement("div");topSpacer.className="astro-wheel-spacer";topSpacer.setAttribute("aria-hidden","true");wheel.appendChild(topSpacer);
+   const spacer=()=>{const el=document.createElement("div");el.className="astro-wheel-spacer";el.setAttribute("aria-hidden","true");wheel.appendChild(el);};
+   spacer();
    optionsFor(key).forEach(value=>{
     const button=document.createElement("button");button.type="button";button.className="astro-picker-option";
     button.textContent=key==="month"?months[value-1]:key==="minute"?pad(value):value;
     button.dataset.value=value;
-    [["display","flex"],["align-items","center"],["justify-content","center"],["width","100%"],["height","36px"],["min-height","36px"],["max-height","36px"],["margin","0"],["padding","0 2px"],["border","0"],["border-bottom","1px solid #e7ebf0"],["border-radius","0"],["background","transparent"],["color","#172033"],["-webkit-text-fill-color","#172033"],["font-size","16px"],["font-weight","650"],["box-shadow","none"],["scroll-snap-align","center"]].forEach(([prop,val])=>button.style.setProperty(prop,val,"important"));
-    button.setAttribute("aria-pressed",String(String(value)===String(state[key])));
-    if(String(value)===String(state[key]))button.classList.add("is-selected");
+    const selected=String(value)===String(state[key]);
+    button.classList.toggle("is-selected",selected);button.setAttribute("aria-pressed",String(selected));
     button.addEventListener("click",()=>{
      state[key]=wheelValue(key,value);
-     if(key==="month"&&state.day>daysInMonth())state.day=daysInMonth();
+     if(key==="year"||key==="month")clampDate();
      renderPanel(panel,keys);
     });
     wheel.appendChild(button);
    });
-   const bottomSpacer=document.createElement("div");bottomSpacer.className="astro-wheel-spacer";bottomSpacer.setAttribute("aria-hidden","true");wheel.appendChild(bottomSpacer);
-   const selected=[...wheel.querySelectorAll(".astro-picker-option")].find(button=>String(button.dataset.value)===String(state[key]));
-   if(selected){
-    const wheelRect=wheel.getBoundingClientRect(),itemRect=selected.getBoundingClientRect();
-    const target=selected.offsetTop-(wheel.clientHeight-selected.offsetHeight)/2;
-    wheel.scrollTop=Math.max(0,Math.min(wheel.scrollHeight-wheel.clientHeight,target));
-   }
-   let scrollTimer,snapTimer;
-   const markSelected=(nearest)=>{
-    if(!nearest)return;
-    state[key]=wheelValue(key,nearest.dataset.value);
-    if(key==="month"&&state.day>daysInMonth()){state.day=daysInMonth();renderPanel(panel,keys);return;}
-    [...wheel.querySelectorAll(".astro-picker-option")].forEach(item=>{
-     const active=item===nearest;
-     item.classList.toggle("is-selected",active);
-     item.setAttribute("aria-pressed",String(active));
-    });
-   };
-   const nearestOption=()=>{
-    const center=wheel.getBoundingClientRect().top+wheel.clientHeight/2;
-    let nearest=null,distance=Infinity;
-    [...wheel.querySelectorAll(".astro-picker-option")].forEach(button=>{
-     const rect=button.getBoundingClientRect(),delta=Math.abs(rect.top+rect.height/2-center);
-     if(delta<distance){distance=delta;nearest=button;}
-    });
-    return nearest;
-   };
+   spacer();
+   const selected=[...wheel.querySelectorAll(".astro-picker-option")].find(item=>String(item.dataset.value)===String(state[key]));
+   requestAnimationFrame(()=>centerOption(wheel,selected,"auto"));
+   let settleTimer=null;
    wheel.addEventListener("scroll",()=>{
-    clearTimeout(scrollTimer);clearTimeout(snapTimer);
-    scrollTimer=setTimeout(()=>{
-     const nearest=nearestOption();if(!nearest)return;
-     const rect=nearest.getBoundingClientRect();
-     const center=wheel.getBoundingClientRect().top+wheel.clientHeight/2;
-     const correction=(rect.top+rect.height/2)-center;
-     wheel.scrollTo({top:wheel.scrollTop+correction,behavior:"smooth"});
-     snapTimer=setTimeout(()=>markSelected(nearestOption()),190);
-    },110);
+    clearTimeout(settleTimer);
+    settleTimer=setTimeout(()=>{
+     const items=[...wheel.querySelectorAll(".astro-picker-option")];
+     if(!items.length)return;
+     const wheelCenter=wheel.getBoundingClientRect().top+wheel.clientHeight/2;
+     let nearest=items[0],distance=Infinity;
+     items.forEach(item=>{const rect=item.getBoundingClientRect();const d=Math.abs(rect.top+rect.height/2-wheelCenter);if(d<distance){distance=d;nearest=item;}});
+     centerOption(wheel,nearest,"auto");
+     state[key]=wheelValue(key,nearest.dataset.value);
+     if(key==="year"||key==="month"){clampDate();renderPanel(panel,keys);}
+     else items.forEach(item=>{const active=item===nearest;item.classList.toggle("is-selected",active);item.setAttribute("aria-pressed",String(active));});
+    },90);
    },{passive:true});
   });
  }
  function closePanels(){datePanel.hidden=true;timePanel.hidden=true;activePanel=null;}
  function openDate(){
   const current=now();let parsed=current;
-  if(dob.value){const iso=dob.value.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);const readable=dob.value.match(/^(\\d{1,2})\\s+([A-Za-z]{3})\\s+(\\d{4})$/);if(iso)parsed=new Date(Number(iso[1]),Number(iso[2])-1,Number(iso[3]),12);else if(readable){const mi=months.findIndex(m=>m.toLowerCase()===readable[2].toLowerCase());if(mi>=0)parsed=new Date(Number(readable[3]),mi,Number(readable[1]),12);}}
-  state.day=parsed.getDate();state.month=parsed.getMonth()+1;state.year=Math.min(current.getFullYear(),Math.max(current.getFullYear()-100,parsed.getFullYear()));
-  if(state.day>daysInMonth())state.day=daysInMonth();
-  closePanels();datePanel.hidden=false;activePanel=datePanel;
-  renderPanel(datePanel,["day","month","year"]);
+  if(dob.value){const m=dob.value.match(/^(\d{1,2})\s+([A-Za-z]{3})\s+(\d{4})$/);if(m){const mi=months.findIndex(x=>x.toLowerCase()===m[2].toLowerCase());if(mi>=0)parsed=new Date(Number(m[3]),mi,Number(m[1]),12);}}
+  state.year=Math.min(current.getFullYear(),Math.max(current.getFullYear()-100,parsed.getFullYear()));
+  state.month=parsed.getMonth()+1;state.day=parsed.getDate();clampDate();
+  closePanels();datePanel.hidden=false;activePanel=datePanel;renderPanel(datePanel,["day","month","year"]);
  }
  function openTime(){
   const current=now(),h=current.getHours();
   const match=(time.value||"").match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i);
   if(match){const parsedHour=Number(match[1]);state.hour=((parsedHour+11)%12)+1;state.minute=Math.min(59,Number(match[2]));state.ampm=(match[3]||(parsedHour>=12?"PM":"AM")).toUpperCase();}
   else{state.hour=((h+11)%12)+1;state.minute=current.getMinutes();state.ampm=h>=12?"PM":"AM";}
-  closePanels();timePanel.hidden=false;activePanel=timePanel;
-  renderPanel(timePanel,["hour","minute","ampm"]);
+  closePanels();timePanel.hidden=false;activePanel=timePanel;renderPanel(timePanel,["hour","minute","ampm"]);
  }
  dob.addEventListener("click",openDate);time.addEventListener("click",openTime);
- [datePanel,timePanel].forEach(panel=>{
-  panel.querySelector("[data-picker-cancel]").addEventListener("click",closePanels);
- });
- datePanel.querySelector("[data-picker-set]").addEventListener("click",()=>{
-  dob.value=pad(state.day)+" "+months[state.month-1]+" "+state.year;
-  dob.dispatchEvent(new Event("change",{bubbles:true}));closePanels();
- });
- timePanel.querySelector("[data-picker-set]").addEventListener("click",()=>{
-  time.value=pad(state.hour)+":"+pad(state.minute)+" "+state.ampm;
-  time.dispatchEvent(new Event("change",{bubbles:true}));closePanels();
- });
- document.addEventListener("click",event=>{
-  if(activePanel&&!activePanel.contains(event.target)&&event.target!==dob&&event.target!==time)closePanels();
- });
+ [datePanel,timePanel].forEach(panel=>panel.querySelector("[data-picker-cancel]").addEventListener("click",closePanels));
+ datePanel.querySelector("[data-picker-set]").addEventListener("click",()=>{dob.value=pad(state.day)+" "+months[state.month-1]+" "+state.year;dob.dispatchEvent(new Event("change",{bubbles:true}));closePanels();});
+ timePanel.querySelector("[data-picker-set]").addEventListener("click",()=>{time.value=pad(state.hour)+":"+pad(state.minute)+" "+state.ampm;time.dispatchEvent(new Event("change",{bubbles:true}));closePanels();});
+ document.addEventListener("click",event=>{if(activePanel&&!activePanel.contains(event.target)&&event.target!==dob&&event.target!==time)closePanels();});
  document.addEventListener("keydown",event=>{if(event.key==="Escape")closePanels();});
-})();
+})();;
