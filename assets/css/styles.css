@@ -905,3 +905,23 @@ html{scroll-behavior:smooth}
 .testimonials-section .home-testimonial-card p{margin:0;color:#333;font-size:14px;line-height:1.65}
 .testimonials-section .home-testimonial-card p[lang="ml"]{overflow-wrap:anywhere}
 @media(min-width:768px){.testimonials-section .home-testimonial-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:850px;gap:18px}}
+
+
+/* FINAL OVERRIDE — readable consultation notice text on every viewport */
+html body.home-clone #consultation.shared-consultation .shared-consultation-note,
+html body.home-clone #consultation.shared-consultation .shared-consultation-note p,
+html body.home-clone #consultation.shared-consultation .shared-consultation-note p span{
+  color:#F8FAFC!important;
+  opacity:1!important;
+  -webkit-text-fill-color:#F8FAFC!important;
+}
+html body.home-clone #consultation.shared-consultation .shared-consultation-note strong,
+html body.home-clone #consultation.shared-consultation .shared-consultation-note b{
+  color:#F6D76B!important;
+  -webkit-text-fill-color:#F6D76B!important;
+  font-weight:700!important;
+}
+html body.home-clone #consultation.shared-consultation .shared-consultation-note{
+  background:#1E293B!important;
+  border-left:5px solid #E6C44B!important;
+}
