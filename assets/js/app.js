@@ -124,22 +124,36 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
     const target=selected.offsetTop-(wheel.clientHeight-selected.offsetHeight)/2;
     wheel.scrollTop=Math.max(0,Math.min(wheel.scrollHeight-wheel.clientHeight,target));
    }
-   let scrollTimer;
+   let scrollTimer,snapTimer;
+   const markSelected=(nearest)=>{
+    if(!nearest)return;
+    state[key]=wheelValue(key,nearest.dataset.value);
+    if(key==="month"&&state.day>daysInMonth()){state.day=daysInMonth();renderPanel(panel,keys);return;}
+    [...wheel.querySelectorAll(".astro-picker-option")].forEach(item=>{
+     const active=item===nearest;
+     item.classList.toggle("is-selected",active);
+     item.setAttribute("aria-pressed",String(active));
+    });
+   };
+   const nearestOption=()=>{
+    const center=wheel.getBoundingClientRect().top+wheel.clientHeight/2;
+    let nearest=null,distance=Infinity;
+    [...wheel.querySelectorAll(".astro-picker-option")].forEach(button=>{
+     const rect=button.getBoundingClientRect(),delta=Math.abs(rect.top+rect.height/2-center);
+     if(delta<distance){distance=delta;nearest=button;}
+    });
+    return nearest;
+   };
    wheel.addEventListener("scroll",()=>{
-    clearTimeout(scrollTimer);
+    clearTimeout(scrollTimer);clearTimeout(snapTimer);
     scrollTimer=setTimeout(()=>{
-     const wheelRect=wheel.getBoundingClientRect(),center=wheelRect.top+wheelRect.height/2;let nearest=null,distance=Infinity;
-     [...wheel.querySelectorAll(".astro-picker-option")].forEach(button=>{const rect=button.getBoundingClientRect();const delta=Math.abs(rect.top+rect.height/2-center);if(delta<distance){distance=delta;nearest=button;}});
-     if(nearest){
-      state[key]=wheelValue(key,nearest.dataset.value);
-      if(key==="month"&&state.day>daysInMonth()){state.day=daysInMonth();renderPanel(panel,keys);return;}
-      [...wheel.querySelectorAll(".astro-picker-option")].forEach(item=>{
-       const active=item===nearest;
-       item.classList.toggle("is-selected",active);
-       item.setAttribute("aria-pressed",String(active));
-      });
-     }
-    },120);
+     const nearest=nearestOption();if(!nearest)return;
+     const rect=nearest.getBoundingClientRect();
+     const center=wheel.getBoundingClientRect().top+wheel.clientHeight/2;
+     const correction=(rect.top+rect.height/2)-center;
+     wheel.scrollTo({top:wheel.scrollTop+correction,behavior:"smooth"});
+     snapTimer=setTimeout(()=>markSelected(nearestOption()),190);
+    },110);
    },{passive:true});
   });
  }
