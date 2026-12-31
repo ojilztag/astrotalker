@@ -694,3 +694,53 @@ html{scroll-behavior:smooth}
  main article,main .card,main .white-panel,main .testimonial-card{padding:13px!important}
  main .grid{gap:11px!important}
 }
+
+
+/* Final homepage hero repair: preserve readable original copy and a clean astrology backdrop */
+.home-clone .home-hero.original-style-hero{
+  min-height:0!important;
+  padding:clamp(30px,5vw,54px) 18px clamp(28px,4vw,42px)!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  overflow:hidden;
+  background-color:#0b1228!important;
+  background-image:
+    radial-gradient(circle at 50% 42%,transparent 0 92px,rgba(221,190,104,.18) 93px 94px,transparent 95px),
+    radial-gradient(circle at 50% 42%,transparent 0 150px,rgba(221,190,104,.10) 151px 152px,transparent 153px),
+    radial-gradient(ellipse at 50% 42%,rgba(42,57,94,.55),transparent 62%),
+    linear-gradient(145deg,#080d20 0%,#14213b 52%,#080d20 100%)!important;
+}
+.home-clone .original-style-hero .hero-copy{
+  display:block!important;
+  position:relative!important;
+  z-index:2!important;
+  width:min(100%,900px)!important;
+  margin:0 auto!important;
+  color:#fff!important;
+  visibility:visible!important;
+}
+.home-clone .original-style-hero .hero-copy h1,
+.home-clone .original-style-hero .hero-copy p,
+.home-clone .original-style-hero .hero-copy h2,
+.home-clone .original-style-hero .hero-copy .rating-strip{
+  visibility:visible!important;
+  opacity:1!important;
+}
+.home-clone .original-style-hero .hero-copy h1{color:#fff!important}
+.home-clone .original-style-hero .hero-copy .red-word{color:#ed343b!important}
+.home-clone .original-style-hero .hero-copy .yellow-word{color:#ffe500!important}
+.home-clone .original-style-hero .hero-copy .hero-sub,
+.home-clone .original-style-hero .hero-copy .hero-personalized{color:#fff!important}
+.home-clone .original-style-hero .hero-copy .rating-strip{
+  background:rgba(255,255,255,.10)!important;
+  border:1px solid rgba(238,211,137,.24);
+}
+.home-clone .original-style-hero .hero-copy .guiding-line{color:#fff!important}
+@media(max-width:760px){
+ .home-clone .home-hero.original-style-hero{padding:28px 16px 30px!important}
+ .home-clone .original-style-hero .hero-copy h1{font-size:clamp(36px,9.5vw,54px)!important;line-height:1.16!important}
+ .home-clone .original-style-hero .hero-copy .hero-sub{font-size:clamp(16px,4.2vw,21px)!important}
+ .home-clone .original-style-hero .hero-copy .hero-personalized{font-size:16px!important}
+ .home-clone .original-style-hero .hero-copy .guiding-line{font-size:clamp(29px,7.5vw,40px)!important}
+}
