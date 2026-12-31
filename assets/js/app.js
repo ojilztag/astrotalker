@@ -65,66 +65,75 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
 }));
 
 
-/* Custom swipe-wheel Date & Time selector for Astro Talker consultation form. */
+/* Inline date/time wheel pickers: panels expand directly below the selected field. */
 (()=>{
- const modal=document.getElementById("astroWheelPicker");
- const dob=document.getElementById("consultDob");
- const time=document.getElementById("consultBirthTime");
- if(!modal||!dob||!time)return;
+ const dob=document.getElementById("consultDob"),time=document.getElementById("consultBirthTime");
+ const datePanel=document.getElementById("consultDatePicker"),timePanel=document.getElementById("consultTimePicker");
+ if(!dob||!time||!datePanel||!timePanel)return;
  const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
- const state={day:1,month:1,year:2000,hour:12,minute:0,ampm:"AM"};
- const wheels={};
  const pad=n=>String(n).padStart(2,"0");
- const daysInMonth=()=>new Date(state.year,state.month,0).getDate();
- function valuesFor(key){
+ const now=()=>new Date();
+ const state={day:1,month:1,year:now().getFullYear(),hour:12,minute:0,ampm:"AM"};
+ let activePanel=null;
+ function daysInMonth(){return new Date(state.year,state.month,0).getDate();}
+ function optionsFor(key){
   if(key==="day")return Array.from({length:daysInMonth()},(_,i)=>i+1);
   if(key==="month")return months.map((_,i)=>i+1);
-  if(key==="year"){const currentYear=new Date().getFullYear();return Array.from({length:101},(_,i)=>currentYear-i);}
+  if(key==="year"){const y=now().getFullYear();return Array.from({length:101},(_,i)=>y-i);}
   if(key==="hour")return Array.from({length:12},(_,i)=>i+1);
   if(key==="minute")return Array.from({length:60},(_,i)=>i);
   return ["AM","PM"];
  }
- function renderWheel(key){
-  const el=wheels[key];if(!el)return;
-  const vals=valuesFor(key);el.innerHTML="";
-  vals.forEach(v=>{const b=document.createElement("button");b.type="button";b.className="astro-wheel-option";b.textContent=key==="month"?months[v-1]:key==="minute"?pad(v):v;b.dataset.value=v;b.addEventListener("click",()=>{state[key]=key==="ampm"?v:Number(v);if(key==="month"&&state.day>daysInMonth())state.day=daysInMonth();renderAll();});el.appendChild(b);});
-  const selected=[...el.children].find(b=>String(b.dataset.value)===String(state[key]));
-  if(selected)el.scrollTop=selected.offsetTop-el.clientHeight/2+selected.clientHeight/2;
+ function wheelValue(key,value){return key==="ampm"?String(value):Number(value);}
+ function renderPanel(panel,keys){
+  keys.forEach(key=>{
+   const wheel=panel.querySelector('[data-inline-wheel="'+key+'"]');if(!wheel)return;
+   wheel.innerHTML="";
+   optionsFor(key).forEach(value=>{
+    const button=document.createElement("button");button.type="button";button.className="astro-picker-option";
+    button.textContent=key==="month"?months[value-1]:key==="minute"?pad(value):value;
+    button.dataset.value=value;
+    button.addEventListener("click",()=>{
+     state[key]=wheelValue(key,value);
+     if(key==="month"&&state.day>daysInMonth())state.day=daysInMonth();
+     renderPanel(panel,keys);
+    });
+    wheel.appendChild(button);
+   });
+   const selected=[...wheel.children].find(button=>String(button.dataset.value)===String(state[key]));
+   if(selected)wheel.scrollTop=Math.max(0,selected.offsetTop-wheel.clientHeight/2+selected.clientHeight/2);
+  });
  }
- function renderAll(){Object.keys(wheels).forEach(renderWheel);}
- Object.keys(state).forEach(k=>wheels[k]=modal.querySelector('[data-wheel="'+k+'"]'));
- function open(){
-  const now=new Date();
-  const d=dob.value?new Date(dob.value+"T12:00:00"):now;
-  if(!Number.isNaN(d.getTime())){state.day=d.getDate();state.month=d.getMonth()+1;state.year=d.getFullYear();}
-  const currentHour=now.getHours();
-  const defaultHour=((currentHour+11)%12)+1;
-  const tm=(time.value||"").match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i);
-  if(tm){let h=Number(tm[1]);state.ampm=(tm[3]|| (h>=12?"PM":"AM")).toUpperCase();state.hour=((h+11)%12)+1;state.minute=Number(tm[2]);}
-  else{state.hour=defaultHour;state.minute=now.getMinutes();state.ampm=currentHour>=12?"PM":"AM";}
-  modal.hidden=false;modal.setAttribute("aria-hidden","false");document.body.classList.add("astro-wheel-open");
-  renderAll();
-  requestAnimationFrame(()=>renderAll());
- }
- function close(){modal.hidden=true;modal.setAttribute("aria-hidden","true");document.body.classList.remove("astro-wheel-open");}
- dob.addEventListener("click",open);time.addEventListener("click",open);
- modal.querySelector("#astroWheelClose").addEventListener("click",close);
- modal.querySelector("#astroWheelCancel").addEventListener("click",close);
- modal.addEventListener("click",e=>{if(e.target===modal)close();});
- modal.querySelector("#astroWheelSet").addEventListener("click",()=>{
+ function closePanels(){datePanel.hidden=true;timePanel.hidden=true;activePanel=null;}
+ function openDate(){
+  const current=now(),parsed=dob.value?new Date(dob.value+"T12:00:00"):current;
+  state.day=parsed.getDate();state.month=parsed.getMonth()+1;state.year=Math.min(current.getFullYear(),Math.max(current.getFullYear()-100,parsed.getFullYear()));
   if(state.day>daysInMonth())state.day=daysInMonth();
+  closePanels();datePanel.hidden=false;activePanel=datePanel;
+  renderPanel(datePanel,["day","month","year"]);
+ }
+ function openTime(){
+  const current=now(),h=current.getHours();
+  const match=(time.value||"").match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i);
+  if(match){const parsedHour=Number(match[1]);state.hour=((parsedHour+11)%12)+1;state.minute=Math.min(59,Number(match[2]));state.ampm=(match[3]||(parsedHour>=12?"PM":"AM")).toUpperCase();}
+  else{state.hour=((h+11)%12)+1;state.minute=current.getMinutes();state.ampm=h>=12?"PM":"AM";}
+  closePanels();timePanel.hidden=false;activePanel=timePanel;
+  renderPanel(timePanel,["hour","minute","ampm"]);
+ }
+ dob.addEventListener("click",openDate);time.addEventListener("click",openTime);
+ [datePanel,timePanel].forEach(panel=>{
+  panel.querySelector("[data-picker-cancel]").addEventListener("click",closePanels);
+ });
+ datePanel.querySelector("[data-picker-set]").addEventListener("click",()=>{
   dob.value=state.year+"-"+pad(state.month)+"-"+pad(state.day);
+  dob.dispatchEvent(new Event("change",{bubbles:true}));closePanels();
+ });
+ timePanel.querySelector("[data-picker-set]").addEventListener("click",()=>{
   time.value=pad(state.hour)+":"+pad(state.minute)+" "+state.ampm;
-  dob.dispatchEvent(new Event("change",{bubbles:true}));time.dispatchEvent(new Event("change",{bubbles:true}));close();
+  time.dispatchEvent(new Event("change",{bubbles:true}));closePanels();
  });
- Object.keys(wheels).forEach(key=>{
-  let timer;wheels[key].addEventListener("scroll",()=>{
-   clearTimeout(timer);timer=setTimeout(()=>{
-    const el=wheels[key],center=el.scrollTop+el.clientHeight/2;
-    let best=null,dist=Infinity;
-    [...el.children].forEach(b=>{const d=Math.abs(b.offsetTop+b.offsetHeight/2-center);if(d<dist){dist=d;best=b;}});
-    if(best){state[key]=key==="ampm"?best.dataset.value:Number(best.dataset.value);if(key==="month"&&state.day>daysInMonth())state.day=daysInMonth();renderAll();}
-   },90);
-  },{passive:true});
+ document.addEventListener("click",event=>{
+  if(activePanel&&!activePanel.contains(event.target)&&event.target!==dob&&event.target!==time)closePanels();
  });
+ document.addEventListener("keydown",event=>{if(event.key==="Escape")closePanels();});
 })();
