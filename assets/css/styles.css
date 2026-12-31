@@ -67,3 +67,12 @@
 
 /* Live-source homepage additions */
 .rating-strip{display:flex;justify-content:center;align-items:center;gap:12px;margin:20px auto;padding:12px;border-radius:14px;background:#101a32;color:#e6c44b;max-width:340px}.rating-strip span{letter-spacing:3px;font-size:22px}.rating-strip strong{color:#fff;font-size:14px}.original-image-slot{max-width:768px;margin:0 auto 22px;border-radius:18px;overflow:hidden}.original-image-slot img{display:block;width:100%;height:auto;object-fit:cover}
+
+/* Birth details enquiry form */
+.consult-card form label{display:block;margin:15px 0 7px;text-align:left;color:#e5e9f2;font-weight:700;font-size:14px}
+.consult-card form input:not([type=submit]),.consult-card form select{display:block;width:100%;min-height:46px;padding:11px 13px;margin:0 0 13px;border:1px solid #68748a;border-radius:9px;background:#fff;color:#20232b;font:14px Arial,sans-serif}
+.consult-card form select#consultType{font-size:13px}
+.consult-card .consult-note{text-align:left;font-size:13px;line-height:1.55}
+.consult-card .consult-note strong{display:block;text-align:center;margin-bottom:8px;color:#f4d45a}
+.consult-card .consult-note p{margin:7px 0;color:#e8eaf0}
+.consult-card .hidden{display:none}
