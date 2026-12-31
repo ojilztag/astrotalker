@@ -15,7 +15,10 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
 document.querySelector("#year")?.replaceChildren(String(new Date().getFullYear()));
 document.querySelectorAll(".shared-consultation-form").forEach(form=>form.addEventListener("submit",event=>{
  event.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);
- const fields=[["Name",data.get("name")],["Mobile",data.get("mobile")],["Gender",data.get("gender")],["Date of Birth",data.get("dob")],["Time of Birth",data.get("birthTime")||"Not provided"],["Consultation Type",data.get("consultationType")],["Kerala District",data.get("district")||"Not specified"],["Birth Place",data.get("birthPlace")]];
+ const district=(data.get("district")||"Not specified").trim();
+ const birthPlace=(data.get("birthPlace")||"").trim();
+ const fields=[["Name",data.get("name")],["Mobile",data.get("mobile")],["Gender",data.get("gender")],["Date of Birth",data.get("dob")],["Time of Birth",data.get("birthTime")||"Not provided"],["Consultation Type",data.get("consultationType")],["Kerala District",district]];
+ if(district==="Not from Kerala"&&birthPlace)fields.push(["Birth Place",birthPlace]);
  const message="ASTRO TALKER — CONSULTATION REQUEST\n\n"+fields.map(([k,v])=>k+": "+v).join("\n")+"\n\nPlease contact me regarding this consultation request.";
  window.open("https://wa.me/919447342070?text="+encodeURIComponent(message),"_blank","noopener");
 }));
