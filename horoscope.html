@@ -1,145 +1,247 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Your Destiny, Decoded</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="Explore horoscope services, birth chart analysis, zodiac and nakshatra guidance, planetary periods and life-area readings with Astro Talker.">
+<title>Horoscope & Birth Chart | Astro Talker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css?v=20261231-testimonialphotos1">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;}
-body{font-family:Arial,sans-serif;background:#ececec;}
-.frame{width:100%;max-width:460px;margin:0 auto;border-radius:18px;padding:18px;}
-.inner{background:rgba(255,255,255,.75);backdrop-filter:blur(6px);border-radius:18px;padding:18px;}
-.header-box{text-align:center;margin-bottom:16px;}
-.header-box h1{font-size:20px;color:#222;margin-bottom:6px;}
-.subtitle{font-size:13px;color:#555;line-height:1.4;}
-label{display:block;margin-bottom:6px;font-weight:bold;font-size:13px;color:#333;}
-input,select{width:100%;padding:10px;margin-bottom:12px;border:1px solid #ccc;border-radius:8px;font-size:14px;background:#fff;}
-#consultType{font-size:13px;padding:8px;}
-.info-box{text-align:center;font-size:13px;line-height:1.4;padding:10px;border-radius:10px;margin-bottom:10px;color:#222;background:rgba(255,255,255,.6);}
-.info-box strong{display:block;margin-bottom:6px;}
-.info-box p{margin:5px 0;}
-input[type="submit"]{background:linear-gradient(135deg,#c62828,#e53935);color:#fff;padding:14px;border:none;border-radius:10px;cursor:pointer;font-size:16px;font-weight:bold;}
-.hidden{display:none;}
+:root{--h-gold:#d6b477;--h-gold-light:#f2dcae;--h-ink:#f5f1e8;--h-muted:#b8b3a8;--h-panel:#11151d;--h-line:rgba(214,180,119,.24)}
+.horo-main{overflow:hidden}
+.horo-hero{position:relative;isolation:isolate;padding:clamp(54px,8vw,100px) 20px 64px;text-align:center;background:radial-gradient(circle at 50% 38%,rgba(214,180,119,.14),transparent 33%),radial-gradient(ellipse at 50% 100%,#1b2945 0%,#0b1222 54%,#080b13 100%);border-bottom:1px solid var(--h-line)}
+.horo-hero:before,.horo-hero:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(214,180,119,.18);border-radius:50%;left:50%;top:48%;transform:translate(-50%,-50%);width:min(76vw,540px);aspect-ratio:1}
+.horo-hero:after{width:min(58vw,410px);border-style:dashed;opacity:.7}
+.horo-hero .eyebrow{letter-spacing:.25em}
+.horo-hero h1{font:600 clamp(38px,6vw,68px)/1.08 "Playfair Display",Georgia,serif;color:#fff;margin:16px auto;max-width:900px}
+.horo-hero h1 em{color:var(--h-gold-light)}
+.horo-hero .intro-copy{max-width:760px;margin:0 auto;color:#e2dfd8;font-size:clamp(14px,1.7vw,18px);line-height:1.8}
+.horo-hero .hero-tags{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:24px}
+.horo-hero .hero-tags span{border:1px solid var(--h-line);border-radius:30px;padding:7px 13px;color:var(--h-gold-light);font-size:11px;letter-spacing:.04em;background:#11182780}
+.horo-wrap{width:min(1080px,92%);margin:0 auto}
+.horo-section{padding:58px 0}
+.horo-section-head{text-align:center;margin:0 auto 28px;max-width:740px}
+.horo-section-head .eyebrow{margin-bottom:9px}
+.horo-section-head h2{font:600 clamp(27px,4vw,42px)/1.18 "Playfair Display",Georgia,serif;margin:0 0 12px;color:#fff}
+.horo-section-head p{margin:0;color:var(--h-muted);font-size:14px;line-height:1.75}
+.horo-panel{background:linear-gradient(145deg,#171d28,#0f131a);border:1px solid var(--h-line);border-radius:18px;padding:clamp(18px,3vw,30px);box-shadow:0 18px 55px #0004}
+.horo-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 20px}
+.horo-field{min-width:0}
+.horo-field.full{grid-column:1/-1}
+.horo-field label,.horo-label{display:block;color:#f0e8d8;font-weight:600;font-size:13px;margin:0 0 7px}
+.horo-field label small{display:block;color:#a9a395;font-size:11px;font-weight:400;margin-top:2px}
+.horo-field input,.horo-field select,.horo-field textarea{display:block;width:100%;min-height:46px;padding:11px 13px;color:#f7f3eb;background:#090d14;border:1px solid #3a414e;border-radius:9px;font:400 14px Poppins,"Noto Sans Malayalam",sans-serif;outline:none}
+.horo-field textarea{min-height:105px;resize:vertical}
+.horo-field input:focus,.horo-field select:focus,.horo-field textarea:focus{border-color:var(--h-gold);box-shadow:0 0 0 3px #d6b47720}
+.horo-field input::placeholder,.horo-field textarea::placeholder{color:#777f8d}
+.horo-help{color:#9fa6b3;font-size:11px;line-height:1.55;margin:6px 0 0}
+.horo-check-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.horo-check-group{border:1px solid var(--h-line);border-radius:13px;padding:17px;background:#0b1018}
+.horo-check-group h3{font-size:14px;color:var(--h-gold-light);margin:0 0 12px}
+.horo-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px}
+.horo-option{display:flex;align-items:flex-start;gap:8px;color:#e9e5dc;font-size:12px;line-height:1.45;cursor:pointer}
+.horo-option input{width:16px;height:16px;min-width:16px;margin:1px 0 0;accent-color:#d6b477}
+.horo-actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:23px}
+.horo-submit,.horo-reset{min-height:48px;padding:12px 19px;border-radius:9px;border:1px solid var(--h-gold);font:700 12px Poppins,sans-serif;letter-spacing:.04em;cursor:pointer}
+.horo-submit{background:linear-gradient(115deg,#b68f52,#ead2a0);color:#17130d;flex:1}
+.horo-reset{background:transparent;color:var(--h-gold-light)}
+.horo-note{margin-top:16px;padding:13px 15px;border-radius:10px;background:#d6b47712;border:1px solid #d6b47730;color:#c9c4b9;font-size:11px;line-height:1.65}
+.horo-note strong{color:#f0d7a3}
+.horo-categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.horo-category{padding:18px;border-radius:13px;border:1px solid var(--h-line);background:linear-gradient(145deg,#171d28,#0d1118);min-width:0}
+.horo-category .number{color:var(--h-gold);font-size:10px;letter-spacing:.16em}
+.horo-category h3{color:#f6e6c7;font:600 19px "Playfair Display",Georgia,serif;margin:8px 0}
+.horo-category p{color:#b5b3ad;font-size:12px;line-height:1.65;margin:0}
+.horo-category .ml{color:#d3c7b1;margin-top:7px}
+.horo-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.horo-step{padding:19px;border:1px solid var(--h-line);border-radius:13px;background:#111722}
+.horo-step b{display:block;color:var(--h-gold-light);font-size:13px;margin-bottom:7px}
+.horo-step p{color:#b8b3a8;font-size:12px;line-height:1.65;margin:0}
+.horo-backlink{text-align:center;padding:8px 0 48px}
+.horo-backlink a{display:inline-flex;justify-content:center;align-items:center;padding:12px 20px;border:1px solid var(--h-line);border-radius:8px;color:var(--h-gold-light);font-size:12px}
+@media(max-width:760px){.horo-hero{padding:48px 17px 48px}.horo-section{padding:38px 0}.horo-form-grid{grid-template-columns:1fr;gap:13px}.horo-check-groups{grid-template-columns:1fr;gap:12px}.horo-categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.horo-steps{grid-template-columns:1fr;gap:10px}.horo-category{padding:15px}.horo-options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){.horo-wrap{width:94%}.horo-panel{padding:15px 12px}.horo-categories{grid-template-columns:1fr}.horo-options{grid-template-columns:1fr}.horo-submit{flex-basis:100%}.horo-reset{flex:1}}
 </style>
-<style>
-/* ASTRO TALKER shared site identity */
-.at-site-topline{background:#08090b;color:#d4af37;text-align:center;font:600 10px/1.5 Poppins,Arial,sans-serif;letter-spacing:3px;padding:5px 10px}
-.at-site-header{position:relative;z-index:1000;background:#fff;color:#171717;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px max(14px,calc((100% - 1180px)/2));box-shadow:0 3px 16px rgba(0,0,0,.18);font-family:Poppins,Arial,sans-serif}
-.at-site-brand{display:flex;align-items:center;flex:0 0 auto}.at-site-brand img{display:block;width:clamp(145px,19vw,205px);height:auto;max-height:58px;object-fit:contain}
-.at-site-menu{display:none;border:1px solid #ddd;background:#fff;color:#111;border-radius:8px;padding:8px 11px;font-size:20px;cursor:pointer}
-.at-site-nav{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px 13px}.at-site-nav a{color:#171717;text-decoration:none;font:600 12px/1.5 Poppins,Arial,sans-serif;white-space:nowrap;padding:7px 0}.at-site-nav a:hover,.at-site-nav a:focus-visible{color:#b4232c;text-decoration:underline;text-underline-offset:4px}
-.at-site-footer{margin:0;padding:17px 14px;background:linear-gradient(135deg,#0b0d12,#1c2431);border-top:2px solid #b9973e;color:#e9edf3;text-align:center;font:12px/1.8 Poppins,Arial,sans-serif}.at-site-footer .at-footer-brand{font-weight:800;color:#f4c430;letter-spacing:1.5px}.at-site-footer .at-footer-tag{color:#d4af37;font-weight:600;letter-spacing:2px;font-size:11px}
-@media(max-width:900px){.at-site-header{flex-wrap:wrap;padding:8px 13px}.at-site-menu{display:block}.at-site-nav{display:none;flex:0 0 100%;width:100%;padding:8px 2px 5px;justify-content:flex-start;gap:5px 15px}.at-site-nav.at-open{display:flex}.at-site-nav a{font-size:13px;padding:7px 2px}}
-</style>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/css/styles.css?v=20261231-testimonialphotos1">
 </head>
-<body>
-<div class="home-clone"><div class="topline">BLACK • DEEP • PRECISE</div>
-<header class="site-header"><button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button><a class="brand" href="index.html" aria-label="Astro Talker Home"><img src="https://assets.zyrosite.com/M3Qoc7Xd1AxAK7KG/20241003_083412-rjlMHOjfLkIhiXvb.png" alt="ASTRO TALKER"></a>
-<nav><a class="home-nav-link" href="index.html" style="display:block!important;visibility:visible!important;opacity:1!important;order:-1!important;">Home</a><a href="about.html">About</a><a href="pricing.html">Pricing</a><a href="why-astro-talker.html">Why? Us!</a><a href="services.html">Services</a><a href="remedies.html">Remedies</a><a href="exam-stress.html">Exam Stress</a><a href="horoscope.html">Horoscope</a><a href="dakshina.html">Dakshina</a><a href="hastha-astro.html">Hastha Astro</a><a href="testimonials.html">Testimonials</a><a href="index.html#media">Media</a></nav></header></div>
+<body class="home-clone">
+<div class="topline">BLACK • DEEP • PRECISE</div>
+<header class="site-header">
+<button class="menu" aria-label="Open navigation" aria-expanded="false">☰</button>
+<a class="brand" href="index.html" aria-label="Astro Talker Home"><img src="https://assets.zyrosite.com/M3Qoc7Xd1AxAK7KG/20241003_083412-rjlMHOjfLkIhiXvb.png" alt="ASTRO TALKER"></a>
+<nav>
+<a class="home-nav-link" href="index.html">Home</a><a href="about.html">About</a><a href="pricing.html">Pricing</a><a href="why-astro-talker.html">Why? Us!</a><a href="services.html">Services</a><a href="remedies.html">Remedies</a><a href="exam-stress.html">Exam Stress</a><a href="horoscope.html" aria-current="page">Horoscope</a><a href="dakshina.html">Dakshina</a><a href="hastha-astro.html">Hastha Astro</a><a href="testimonials.html">Testimonials</a><a href="index.html#media">Media</a>
+</nav>
+</header>
+<main class="horo-main">
+<section class="horo-hero">
+<p class="eyebrow">ASTRO TALKER · PERSONAL HOROSCOPE</p>
+<h1>Your Horoscope,<br><em>Clearly Explored.</em></h1>
+<p class="intro-copy">A structured starting point for your horoscope and birth-chart enquiry. Choose the areas you want to explore, share the birth details needed for an astrological review, and send one clear request to Astro Talker.</p>
+<div class="hero-tags"><span>Birth Chart</span><span>Rasi &amp; Nakshatra</span><span>Planetary Periods</span><span>Life-Area Guidance</span></div>
+</section>
 
-<div class="frame">
-<div class="inner">
-<div class="header-box">
-<h1>GET FREE HOROSCOPE?</h1>
-<div class="subtitle">
-Astro-Psychological Consultation, Gemstone Guidance &amp; Curative Remedies.
-Strictly Based on Your Horoscope &amp; Behavioral Patterns
+<section class="horo-section">
+<div class="horo-wrap">
+<div class="horo-section-head"><p class="eyebrow">PERSONALISED HOROSCOPE REQUEST</p><h2>Build Your Horoscope Enquiry</h2><p>Fill in the details you know and select every subject you would like included. Birth time and place help make chart-based interpretation more specific.</p></div>
+<form class="horo-panel" id="horoscopeForm">
+<div class="horo-form-grid">
+<div class="horo-field"><label for="hName">Full Name <small>പൂർണ്ണനാമം</small></label><input id="hName" name="name" type="text" autocomplete="name" placeholder="Enter your name" required></div>
+<div class="horo-field"><label for="hMobile">Mobile Number <small>മൊബൈൽ നമ്പർ</small></label><input id="hMobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="Your contact number" required></div>
+<div class="horo-field"><label for="hGender">Gender <small>ലിംഗം</small></label><select id="hGender" name="gender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option><option>Prefer not to say</option></select></div>
+<div class="horo-field"><label for="hDob">Date of Birth <small>ജനനത്തീയതി</small></label><input id="hDob" name="dob" type="date" required></div>
+<div class="horo-field"><label for="hTime">Exact / Approximate Birth Time <small>ജനനസമയം</small></label><input id="hTime" name="birthTime" type="time"><p class="horo-help">Leave blank when unknown. Select the time accuracy below.</p></div>
+<div class="horo-field"><label for="hTimeAccuracy">Birth Time Accuracy <small>സമയത്തിന്റെ കൃത്യത</small></label><select id="hTimeAccuracy" name="timeAccuracy"><option>Exact / രേഖപ്പെടുത്തിയ സമയം</option><option>Approximate / ഏകദേശ സമയം</option><option>Unknown / അറിയില്ല</option></select></div>
+<div class="horo-field"><label for="hBirthCountry">Birth Country <small>ജനിച്ച രാജ്യം</small></label><select id="hBirthCountry" name="birthCountry"><option>India</option><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Qatar</option><option>Kuwait</option><option>Oman</option><option>Bahrain</option><option>United Kingdom</option><option>United States</option><option>Canada</option><option>Australia</option><option>Other</option></select></div>
+<div class="horo-field"><label for="hBirthPlace">Birth Place / City <small>ജനിച്ച സ്ഥലം / നഗരം</small></label><input id="hBirthPlace" name="birthPlace" type="text" placeholder="City, District, State" required></div>
+<div class="horo-field"><label for="hDistrict">Kerala District (if applicable) <small>കേരളത്തിലെ ജില്ല</small></label><select id="hDistrict" name="district"><option value="">Not applicable / അറിയില്ല</option><option>Thiruvananthapuram</option><option>Kollam</option><option>Pathanamthitta</option><option>Alappuzha</option><option>Kottayam</option><option>Idukki</option><option>Ernakulam</option><option>Thrissur</option><option>Palakkad</option><option>Malappuram</option><option>Kozhikode</option><option>Wayanad</option><option>Kannur</option><option>Kasaragod</option></select></div>
+<div class="horo-field"><label for="hRasi">Known Rasi / Zodiac Sign <small>അറിയാവുന്ന രാശി</small></label><select id="hRasi" name="rasi"><option value="">Not sure / അറിയില്ല</option><option>Aries / Mesham</option><option>Taurus / Edavam</option><option>Gemini / Mithunam</option><option>Cancer / Karkidakam</option><option>Leo / Chingam</option><option>Virgo / Kanni</option><option>Libra / Thulam</option><option>Scorpio / Vrischikam</option><option>Sagittarius / Dhanu</option><option>Capricorn / Makaram</option><option>Aquarius / Kumbham</option><option>Pisces / Meenam</option></select></div>
+<div class="horo-field"><label for="hNakshatra">Known Nakshatra / Birth Star <small>ജന്മനക്ഷത്രം</small></label><select id="hNakshatra" name="nakshatra"><option value="">Not sure / അറിയില്ല</option><option>Ashwini</option><option>Bharani</option><option>Krittika</option><option>Rohini</option><option>Mrigashira</option><option>Ardra</option><option>Punarvasu</option><option>Pushya</option><option>Ashlesha</option><option>Magha</option><option>Purva Phalguni</option><option>Uttara Phalguni</option><option>Hasta</option><option>Chitra</option><option>Swati</option><option>Vishakha</option><option>Anuradha</option><option>Jyeshtha</option><option>Mula</option><option>Purva Ashadha</option><option>Uttara Ashadha</option><option>Shravana</option><option>Dhanishta</option><option>Shatabhisha</option><option>Purva Bhadrapada</option><option>Uttara Bhadrapada</option><option>Revati</option></select></div>
+<div class="horo-field"><label for="hPeriod">Forecast Period <small>പ്രവചന കാലയളവ്</small></label><select id="hPeriod" name="forecastPeriod"><option>Current period / ഇപ്പോഴത്തെ കാലം</option><option>Next 30 days / അടുത്ത 30 ദിവസം</option><option>Next 3 months / അടുത്ത 3 മാസം</option><option>Next 6 months / അടുത്ത 6 മാസം</option><option>Next 12 months / അടുത്ത 12 മാസം</option><option>Life overview / സമഗ്ര ജീവിത വിലയിരുത്തൽ</option><option>Specific date range / പ്രത്യേക കാലയളവ്</option></select></div>
+<div class="horo-field"><label for="hLanguage">Preferred Response Language <small>മറുപടി ഭാഷ</small></label><select id="hLanguage" name="language"><option>Malayalam</option><option>English</option><option>Malayalam + English</option></select></div>
 </div>
+
+<div class="horo-check-groups">
+<div class="horo-check-group"><h3>Horoscope &amp; Chart Analysis · ജാതക വിശകലനം</h3><div class="horo-options">
+<label class="horo-option"><input type="checkbox" name="chart" value="Complete birth chart / ജാതകം">Complete Birth Chart</label>
+<label class="horo-option"><input type="checkbox" name="chart" value="Lagna and houses">Lagna &amp; 12 Houses</label>
+<label class="horo-option"><input type="checkbox" name="chart" value="Planetary positions">Planetary Positions</label>
+<label class="horo-option"><input type="checkbox" name="chart" value="Rasi and Navamsa charts">Rasi &amp; Navamsa Charts</label>
+<label class="horo-option"><input type="checkbox" name="chart" value="Nakshatra and pada">Nakshatra &amp; Pada</label>
+<label class="horo-option"><input type="checkbox" name="chart" value="Dasha and Bhukti">Dasha &amp; Bhukti</label>
+<label class="horo-option"><input type="checkbox" name="chart" value="Transit / Gochara">Transit / Gochara</label>
+<label class="horo-option"><input type="checkbox" name="chart" value="Dosha and yogas">Dosha &amp; Yogas</label>
+</div></div>
+<div class="horo-check-group"><h3>Life Areas · ജീവിത മേഖലകൾ</h3><div class="horo-options">
+<label class="horo-option"><input type="checkbox" name="life" value="Career and profession">Career &amp; Profession</label>
+<label class="horo-option"><input type="checkbox" name="life" value="Business and growth">Business &amp; Growth</label>
+<label class="horo-option"><input type="checkbox" name="life" value="Money and finance">Money &amp; Finance</label>
+<label class="horo-option"><input type="checkbox" name="life" value="Education and exams">Education &amp; Exams</label>
+<label class="horo-option"><input type="checkbox" name="life" value="Love and relationships">Love &amp; Relationships</label>
+<label class="horo-option"><input type="checkbox" name="life" value="Marriage and compatibility">Marriage &amp; Compatibility</label>
+<label class="horo-option"><input type="checkbox" name="life" value="Family and children">Family &amp; Children</label>
+<label class="horo-option"><input type="checkbox" name="life" value="Property and assets">Property &amp; Assets</label>
+<label class="horo-option"><input type="checkbox" name="life" value="Travel and foreign settlement">Travel &amp; Foreign Settlement</label>
+<label class="horo-option"><input type="checkbox" name="life" value="Personal growth and life purpose">Personal Growth &amp; Life Purpose</label>
+<label class="horo-option"><input type="checkbox" name="life" value="Wellbeing and peace of mind">Wellbeing &amp; Peace of Mind</label>
+<label class="horo-option"><input type="checkbox" name="life" value="Important decisions and timing">Important Decisions &amp; Timing</label>
+</div></div>
+<div class="horo-check-group"><h3>Forecast &amp; Timing · കാലഘട്ട ഫലം</h3><div class="horo-options">
+<label class="horo-option"><input type="checkbox" name="forecast" value="Daily overview">Daily Overview</label>
+<label class="horo-option"><input type="checkbox" name="forecast" value="Weekly forecast">Weekly Forecast</label>
+<label class="horo-option"><input type="checkbox" name="forecast" value="Monthly forecast">Monthly Forecast</label>
+<label class="horo-option"><input type="checkbox" name="forecast" value="Annual forecast">Annual Forecast</label>
+<label class="horo-option"><input type="checkbox" name="forecast" value="Current Dasha period">Current Dasha Period</label>
+<label class="horo-option"><input type="checkbox" name="forecast" value="Upcoming planetary transits">Upcoming Planetary Transits</label>
+<label class="horo-option"><input type="checkbox" name="forecast" value="Favourable periods and planning">Favourable Periods &amp; Planning</label>
+<label class="horo-option"><input type="checkbox" name="forecast" value="Specific event timing">Specific Event Timing</label>
+</div></div>
+<div class="horo-check-group"><h3>Compatibility &amp; Remedies · പൊരുത്തവും പരിഹാരവും</h3><div class="horo-options">
+<label class="horo-option"><input type="checkbox" name="remedy" value="Marriage matching / porutham">Marriage Matching / Porutham</label>
+<label class="horo-option"><input type="checkbox" name="remedy" value="Relationship compatibility">Relationship Compatibility</label>
+<label class="horo-option"><input type="checkbox" name="remedy" value="Dosha review">Dosha Review</label>
+<label class="horo-option"><input type="checkbox" name="remedy" value="Traditional parihara guidance">Traditional Parihara Guidance</label>
+<label class="horo-option"><input type="checkbox" name="remedy" value="Gemstone guidance">Gemstone Guidance</label>
+<label class="horo-option"><input type="checkbox" name="remedy" value="Prayer and spiritual practices">Prayer &amp; Spiritual Practices</label>
+<label class="horo-option"><input type="checkbox" name="remedy" value="Vastu considerations">Vastu Considerations</label>
+<label class="horo-option"><input type="checkbox" name="remedy" value="No remedies, analysis only">No Remedies, Analysis Only</label>
+</div></div>
 </div>
-<form id="birthForm">
-<label>Name</label>
-<input id="name" type="text" required>
-<label>Gender</label>
-<select id="gender" required>
-<option value="">Select Gender</option>
-<option>Male</option>
-<option>Female</option>
-</select>
-<label>Date of Birth</label>
-<input id="dob" type="date" required>
-<label>Birth Time</label>
-<input id="birthTime" type="time" required>
-<label>Consultation Type</label>
-<select id="consultType" required>
-<option value="">Select Consultation Type</option>
-<option>01. Horoscope &amp; Birth Chart Services</option>
-<option>02. Gemstone &amp; Astro Remedies</option>
-<option>03. Dosham, Papam &amp; Spiritual Remedies</option>
-<option>04. Love, Marriage &amp; Relationship Guidance</option>
-<option>05. Breakup &amp; Relationship Failure</option>
-<option>06. Family &amp; Parenting Matters</option>
-<option>07. Career, Business &amp; Finance</option>
-<option>08. Education &amp; Competitive Success</option>
-<option>09. Abroad &amp; Settlement</option>
-<option>10. Mental Health, Anxiety &amp; Panic Support</option>
-<option>11. Holistic Healing Therapies</option>
-<option>12. Vastu &amp; Energy Alignment</option>
-<option>13. Numerology &amp; Destiny Analysis</option>
-<option>14. Life Purpose &amp; Major Decisions</option>
-</select>
-<label>Birth District (Kerala)</label>
-<select id="birthDistrict">
-<option value="">Not from Kerala</option>
-<option>Thiruvananthapuram</option><option>Kollam</option><option>Pathanamthitta</option><option>Alappuzha</option><option>Kottayam</option><option>Idukki</option><option>Ernakulam</option><option>Thrissur</option><option>Palakkad</option><option>Malappuram</option><option>Kozhikode</option><option>Wayanad</option><option>Kannur</option><option>Kasaragod</option>
-</select>
-<div id="outsideKerala" class="hidden">
-<label>Birth Place (Outside Kerala)</label>
-<input id="otherPlace" type="text" placeholder="City, State, Country">
+
+<div class="horo-form-grid" style="margin-top:20px">
+<div class="horo-field full"><label for="hQuestion">Specific Question / Focus Area <small>പ്രത്യേകമായി അറിയേണ്ട കാര്യം</small></label><textarea id="hQuestion" name="question" placeholder="Mention the question, concern, or time period you want us to focus on."></textarea></div>
+<div class="horo-field full"><label for="hExtra">Additional Details (Optional) <small>കൂടുതൽ വിവരങ്ങൾ</small></label><textarea id="hExtra" name="additional" placeholder="Any relevant context you would like to share."></textarea></div>
 </div>
-<div class="info-box">
-<strong>Personalized Consultation Notice</strong>
-<p>This is not a generic reading. Your birth details are carefully analyzed to provide accurate astrological insights combined with psychological understanding.</p>
-<p>Every recommendation is aligned to your life path, challenges, and future direction. All shared information is handled with complete confidentiality and sincerity.</p>
-</div>
-<input type="submit" value="Submit via WhatsApp">
+<div class="horo-note"><strong>Important:</strong> Horoscope readings are traditional interpretive guidance, not guaranteed predictions or a substitute for professional medical, legal or financial advice. Share only details needed for your enquiry. Birth time may be marked unknown when unavailable.</div>
+<div class="horo-actions"><button class="horo-submit" type="submit">Send Selected Horoscope Request via WhatsApp</button><button class="horo-reset" type="reset">Clear Selections</button></div>
 </form>
 </div>
-</div>
-<script>
-const dobInput=document.getElementById("dob");
-const today=new Date();
-dobInput.max=today.toISOString().split("T")[0];
-const minDate=new Date();
-minDate.setFullYear(today.getFullYear()-100);
-dobInput.min=minDate.toISOString().split("T")[0];
-const district=document.getElementById("birthDistrict");
-const outside=document.getElementById("outsideKerala");
-const otherPlaceInput=document.getElementById("otherPlace");
-function toggleOutsidePlace(){
- if(district.value===""){outside.classList.remove("hidden");}
- else{outside.classList.add("hidden");otherPlaceInput.value="";}
-}
-toggleOutsidePlace();
-district.addEventListener("change",toggleOutsidePlace);
-document.getElementById("birthForm").onsubmit=function(e){
-e.preventDefault();
-const nameVal=document.getElementById("name").value.trim();
-const genderVal=document.getElementById("gender").value;
-const dobVal=dobInput.value;
-const timeVal=document.getElementById("birthTime").value;
-const consultVal=document.getElementById("consultType").value;
-const districtVal=district.value;
-const otherPlaceVal=otherPlaceInput.value.trim();
-if(districtVal===""&&otherPlaceVal===""){
-alert("Please select a Kerala district or enter a birth place outside Kerala.");
-return;
-}
-const placeVal=districtVal||otherPlaceVal;
-const message=`Hi Astro Talker 🪐
-I Need Astrology Consultation.
-Name: ${nameVal}
-Gender: ${genderVal}
-Date of Birth: ${dobVal}
-Birth Time: ${timeVal}
-Birth Place: ${placeVal}
-Consultation Type: ${consultVal}
-If You Found This Consultation Helpful, Please Recommend It To Your Friends And Family Using This Link: https://astrotalker.in Dakshina Can Be Offered Via The QR Code.`;
-window.open("https://wa.me/919447342070?text="+encodeURIComponent(message),"_blank");
-};
-</script>
-<footer style="max-width:480px;margin:6px auto 0;padding:12px 15px;background:linear-gradient(135deg,#0f172a,#1e293b);border:1px solid rgba(255,255,255,.08);border-radius:14px;box-shadow:0 4px 15px rgba(0,0,0,.35);text-align:center;font-family:Poppins,sans-serif;font-size:12px;line-height:1.7;color:#f1f5f9;">© <strong style="color:#FFD700;">Astro Talker</strong> | Spiritual Guidance &amp; Clarity | All Rights Reserved By <strong style="color:#FFD700;">OJILZTAG.COM</strong></footer>
-<script src="assets/js/app.js?v=home-first-20261231"></script>
+</section>
 
+<section class="horo-section" style="background:#0c1018;border-block:1px solid var(--h-line)">
+<div class="horo-wrap">
+<div class="horo-section-head"><p class="eyebrow">EXPLORE THE HOROSCOPE AREAS</p><h2>What Can Be Included?</h2><p>Choose the relevant topics in the form above. The following overview explains the major areas available for a structured horoscope enquiry.</p></div>
+<div class="horo-categories">
+<article class="horo-category"><span class="number">01 · FOUNDATION</span><h3>Birth Chart</h3><p>Lagna, houses, planetary placements, Rasi and divisional-chart review.</p><p class="ml" lang="ml">ലഗ്നം, ഭാവങ്ങൾ, ഗ്രഹനില, രാശി, വർഗ്ഗ ചാർട്ടുകൾ.</p></article>
+<article class="horo-category"><span class="number">02 · IDENTITY</span><h3>Rasi &amp; Nakshatra</h3><p>Moon sign, birth star, pada and traditional chart identifiers.</p><p class="ml" lang="ml">രാശി, നക്ഷത്രം, പാദം എന്നിവയുടെ അടിസ്ഥാന വിലയിരുത്തൽ.</p></article>
+<article class="horo-category"><span class="number">03 · PERIODS</span><h3>Dasha &amp; Transit</h3><p>Mahadasha, Bhukti and major planetary transit themes.</p><p class="ml" lang="ml">ദശ, ഭുക്തി, ഗോചാരം എന്നിവയുടെ കാലഘട്ട പഠനം.</p></article>
+<article class="horo-category"><span class="number">04 · LIFE</span><h3>Career &amp; Business</h3><p>Work direction, professional choices, enterprise and financial themes.</p><p class="ml" lang="ml">തൊഴിൽ, കരിയർ, ബിസിനസ്, സാമ്പത്തിക കാര്യങ്ങൾ.</p></article>
+<article class="horo-category"><span class="number">05 · RELATIONSHIPS</span><h3>Love &amp; Marriage</h3><p>Compatibility, marriage matching, family themes and relationship questions.</p><p class="ml" lang="ml">പ്രണയം, വിവാഹം, പൊരുത്തം, കുടുംബബന്ധങ്ങൾ.</p></article>
+<article class="horo-category"><span class="number">06 · PLANNING</span><h3>Forecast &amp; Timing</h3><p>Selected forecast window, significant periods and decision planning.</p><p class="ml" lang="ml">ദിവസം, മാസം, വർഷം, പ്രധാന തീരുമാനങ്ങളുടെ സമയം.</p></article>
+</div>
+</div>
+</section>
+
+<section class="horo-section">
+<div class="horo-wrap">
+<div class="horo-section-head"><p class="eyebrow">A CLEAR PROCESS</p><h2>How Your Request Works</h2></div>
+<div class="horo-steps">
+<div class="horo-step"><b>01 · Share Birth Details</b><p>Enter your date, time accuracy and place of birth. Unknown details can be left unspecified where allowed.</p></div>
+<div class="horo-step"><b>02 · Select Your Topics</b><p>Tick one or more horoscope, chart, forecast, life-area or compatibility topics for your enquiry.</p></div>
+<div class="horo-step"><b>03 · Review on WhatsApp</b><p>Your selections are collected into one message. Review it and press Send in WhatsApp to submit your request.</p></div>
+</div>
+</div>
+</section>
+<div class="horo-backlink"><a href="index.html">← Back to Astro Talker Home</a></div>
+</main>
+<footer class="at-site-footer"><div class="at-footer-brand">ASTRO TALKER</div><div class="at-footer-tag">BLACK • DEEP • PRECISE</div><div>© <span id="year">2026</span> Astro Talker · All Rights Reserved By OJILZTAG.COM</div></footer>
+<script src="assets/js/app.js?v=home-first-20261231"></script>
+<script>
+(()=> {
+ const form=document.getElementById("horoscopeForm");
+ const dob=document.getElementById("hDob");
+ const today=new Date();
+ const localDate=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+ dob.max=localDate;
+ const earliest=new Date(today);earliest.setFullYear(earliest.getFullYear()-110);
+ dob.min=new Date(earliest.getTime()-earliest.getTimezoneOffset()*60000).toISOString().slice(0,10);
+ const pick=name=>Array.from(form.querySelectorAll('input[name="'+name+'"]:checked')).map(el=>el.value);
+ form.addEventListener("submit",event=>{
+  event.preventDefault();
+  if(!form.reportValidity())return;
+  const d=new FormData(form);
+  const name=d.get("name").trim();
+  const mobile=d.get("mobile").trim();
+  const birthPlace=d.get("birthPlace").trim();
+  const selected={
+   "Horoscope & Chart Analysis":pick("chart"),
+   "Life Areas":pick("life"),
+   "Forecast & Timing":pick("forecast"),
+   "Compatibility & Remedies":pick("remedy")
+  };
+  const selectedLines=Object.entries(selected).map(([heading,items])=>heading+": "+(items.length?items.join(", "):"No specific selection")).join("\n");
+  const message=[
+   "ASTRO TALKER — HOROSCOPE & BIRTH CHART REQUEST 🪐",
+   "",
+   "Name: "+name,
+   "Mobile: "+mobile,
+   "Gender: "+d.get("gender"),
+   "Date of Birth: "+d.get("dob"),
+   "Birth Time: "+(d.get("birthTime")||"Not provided"),
+   "Birth Time Accuracy: "+d.get("timeAccuracy"),
+   "Birth Place: "+birthPlace,
+   "Birth Country: "+d.get("birthCountry"),
+   "Kerala District: "+(d.get("district")||"Not specified"),
+   "Known Rasi: "+(d.get("rasi")||"Not known"),
+   "Known Nakshatra: "+(d.get("nakshatra")||"Not known"),
+   "Forecast Period: "+d.get("forecastPeriod"),
+   "Preferred Language: "+d.get("language"),
+   "",
+   selectedLines,
+   "",
+   "Specific Question: "+(d.get("question").trim()||"Not specified"),
+   "Additional Details: "+(d.get("additional").trim()||"Not specified"),
+   "",
+   "Please review my selected horoscope enquiry and let me know the next steps."
+  ].join("\n");
+  const url="https://wa.me/919447342070?text="+encodeURIComponent(message);
+  const opened=window.open(url,"_blank","noopener,noreferrer");
+  if(!opened)window.location.href=url;
+ });
+})();
+</script>
 </body>
 </html>
