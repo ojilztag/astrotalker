@@ -2,7 +2,7 @@ const menuButton=document.querySelector(".menu");
 const nav=document.querySelector("header nav");
 /* Keep one explicit Home link at the top of every page menu. */
 if(nav){
- nav.querySelectorAll(":scope > a").forEach(a=>{if(a.textContent.trim().toLowerCase()==="home")a.remove();});
+ // Keep the Home link visible; it is the first item in every shared navigation menu.
  const home=document.createElement("a");
  home.className="home-nav-link";
  home.textContent="Home";
