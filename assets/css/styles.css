@@ -1060,3 +1060,9 @@ html body.home-clone #consultation.shared-consultation .shared-consultation-note
  .astro-picker-columns::after{height:42px!important}
  .astro-picker-wheel .astro-picker-option.is-selected{font-size:17px!important}
 }
+
+/* Keep the selected row exactly aligned with the shared central gold band. */
+.astro-picker-columns{scroll-snap-type:none!important}
+.astro-picker-wheel{scroll-snap-type:y mandatory!important;scroll-padding-block:calc(50% - 18px)!important}
+.astro-picker-wheel .astro-picker-option{scroll-snap-align:center!important;scroll-snap-stop:always!important}
+.astro-picker-wheel .astro-wheel-spacer{scroll-snap-align:none!important}
