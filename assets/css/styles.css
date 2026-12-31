@@ -455,3 +455,42 @@ html{scroll-behavior:smooth}
  .home-clone .site-header .brand img{max-height:51px}
  .home-clone .site-header nav{max-height:calc(100dvh - 122px)}
 }
+
+/* Balanced mobile header proportions — modest reduction, not compressed */
+@media(max-width:980px){
+ .home-clone .topline{
+   min-height:42px;height:42px;padding:7px 10px;
+   font-size:clamp(13px,3.2vw,16px);letter-spacing:.015em;
+ }
+ .home-clone .site-header{
+   top:42px;height:78px;min-height:78px;
+   grid-template-columns:44px minmax(0,1fr) 44px;
+   padding:0 14px;
+ }
+ .home-clone .site-header .menu{
+   width:40px;height:42px;min-width:40px;min-height:42px;
+   font-size:29px;
+ }
+ .home-clone .site-header .brand{
+   max-width:min(100%,330px);padding:3px 4px;
+ }
+ .home-clone .site-header .brand img{
+   max-height:53px;width:100%;object-fit:contain;
+ }
+ .home-clone .site-header nav{
+   max-height:calc(100dvh - 120px);
+ }
+}
+@media(max-width:390px){
+ .home-clone .topline{height:40px;min-height:40px;font-size:13px}
+ .home-clone .site-header{
+   top:40px;height:72px;min-height:72px;
+   grid-template-columns:40px minmax(0,1fr) 40px;padding:0 10px;
+ }
+ .home-clone .site-header .menu{
+   width:38px;height:40px;min-width:38px;min-height:40px;font-size:27px;
+ }
+ .home-clone .site-header .brand{max-width:100%;padding:2px 2px}
+ .home-clone .site-header .brand img{max-height:48px}
+ .home-clone .site-header nav{max-height:calc(100dvh - 112px)}
+}
