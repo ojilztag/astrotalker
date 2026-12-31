@@ -14,10 +14,35 @@ menuButton?.addEventListener("click",()=>{const open=nav.classList.toggle("open"
 document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");menuButton?.setAttribute("aria-expanded","false");}));
 document.querySelector("#year")?.replaceChildren(String(new Date().getFullYear()));
 document.querySelectorAll(".shared-consultation-form").forEach(form=>form.addEventListener("submit",event=>{
- event.preventDefault();const data=new FormData(form);const requiredNames=["name","gender","dob","birthTime","consultationType","district"];for(const key of requiredNames){const control=form.querySelector(`[name="${key}"]`);if(!control||!String(data.get(key)||"").trim()){control?.setCustomValidity("Please select or enter this detail.");control?.reportValidity();control?.addEventListener("input",()=>control.setCustomValidity(""),{once:true});control?.addEventListener("change",()=>control.setCustomValidity(""),{once:true});return;}control.setCustomValidity("");}if(!form.reportValidity())return;
+ event.preventDefault();
+ const data=new FormData(form);
+ const requiredNames=["name","gender","dob","birthTime","consultationType","district"];
  const district=(data.get("district")||"").trim();
  const birthPlace=(data.get("birthPlace")||"").trim();
- if(district==="Not from Kerala"&&!birthPlace){const place=form.querySelector("[name=\"birthPlace\"]");place?.setCustomValidity("Please enter your birth place.");place?.reportValidity();place?.addEventListener("input",()=>place.setCustomValidity(""),{once:true});return;}
+ const missing=[];
+ for(const key of requiredNames){
+  const control=form.querySelector(`[name="${key}"]`);
+  if(!control)continue;
+  const empty=!String(data.get(key)||"").trim();
+  control.setCustomValidity(empty?"Please complete this field before submitting.":"");
+  if(empty)missing.push(control);
+ }
+ const place=form.querySelector("[name=\"birthPlace\"]");
+ if(place){
+  const requiredPlace=district==="Not from Kerala";
+  place.required=requiredPlace;
+  place.disabled=!requiredPlace;
+  place.setCustomValidity(requiredPlace&&!birthPlace?"Please enter your birth place before submitting.":"");
+  if(requiredPlace&&!birthPlace)missing.push(place);
+ }
+ if(missing.length){
+  const first=missing[0];
+  first.scrollIntoView({behavior:"smooth",block:"center"});
+  first.focus({preventScroll:true});
+  first.reportValidity();
+  return;
+ }
+ if(!form.reportValidity())return;
  const fields=[["Name",data.get("name")],...(String(data.get("mobile")||"").trim()?[["Mobile",String(data.get("mobile")).trim()]]:[]),["Gender",data.get("gender")],["Date of Birth",data.get("dob")],["Time of Birth",data.get("birthTime")],["Consultation Type",data.get("consultationType")],["Birth District",district]];
  if(district==="Not from Kerala"&&birthPlace)fields.push(["Birth Place",birthPlace]);
  const isHoroscope=String(data.get("consultationType")||"").toLowerCase().includes("horoscope");
