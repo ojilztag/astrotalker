@@ -19,7 +19,9 @@ document.querySelectorAll(".shared-consultation-form").forEach(form=>form.addEve
  const birthPlace=(data.get("birthPlace")||"").trim();
  const fields=[["Name",data.get("name")],["Mobile",data.get("mobile")],["Gender",data.get("gender")],["Date of Birth",data.get("dob")],["Time of Birth",data.get("birthTime")||"Not provided"],["Consultation Type",data.get("consultationType")],["Birth District",district]];
  if(district==="Not from Kerala"&&birthPlace)fields.push(["Birth Place",birthPlace]);
- const message="ASTRO TALKER — CONSULTATION REQUEST\n\n"+fields.map(([k,v])=>k+": "+v).join("\n")+"\n\nPlease contact me regarding this consultation request.";
+ const isHoroscope=String(data.get("consultationType")||"").toLowerCase().includes("horoscope");
+ const heading=isHoroscope?"ASTRO TALKER — HOROSCOPE CONSULTATION REQUEST":"ASTRO TALKER — CONSULTATION REQUEST";
+ const message=heading+"\\n\\n"+fields.map(([k,v])=>k+": "+v).join("\\n")+"\\n\\nCONSULTATION & RESPONSE INFORMATION\\nThis is a consultation request, not an instant horoscope report.\\nYour submitted details will be used for consultation purposes only.\\nConsultation Hours: 10:00 AM – 5:00 PM\\nResponse time may vary depending on request volume. We will contact you during consultation hours.\\nConsultation Dakshina is applicable.\\n\\nPlease review my details and contact me regarding this consultation request.";
  window.open("https://wa.me/919447342070?text="+encodeURIComponent(message),"_blank","noopener");
 }));
 function shareSite(){const shareText="🌼 ASTRO TALKER 🌼\nBLACK • DEEP • PRECISE\nPersonalized Guidance • Career • Love • Business • Life\nhttps://astrotalker.in/";const data={title:"ASTRO TALKER",text:shareText,url:"https://astrotalker.in/"};if(navigator.share){navigator.share(data).catch(e=>{if(e?.name!=="AbortError")window.open("https://wa.me/?text="+encodeURIComponent(shareText),"_blank","noopener");});}else{window.open("https://wa.me/?text="+encodeURIComponent(shareText),"_blank","noopener");}}
