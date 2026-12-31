@@ -21,8 +21,21 @@ input,select{width:100%;padding:10px;margin-bottom:12px;border:1px solid #ccc;bo
 input[type="submit"]{background:linear-gradient(135deg,#c62828,#e53935);color:#fff;padding:14px;border:none;border-radius:10px;cursor:pointer;font-size:16px;font-weight:bold;}
 .hidden{display:none;}
 </style>
+<style>
+/* ASTRO TALKER shared site identity */
+.at-site-topline{background:#08090b;color:#d4af37;text-align:center;font:600 10px/1.5 Poppins,Arial,sans-serif;letter-spacing:3px;padding:5px 10px}
+.at-site-header{position:relative;z-index:1000;background:#fff;color:#171717;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:9px max(14px,calc((100% - 1180px)/2));box-shadow:0 3px 16px rgba(0,0,0,.18);font-family:Poppins,Arial,sans-serif}
+.at-site-brand{display:flex;align-items:center;flex:0 0 auto}.at-site-brand img{display:block;width:clamp(145px,19vw,205px);height:auto;max-height:58px;object-fit:contain}
+.at-site-menu{display:none;border:1px solid #ddd;background:#fff;color:#111;border-radius:8px;padding:8px 11px;font-size:20px;cursor:pointer}
+.at-site-nav{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:4px 13px}.at-site-nav a{color:#171717;text-decoration:none;font:600 12px/1.5 Poppins,Arial,sans-serif;white-space:nowrap;padding:7px 0}.at-site-nav a:hover,.at-site-nav a:focus-visible{color:#b4232c;text-decoration:underline;text-underline-offset:4px}
+.at-site-footer{margin:0;padding:17px 14px;background:linear-gradient(135deg,#0b0d12,#1c2431);border-top:2px solid #b9973e;color:#e9edf3;text-align:center;font:12px/1.8 Poppins,Arial,sans-serif}.at-site-footer .at-footer-brand{font-weight:800;color:#f4c430;letter-spacing:1.5px}.at-site-footer .at-footer-tag{color:#d4af37;font-weight:600;letter-spacing:2px;font-size:11px}
+@media(max-width:900px){.at-site-header{flex-wrap:wrap;padding:8px 13px}.at-site-menu{display:block}.at-site-nav{display:none;flex:0 0 100%;width:100%;padding:8px 2px 5px;justify-content:flex-start;gap:5px 15px}.at-site-nav.at-open{display:flex}.at-site-nav a{font-size:13px;padding:7px 2px}}
+</style>
 </head>
 <body>
+<div class="at-site-topline">BLACK • DEEP • PRECISE</div>
+<header class="at-site-header"><a class="at-site-brand" href="index.html" aria-label="Astro Talker Home"><img src="https://assets.zyrosite.com/M3Qoc7Xd1AxAK7KG/20241003_083412-rjlMHOjfLkIhiXvb.png" alt="ASTRO TALKER"></a><button class="at-site-menu" type="button" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="at-site-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="pricing.html">Pricing</a><a href="why-astro-talker.html">Why? Us!</a><a href="services.html">Services</a><a href="remedies.html">Remedies</a><a href="exam-stress.html">Exam Stress</a><a href="horoscope.html">Horoscope</a><a href="dakshina.html">Dakshina</a><a href="hastha-astro.html">Hastha Astro</a><a href="testimonials.html">Testimonials</a><a href="index.html#media">Media</a></nav></header>
+
 <div class="frame">
 <div class="inner">
 <div class="header-box">
@@ -123,5 +136,8 @@ If You Found This Consultation Helpful, Please Recommend It To Your Friends And 
 window.open("https://wa.me/919447342070?text="+encodeURIComponent(message),"_blank");
 };
 </script>
+<footer class="at-site-footer"><div class="at-footer-brand">ASTRO TALKER</div><div class="at-footer-tag">BLACK • DEEP • PRECISE</div><div>© Astro Talker | Spiritual Guidance &amp; Clarity | All Rights Reserved By <strong style="color:#f4c430">OJILZTAG.COM</strong></div></footer>
+<script>(function(){var b=document.querySelector('.at-site-menu'),n=document.querySelector('.at-site-nav');if(b&&n){b.addEventListener('click',function(){var open=n.classList.toggle('at-open');b.setAttribute('aria-expanded',String(open));b.textContent=open?'✕':'☰';});}})();</script>
+
 </body>
 </html>
