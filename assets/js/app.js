@@ -79,7 +79,7 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
  function valuesFor(key){
   if(key==="day")return Array.from({length:daysInMonth()},(_,i)=>i+1);
   if(key==="month")return months.map((_,i)=>i+1);
-  if(key==="year"){const currentYear=new Date().getFullYear();return Array.from({length:201},(_,i)=>currentYear-100+i);}
+  if(key==="year"){const currentYear=new Date().getFullYear();return Array.from({length:101},(_,i)=>currentYear-i);}
   if(key==="hour")return Array.from({length:12},(_,i)=>i+1);
   if(key==="minute")return Array.from({length:60},(_,i)=>i);
   return ["AM","PM"];
