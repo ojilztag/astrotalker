@@ -215,3 +215,8 @@ html{scroll-behavior:smooth}
 #consultation .shared-consultation-form button#requestConsultation{display:flex!important;align-items:center!important;justify-content:center!important;box-sizing:border-box!important;width:100%!important;min-height:58px!important;margin:0!important;padding:14px 18px!important;border:0!important;border-radius:40px!important;background:linear-gradient(110deg,#e0bd3f,#f0d15b)!important;color:#171717!important;font-size:17px!important;font-weight:750!important;line-height:1.35!important;text-align:center!important;white-space:normal!important;box-shadow:0 8px 24px rgba(216,181,62,.2)!important;cursor:pointer!important}
 @media(min-width:700px){#consultation .shared-consultation-form .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:17px 20px!important}}
 @media(max-width:420px){#consultation.shared-consultation{width:calc(100% - 22px)!important;padding:20px 14px!important;margin:22px auto!important}#consultation .shared-consultation-card h2{font-size:23px!important}#consultation .shared-consultation-form label{font-size:13px!important}}
+
+/* Exact original Astro Talker logo asset supplied by the owner */
+.site-header .brand{display:flex;align-items:center;justify-content:center;flex:0 0 auto;line-height:0}
+.site-header .brand img{display:block;width:auto;height:58px;max-width:min(230px,42vw);object-fit:contain}
+@media(max-width:760px){.site-header .brand img{height:48px;max-width:190px}}
