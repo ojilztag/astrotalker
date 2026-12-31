@@ -17,33 +17,42 @@ document.querySelectorAll(".shared-consultation-form").forEach(form=>form.addEve
  event.preventDefault();
  const data=new FormData(form);
  const requiredNames=["name","gender","dob","birthTime","consultationType","district"];
- const district=(data.get("district")||"").trim();
- const birthPlace=(data.get("birthPlace")||"").trim();
- const missing=[];
- for(const key of requiredNames){
-  const control=form.querySelector(`[name="${key}"]`);
-  if(!control)continue;
-  const empty=!String(data.get(key)||"").trim();
-  control.setCustomValidity(empty?"Please complete this field before submitting.":"");
-  if(empty)missing.push(control);
- }
+ const district=String(data.get("district")||"").trim();
+ const birthPlace=String(data.get("birthPlace")||"").trim();
+ const checks=requiredNames.map(key=>({control:form.querySelector(`[name="${key}"]`),message:"Please complete this field before submitting."}));
  const place=form.querySelector("[name=\"birthPlace\"]");
  if(place){
   const requiredPlace=district==="Not from Kerala";
   place.required=requiredPlace;
   place.disabled=!requiredPlace;
-  place.setCustomValidity(requiredPlace&&!birthPlace?"Please enter your birth place before submitting.":"");
-  if(requiredPlace&&!birthPlace)missing.push(place);
+  if(requiredPlace)checks.push({control:place,message:"Please enter your birth place before submitting."});
  }
+ const missing=[];
+ checks.forEach(({control,message})=>{
+  if(!control)return;
+  const empty=!String(control.value||"").trim();
+  const field=control.closest(".form-field");
+  let note=field?.querySelector(".field-validation-error");
+  if(empty){
+   missing.push(control);
+   control.setAttribute("aria-invalid","true");
+   if(field)field.classList.add("has-validation-error");
+   if(!note&&field){note=document.createElement("span");note.className="field-validation-error";note.setAttribute("role","alert");field.appendChild(note);}
+   if(note)note.textContent=message;
+  }else{
+   control.setAttribute("aria-invalid","false");
+   field?.classList.remove("has-validation-error");
+   note?.remove();
+  }
+  control.setCustomValidity("");
+ });
  if(missing.length){
   const first=missing[0];
   first.scrollIntoView({behavior:"smooth",block:"center"});
   first.focus({preventScroll:true});
-  first.reportValidity();
   return;
  }
- if(!form.reportValidity())return;
- const fields=[["Name",data.get("name")],...(String(data.get("mobile")||"").trim()?[["Mobile",String(data.get("mobile")).trim()]]:[]),["Gender",data.get("gender")],["Date of Birth",data.get("dob")],["Time of Birth",data.get("birthTime")],["Consultation Type",data.get("consultationType")],["Birth District",district]];
+ const fields=[["Name",data.get("name")],["Gender",data.get("gender")],["Date of Birth",data.get("dob")],["Time of Birth",data.get("birthTime")],["Consultation Type",data.get("consultationType")],["Birth District",district]];
  if(district==="Not from Kerala"&&birthPlace)fields.push(["Birth Place",birthPlace]);
  const isHoroscope=String(data.get("consultationType")||"").toLowerCase().includes("horoscope");
  const heading=isHoroscope?"ASTRO TALKER — HOROSCOPE CONSULTATION REQUEST":"ASTRO TALKER — CONSULTATION REQUEST";
