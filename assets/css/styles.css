@@ -76,3 +76,14 @@
 .consult-card .consult-note strong{display:block;text-align:center;margin-bottom:8px;color:#f4d45a}
 .consult-card .consult-note p{margin:7px 0;color:#e8eaf0}
 .consult-card .hidden{display:none}
+
+
+/* Astro Media Hub supplied homepage design */
+@keyframes floatGlow{0%,100%{transform:translateY(0)}50%{transform:translateY(20px)}}
+@keyframes pulseVideo{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@media(max-width:768px){
+  .media-section .astro-media-card{padding:18px 18px 10px!important;border-radius:20px!important}
+  .media-section .astro-media-card h2{font-size:24px!important}
+  .media-section .astro-media-card>div:first-child>div:first-child{width:58px!important;height:58px!important;font-size:22px!important}
+  .media-section .astro-video-features span{font-size:12px!important;padding:9px!important;white-space:normal}
+}
