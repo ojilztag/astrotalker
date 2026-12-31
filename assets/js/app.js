@@ -104,6 +104,8 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
     button.textContent=key==="month"?months[value-1]:key==="minute"?pad(value):value;
     button.dataset.value=value;
     [["display","flex"],["align-items","center"],["justify-content","center"],["width","100%"],["height","36px"],["min-height","36px"],["max-height","36px"],["margin","0"],["padding","0 2px"],["border","0"],["border-bottom","1px solid #e7ebf0"],["border-radius","0"],["background","transparent"],["color","#172033"],["-webkit-text-fill-color","#172033"],["font-size","16px"],["font-weight","650"],["box-shadow","none"],["scroll-snap-align","center"]].forEach(([prop,val])=>button.style.setProperty(prop,val,"important"));
+    button.setAttribute("aria-pressed",String(String(value)===String(state[key])));
+    if(String(value)===String(state[key]))button.classList.add("is-selected");
     button.addEventListener("click",()=>{
      state[key]=wheelValue(key,value);
      if(key==="month"&&state.day>daysInMonth())state.day=daysInMonth();
@@ -119,7 +121,15 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
     scrollTimer=setTimeout(()=>{
      const center=wheel.scrollTop+wheel.clientHeight/2;let nearest=null,distance=Infinity;
      [...wheel.children].forEach(button=>{const delta=Math.abs(button.offsetTop+button.offsetHeight/2-center);if(delta<distance){distance=delta;nearest=button;}});
-     if(nearest){state[key]=wheelValue(key,nearest.dataset.value);if(key==="month"&&state.day>daysInMonth())state.day=daysInMonth();}
+     if(nearest){
+      state[key]=wheelValue(key,nearest.dataset.value);
+      if(key==="month"&&state.day>daysInMonth())state.day=daysInMonth();
+      [...wheel.children].forEach(item=>{
+       const active=item===nearest;
+       item.classList.toggle("is-selected",active);
+       item.setAttribute("aria-pressed",String(active));
+      });
+     }
     },120);
    },{passive:true});
   });
