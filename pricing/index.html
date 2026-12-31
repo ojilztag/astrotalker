@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Astro Talker Services</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#0c0c0c;color:#f5f5f5;line-height:1.6}
+.container{width:min(1150px,100%);margin:15px auto;padding:15px}
+h1{text-align:center;font-size:28px;line-height:1.35;margin:10px 0;color:#facc15}
+.subtitle{text-align:center;margin:0 0 25px;color:#ccc;font-size:14px}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{min-width:0;background:#1a1a1a;padding:18px;border-radius:8px;border:1px solid #facc15;transition:box-shadow .25s ease}
+.card:hover{box-shadow:0 0 10px rgba(250,204,21,.35)}
+.service-title{font-size:17px;font-weight:700;line-height:1.4;color:#facc15;margin-bottom:6px}
+.price{font-size:16px;font-weight:700;margin-bottom:8px;color:#fff}
+.description{font-size:13px;line-height:1.7;color:#ddd;overflow-wrap:anywhere}
+footer{text-align:center;padding:12px 15px;margin:25px auto 0;max-width:1150px;font-size:13px;line-height:1.6;color:#aaa;border-top:1px solid #333}
+@media(max-width:600px){.container{margin:8px auto;padding:12px}h1{font-size:22px}.subtitle{font-size:13px;margin-bottom:20px}.pricing-grid{grid-template-columns:1fr;gap:13px}.card{padding:16px}.service-title{font-size:16px}.description{font-size:13px}}
+@media(min-width:601px) and (max-width:767px){.pricing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Astro Talker Professional Services</h1>
+<div class="subtitle">Astrology • Psychology • Spiritual Consulting</div>
+<div class="pricing-grid">
+<div class="card"><div class="service-title">Horoscope Analysis + PDF Report</div><div class="price">FREE</div><div class="description">Complete birth chart evaluation with life-pattern insights delivered as PDF.<br><br>ജനന തീയതി, സമയം, സ്ഥലം എന്നിവയെ അടിസ്ഥാനമാക്കി സമഗ്ര ജാതക വിശകലനം. തൊഴിൽ, വിവാഹം, സാമ്പത്തികം, ആരോഗ്യം, മാനസിക പ്രവണതകൾ എന്നിവ ഉൾപ്പെടുത്തി വിശദമായ റിപ്പോർട്ട് PDF രൂപത്തിൽ നൽകുന്നു.</div></div>
+<div class="card"><div class="service-title">Marriage Compatibility Analysis</div><div class="price">&#8377; 300</div><div class="description">Compatibility review between two horoscopes including emotional and practical harmony.<br><br>രണ്ട് ജാതകങ്ങൾ തമ്മിലുള്ള വിവാഹ പൊരുത്തം ശാസ്ത്രീയ ജ്യോതിഷ മാനദണ്ഡങ്ങൾ പ്രകാരം പരിശോധിക്കുന്നു. മാനസിക സാമ്യം, കുടുംബ സ്ഥിരത, ഭാവി ബന്ധ സാധ്യതകൾ എന്നിവ വിലയിരുത്തുന്നു.</div></div>
+<div class="card"><div class="service-title">Astrological &amp; Psychological Consultation</div><div class="price">&#8377; 1000</div><div class="description">Integrated session combining astrology with mental clarity guidance.<br><br>ജ്യോതിഷ വിശകലനവും മാനസിക നിർദ്ദേശങ്ങളും ഏകീകരിച്ച വ്യക്തിഗത കൗൺസൾട്ടേഷൻ. ആശയക്കുഴപ്പങ്ങൾ, തീരുമാനം എടുക്കൽ, മാനസിക സമ്മർദ്ദം എന്നിവയ്ക്ക് വ്യക്തമായ മാർഗനിർദ്ദേശം നൽകുന്നു.</div></div>
+<div class="card"><div class="service-title">Gemstone Remedies (With Consultation)</div><div class="price">Starting from &#8377; 1500</div><div class="description">Personalized gemstone suggestions based on planetary imbalance.<br><br>ഗ്രഹസ്ഥിതികൾ വിലയിരുത്തി അനുയോജ്യമായ രത്ന നിർദ്ദേശങ്ങൾ നൽകുന്നു. ധാരണ മാർഗം, സമയം, അനുബന്ധ നിർദ്ദേശങ്ങൾ എന്നിവ ഉൾപ്പെടുത്തി സമഗ്ര മാർഗനിർദേശം.</div></div>
+<div class="card"><div class="service-title">Rasa Nadi Urukk &amp; Remedy</div><div class="price">&#8377; 2000</div><div class="description">Subtle energy reading with corrective guidance.<br><br>സൂക്ഷ്മ ഊർജ പ്രവാഹങ്ങളും നാഡീ നിലകളും വിലയിരുത്തി വ്യക്തിഗത ദോഷങ്ങൾ തിരിച്ചറിയുന്നു. അതനുസരിച്ച് പരിഹാരവും ആത്മീയ മാർഗനിർദ്ദേശവും നൽകുന്നു.</div></div>
+<div class="card"><div class="service-title">Vastu &amp; Feng Shui Consultation</div><div class="price">&#8377; 2500</div><div class="description">Basic spatial energy assessment for home or office balance.<br><br>വീട്/ഓഫീസ് സ്ഥലങ്ങളുടെ ദിശാസംബന്ധമായ ദോഷങ്ങളും ഊർജ അസമത്വങ്ങളും വിലയിരുത്തുന്നു. സമതുലിതാവസ്ഥ ഉറപ്പാക്കാൻ പ്രായോഗിക നിർദ്ദേശങ്ങൾ നൽകുന്നു.</div></div>
+<div class="card"><div class="service-title">Curative &amp; Acu Massage Therapy</div><div class="price">&#8377; 3500</div><div class="description">Emotional release therapy through guided creative methods.<br><br>ശാരീരികവും മാനസികവുമായ സമ്മർദ്ദങ്ങൾ കുറയ്ക്കാൻ ക്രമീകരിച്ച തെറാപ്പി സെഷനുകൾ. മനശാന്തിയും ഊർജ സമതുലിതാവസ്ഥയും ലക്ഷ്യമാക്കുന്നു.</div></div>
+<div class="card"><div class="service-title">Psychological &amp; Safety Solutions</div><div class="price">&#8377; 5000</div><div class="description">Structured intervention for serious life instability or safety concerns.<br><br>ഗൗരവമായ മാനസിക അസ്ഥിരതകൾക്കും വ്യക്തിഗത പ്രതിസന്ധികൾക്കും ഘടനാപരമായ ഇടപെടൽ. ഘട്ടംഘട്ടമായ പരിഹാര മാർഗനിർദ്ദേശം നൽകുന്നു.</div></div>
+<div class="card"><div class="service-title">Pooja &amp; Spiritual Application Concepts</div><div class="price">&#8377; 10000</div><div class="description">Customized ritual frameworks designed for spiritual protection and cleansing.<br><br>ജാതകാവസ്ഥയും നിലവിലെ ജീവിത സാഹചര്യവും പരിഗണിച്ച് ആത്മീയ സംരക്ഷണത്തിനും ശുദ്ധീകരണത്തിനുമായി വ്യക്തിഗത പൂജാ രൂപകൽപ്പന.</div></div>
+<div class="card"><div class="service-title">Vastu Removal &amp; Structural Correction</div><div class="price">&#8377; 10000</div><div class="description">Identification and correction of severe structural energy imbalance.<br><br>ഗുരുതര വാസ്തു ദോഷങ്ങൾ കണ്ടെത്തി സ്ഥലഘടനയിലെ അസമത്വങ്ങൾ വിലയിരുത്തുന്നു. പ്രായോഗികവും ആത്മീയവുമായ പരിഹാര നിർദ്ദേശങ്ങൾ നൽകുന്നു.</div></div>
+<div class="card"><div class="service-title">Kshudra &amp; Advanced Removal Concepts</div><div class="price">&#8377; 25000</div><div class="description">Specialized intervention for severe negative energetic disturbances.<br><br>ശക്തമായ നെഗറ്റീവ് ഊർജ സ്വാധീനങ്ങൾ, അപ്രത്യക്ഷ തടസ്സങ്ങൾ, ബന്ധങ്ങളിലും ജീവിത മുന്നേറ്റത്തിലും ഉണ്ടാകുന്ന വിരോധ പ്രവണതകൾ എന്നിവയുടെ വിശകലനം. ആത്മീയ സംരക്ഷണവും ശുദ്ധീകരണ മാർഗങ്ങളും നിർദ്ദേശിക്കുന്നു.</div></div>
+<div class="card"><div class="service-title">Mantra Prayoga Karma – Full Version</div><div class="price">&#8377; 50000</div><div class="description">Complete structured mantra prayoga Karma with advanced removals.<br><br>സമഗ്ര മന്ത്ര പ്രയോഗ കർമ്മങ്ങൾ ഉൾപ്പെടുത്തിയ പ്രത്യേക പരിഹാര പദ്ധതി. ആത്മീയ ശക്തിവർധനയും ദോഷ നിർമാർജനവും ലക്ഷ്യമാക്കിയ ഘടനാപരമായ പ്രക്രിയ. ക്ഷുദ്രസ്വഭാവമുള്ള നെഗറ്റീവ് ഊർജ സ്വാധീനങ്ങൾ മൂലമുണ്ടാകുന്ന ജീവിത തടസ്സങ്ങൾക്ക് ആത്മീയ സംരക്ഷണവും ദൃഢീകരണ മാർഗങ്ങളും നൽകുന്നു.</div></div>
+</div>
+</div>
+<footer>© <strong>Astro Talker</strong> | Spiritual Guidance &amp; Clarity | All Rights Reserved By OJILZTAG.COM</footer>
+</body>
+</html>
