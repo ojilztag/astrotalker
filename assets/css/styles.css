@@ -64,3 +64,6 @@
 .home-footer{background:#172238;border:1px solid #34435d;border-radius:20px;width:min(900px,91%);margin:25px auto 40px;text-align:center;padding:25px;color:#e9edf5;line-height:1.9}
 .home-footer strong{color:#f5d52e}
 @media(max-width:760px){.home-clone .site-header{height:78px;justify-content:flex-start;gap:18px}.home-clone .site-header nav{top:78px}.home-hero{grid-template-columns:1fr;padding:55px 7%;text-align:center}.hero-symbol{width:210px;height:210px;margin:auto}.hero-symbol span{font-size:85px}.home-section{width:91%;padding:30px 5%}.hastha-art{min-height:270px;gap:10px}.palm{font-size:100px}.palm-copy strong{font-size:27px}.quick-links>div{grid-template-columns:repeat(2,1fr);gap:16px}.consult-card{padding:24px 5%}}
+
+/* Live-source homepage additions */
+.rating-strip{display:flex;justify-content:center;align-items:center;gap:12px;margin:20px auto;padding:12px;border-radius:14px;background:#101a32;color:#e6c44b;max-width:340px}.rating-strip span{letter-spacing:3px;font-size:22px}.rating-strip strong{color:#fff;font-size:14px}.original-image-slot{max-width:768px;margin:0 auto 22px;border-radius:18px;overflow:hidden}.original-image-slot img{display:block;width:100%;height:auto;object-fit:cover}
