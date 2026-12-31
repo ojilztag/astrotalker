@@ -116,7 +116,10 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
    });
    const bottomSpacer=document.createElement("div");bottomSpacer.className="astro-wheel-spacer";bottomSpacer.setAttribute("aria-hidden","true");wheel.appendChild(bottomSpacer);
    const selected=[...wheel.querySelectorAll(".astro-picker-option")].find(button=>String(button.dataset.value)===String(state[key]));
-   if(selected)wheel.scrollTop=Math.max(0,selected.offsetTop-wheel.clientHeight/2+selected.clientHeight/2);
+   if(selected){
+    const target=selected.offsetTop-(wheel.clientHeight-selected.offsetHeight)/2;
+    wheel.scrollTop=Math.max(0,Math.min(wheel.scrollHeight-wheel.clientHeight,target));
+   }
    let scrollTimer;
    wheel.addEventListener("scroll",()=>{
     clearTimeout(scrollTimer);
