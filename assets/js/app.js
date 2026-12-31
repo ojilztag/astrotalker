@@ -136,7 +136,8 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
  }
  function closePanels(){datePanel.hidden=true;timePanel.hidden=true;activePanel=null;}
  function openDate(){
-  const current=now(),parsed=dob.value?new Date(dob.value+"T12:00:00"):current;
+  const current=now();let parsed=current;
+  if(dob.value){const iso=dob.value.match(/^(\\d{4})-(\\d{2})-(\\d{2})$/);const readable=dob.value.match(/^(\\d{1,2})\\s+([A-Za-z]{3})\\s+(\\d{4})$/);if(iso)parsed=new Date(Number(iso[1]),Number(iso[2])-1,Number(iso[3]),12);else if(readable){const mi=months.findIndex(m=>m.toLowerCase()===readable[2].toLowerCase());if(mi>=0)parsed=new Date(Number(readable[3]),mi,Number(readable[1]),12);}}
   state.day=parsed.getDate();state.month=parsed.getMonth()+1;state.year=Math.min(current.getFullYear(),Math.max(current.getFullYear()-100,parsed.getFullYear()));
   if(state.day>daysInMonth())state.day=daysInMonth();
   closePanels();datePanel.hidden=false;activePanel=datePanel;
@@ -155,7 +156,7 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
   panel.querySelector("[data-picker-cancel]").addEventListener("click",closePanels);
  });
  datePanel.querySelector("[data-picker-set]").addEventListener("click",()=>{
-  dob.value=state.year+"-"+pad(state.month)+"-"+pad(state.day);
+  dob.value=pad(state.day)+" "+months[state.month-1]+" "+state.year;
   dob.dispatchEvent(new Event("change",{bubbles:true}));closePanels();
  });
  timePanel.querySelector("[data-picker-set]").addEventListener("click",()=>{
