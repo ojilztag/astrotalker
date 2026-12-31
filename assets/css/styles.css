@@ -946,3 +946,9 @@ html body.home-clone #consultation.shared-consultation .shared-consultation-note
 .astro-picker-actions [data-picker-cancel]{background:#e9edf3!important;color:#263244!important}
 .astro-picker-actions [data-picker-set]{background:#edcf4d!important;color:#171717!important}
 @media(max-width:420px){.astro-inline-picker{padding:14px 9px 12px!important;border-radius:18px!important}.astro-picker-columns{gap:5px!important}.astro-picker-wheel{border-radius:11px!important}.astro-picker-actions{gap:8px!important}.astro-picker-actions button{height:46px!important;min-height:46px!important;max-height:46px!important}}
+
+
+/* Inline field-by-field validation for the consultation form */
+.shared-consultation-form .field-validation-error{display:block!important;margin:2px 0 0!important;color:#b42318!important;font-size:13px!important;font-weight:700!important;line-height:1.45!important}
+.shared-consultation-form .form-field.has-validation-error input,
+.shared-consultation-form .form-field.has-validation-error select{border:2px solid #c62828!important;box-shadow:0 0 0 3px rgba(198,40,40,.12)!important}
