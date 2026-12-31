@@ -21,3 +21,21 @@ document.querySelectorAll(".shared-consultation-form button[type='button']").for
  const message="ASTRO TALKER — CONSULTATION REQUEST\\nName: "+name+"\\nMobile: "+mobile+"\\nI would like to request an Astrology Consultation. Please contact me during consultation hours.";
  window.open("https://wa.me/919447342070?text="+encodeURIComponent(message),"_blank","noopener");
 }));
+
+/* Match the supplied district selector: Not from Kerala first, then Kerala districts.
+   Show the outside-Kerala place field only for that selection. */
+document.querySelectorAll(".shared-consultation-form").forEach(form=>{
+ const district=form.querySelector("#consultDistrict");
+ const placeField=form.querySelector("#birthPlaceField");
+ const place=form.querySelector("#consultBirthPlace");
+ if(!district||!placeField||!place)return;
+ const syncBirthPlace=()=>{
+  const outside=district.value==="Not from Kerala";
+  placeField.hidden=!outside;
+  place.disabled=!outside;
+  place.required=outside;
+  if(!outside)place.value="";
+ };
+ district.addEventListener("change",syncBirthPlace);
+ syncBirthPlace();
+});
