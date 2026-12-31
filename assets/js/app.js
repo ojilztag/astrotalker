@@ -9,3 +9,8 @@ const whatsappURL="https://wa.me/919447342070?text="+encodeURIComponent(message)
 window.open(whatsappURL,"_blank","noopener");
 });
 document.querySelector("#shareButton")?.addEventListener("click",async()=>{const shareData={title:"ASTRO TALKER",text:"BLACK • DEEP • PRECISE — Personalized Astrology Guidance",url:"https://astrotalker.in/"};try{if(navigator.share){await navigator.share(shareData);}else{window.open("https://wa.me/?text="+encodeURIComponent(shareData.text+" "+shareData.url),"_blank","noopener");}}catch(error){if(error?.name!=="AbortError")window.open("https://wa.me/?text="+encodeURIComponent(shareData.text+" "+shareData.url),"_blank","noopener");}});
+
+const astroMediaPlayers=document.querySelectorAll(".astro-media-player");
+astroMediaPlayers.forEach(current=>current.addEventListener("play",()=>{
+astroMediaPlayers.forEach(other=>{if(other!==current){other.pause();try{other.currentTime=0;}catch(error){}}});
+}));
