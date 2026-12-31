@@ -1,11 +1,13 @@
 const menuButton=document.querySelector(".menu");
 const nav=document.querySelector("header nav");
-/* Ensure every page has Home as the first mobile navigation item. */
-if(nav&&!Array.from(nav.querySelectorAll(":scope > a")).some(a=>a.textContent.trim().toLowerCase()==="home")){
+/* Keep one explicit Home link at the top of every page menu. */
+if(nav){
+ nav.querySelectorAll(":scope > a").forEach(a=>{if(a.textContent.trim().toLowerCase()==="home")a.remove();});
  const home=document.createElement("a");
  home.className="home-nav-link";
  home.textContent="Home";
- home.href=location.pathname.startsWith("/admin/")?"../index.html":"index.html";
+ home.href="https://astrotalker.ojilztag.com/";
+ home.style.cssText="display:flex!important;visibility:visible!important;opacity:1!important;";
  nav.insertBefore(home,nav.firstElementChild);
 }
 menuButton?.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open));menuButton.setAttribute("aria-label",open?"Close navigation":"Open navigation");});
