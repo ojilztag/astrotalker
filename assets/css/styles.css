@@ -153,3 +153,45 @@ header nav a,header nav .services>button{color:#f4f0e8;font-size:12px;font-weigh
 header nav .drop{background:#172238;border:1px solid #d6b477;border-radius:0 0 12px 12px}header nav .drop a{color:#fff;padding:12px 14px}
 .menu{color:#fff;background:#25364f;border:1px solid #d6b477;min-width:44px;min-height:44px}
 @media(max-width:760px){.shared-consultation{width:94%;padding:20px 16px;margin:25px auto}.shared-consultation-form .form-grid{grid-template-columns:1fr;gap:12px}.shared-consultation-form label{font-size:14px}.shared-consultation-form input,.shared-consultation-form select{height:52px;font-size:16px}header nav{background:#142238!important;border-top:1px solid #d6b477}header nav a,header nav .services>button{display:block;width:100%;padding:12px 10px;color:#fff!important;font-size:15px!important;text-align:left}header nav .drop{position:static;display:block;box-shadow:none;border:0;background:#20334d;margin:0 0 8px 12px}header nav .drop a{font-size:14px!important}}
+
+/* Screenshot reference system: consistent dark canvas, white brand header and clear gold/red actions */
+body:not(.home-clone){background:#252525;color:#f7f7f7;font-family:"Poppins","Noto Sans Malayalam",Arial,sans-serif}
+body:not(.home-clone) .topline{background:#000;color:#ffe500;text-align:center;font-size:clamp(15px,3.2vw,25px);letter-spacing:0;font-weight:800;padding:13px}
+body:not(.home-clone) .site-header{height:94px;background:#fff;color:#17172d;position:sticky;top:0;padding:0 5%;display:flex;justify-content:space-between}
+body:not(.home-clone) .brand{font-size:clamp(24px,5vw,48px);font-weight:800;color:#d71920;letter-spacing:-.04em;text-shadow:1px 2px 0 #f5b4b4}
+body:not(.home-clone) .brand span{color:#b00018}
+body:not(.home-clone) .site-header nav{color:#17172d;font-size:12px}
+body:not(.home-clone) .site-header .menu{color:#17172d;border:0;font-size:29px}
+body:not(.home-clone) .site-header .drop{background:#fff;color:#17172d;border:1px solid #ddd}
+body:not(.home-clone) main{background:#252525}
+body:not(.home-clone) .page-intro,body:not(.home-clone) .explore{color:#fff}
+body:not(.home-clone) .page-intro h2,body:not(.home-clone) .explore h2{color:#fff}
+body:not(.home-clone) .page-intro .muted,body:not(.home-clone) .explore .muted{color:#dedede}
+.dakshina-cta{padding:18px 15px 28px;text-align:center;background:#252525}
+.dakshina-button{display:inline-flex;align-items:center;justify-content:center;min-height:58px;width:min(100%,430px);padding:15px 24px;border-radius:50px;background:linear-gradient(110deg,#ffb000,#ff6b00);color:#fff;font-size:clamp(16px,3vw,22px);font-weight:800;box-shadow:0 0 28px #ff980088;text-align:center}
+.quick-links{width:min(950px,92%);margin:0 auto 24px;padding:22px 18px;border:1px solid #d8d6a5;border-radius:22px;background:#07121a;color:#fff;text-align:center}
+.quick-links h2{margin:0 0 20px;color:#ffe500;font-size:clamp(22px,4vw,32px)}
+.quick-links h2 span{color:#ed343b}
+.quick-links>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 12px}
+.quick-links a{display:block;padding:10px 5px;color:#fff;text-decoration:underline;font-size:clamp(14px,2vw,18px);font-weight:600}
+.media-section{width:min(100%,1000px);margin:0 auto 22px;background:#101010}
+.astro-media-card{width:100%;padding:clamp(18px,4vw,34px)!important}
+.astro-media-card h2{font-size:clamp(27px,5vw,42px)!important}
+.astro-media-box{padding:14px!important}
+.compact-share-section{width:min(100%,1000px);margin:0 auto 18px!important;padding:18px!important;background:#111827!important}
+.compact-share-box{max-width:560px!important;padding:26px!important}
+.shared-consultation{width:min(92%,820px);background:linear-gradient(145deg,#101a35,#111827);border:1px solid #d6b477;border-radius:22px}
+.shared-consultation-card h2{color:#e2bf48}
+.shared-consultation-form input,.shared-consultation-form select{background:#202d3d;color:#fff;border:1px solid #39495d}
+.shared-consultation-form input::placeholder{color:#aab4c2}
+.shared-consultation-note{background:#202d3d}
+@media(max-width:760px){
+ body:not(.home-clone) .site-header{height:94px;padding:0 5%;gap:8px}
+ body:not(.home-clone) .site-header nav{top:94px;left:0;right:0;background:#fff;color:#17172d;z-index:60}
+ body:not(.home-clone) .site-header nav a,body:not(.home-clone) .site-header nav .services>button{color:#17172d!important;font-size:15px!important;padding:13px 8px}
+ body:not(.home-clone) .site-header .drop{background:#f5f5f5}
+ .quick-links>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .media-section{padding:14px!important}
+ .astro-media-card{border-radius:22px!important}
+ .shared-consultation{padding:22px 16px}
+}
