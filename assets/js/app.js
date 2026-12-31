@@ -12,3 +12,12 @@ document.querySelectorAll(".shared-consultation-form").forEach(form=>form.addEve
 function shareSite(){const shareText="🌼 ASTRO TALKER 🌼\nBLACK • DEEP • PRECISE\nPersonalized Guidance • Career • Love • Business • Life\nhttps://astrotalker.in/";const data={title:"ASTRO TALKER",text:shareText,url:"https://astrotalker.in/"};if(navigator.share){navigator.share(data).catch(e=>{if(e?.name!=="AbortError")window.open("https://wa.me/?text="+encodeURIComponent(shareText),"_blank","noopener");});}else{window.open("https://wa.me/?text="+encodeURIComponent(shareText),"_blank","noopener");}}
 document.querySelector("#shareButton")?.addEventListener("click",shareSite);
 const players=document.querySelectorAll(".astro-media-player");players.forEach(current=>current.addEventListener("play",()=>players.forEach(other=>{if(other!==current){other.pause();try{other.currentTime=0;}catch(e){}}})));
+
+/* Backward-compatible submit for the compact name/mobile form on inner pages */
+document.querySelectorAll(".shared-consultation-form button[type='button']").forEach(button=>button.addEventListener("click",()=>{
+ const form=button.closest("form");if(!form||!form.reportValidity())return;
+ const name=form.querySelector("[name='name']")?.value.trim()||"";
+ const mobile=form.querySelector("[name='mobile']")?.value.trim()||"";
+ const message="ASTRO TALKER — CONSULTATION REQUEST\\nName: "+name+"\\nMobile: "+mobile+"\\nI would like to request an Astrology Consultation. Please contact me during consultation hours.";
+ window.open("https://wa.me/919447342070?text="+encodeURIComponent(message),"_blank","noopener");
+}));
