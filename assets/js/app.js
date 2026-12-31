@@ -13,6 +13,23 @@ if(nav){
 menuButton?.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open));menuButton.setAttribute("aria-label",open?"Close navigation":"Open navigation");});
 document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");menuButton?.setAttribute("aria-expanded","false");}));
 document.querySelector("#year")?.replaceChildren(String(new Date().getFullYear()));
+/* Clear each inline validation message as soon as its own field is corrected. */
+document.querySelectorAll(".shared-consultation-form").forEach(form=>{
+ const clearFieldError=control=>{
+  if(!control)return;
+  if(String(control.value||"").trim()){
+   control.setCustomValidity("");
+   control.setAttribute("aria-invalid","false");
+   const field=control.closest(".form-field");
+   field?.classList.remove("has-validation-error");
+   field?.querySelector(".field-validation-error")?.remove();
+  }
+ };
+ form.querySelectorAll("input,select,textarea").forEach(control=>{
+  control.addEventListener("input",()=>clearFieldError(control));
+  control.addEventListener("change",()=>clearFieldError(control));
+ });
+});
 document.querySelectorAll(".shared-consultation-form").forEach(form=>form.addEventListener("submit",event=>{
  event.preventDefault();
  const data=new FormData(form);
