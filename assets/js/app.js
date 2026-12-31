@@ -102,6 +102,15 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
    });
    const selected=[...wheel.children].find(button=>String(button.dataset.value)===String(state[key]));
    if(selected)wheel.scrollTop=Math.max(0,selected.offsetTop-wheel.clientHeight/2+selected.clientHeight/2);
+   let scrollTimer;
+   wheel.addEventListener("scroll",()=>{
+    clearTimeout(scrollTimer);
+    scrollTimer=setTimeout(()=>{
+     const center=wheel.scrollTop+wheel.clientHeight/2;let nearest=null,distance=Infinity;
+     [...wheel.children].forEach(button=>{const delta=Math.abs(button.offsetTop+button.offsetHeight/2-center);if(delta<distance){distance=delta;nearest=button;}});
+     if(nearest){state[key]=wheelValue(key,nearest.dataset.value);if(key==="month"&&state.day>daysInMonth())state.day=daysInMonth();}
+    },120);
+   },{passive:true});
   });
  }
  function closePanels(){datePanel.hidden=true;timePanel.hidden=true;activePanel=null;}
