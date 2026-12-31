@@ -117,15 +117,16 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
    const bottomSpacer=document.createElement("div");bottomSpacer.className="astro-wheel-spacer";bottomSpacer.setAttribute("aria-hidden","true");wheel.appendChild(bottomSpacer);
    const selected=[...wheel.querySelectorAll(".astro-picker-option")].find(button=>String(button.dataset.value)===String(state[key]));
    if(selected){
-    const target=selected.offsetTop-(wheel.clientHeight-selected.offsetHeight)/2;
+    const wheelRect=wheel.getBoundingClientRect(),itemRect=selected.getBoundingClientRect();
+    const target=wheel.scrollTop+(itemRect.top-wheelRect.top)-(wheel.clientHeight-selected.offsetHeight)/2;
     wheel.scrollTop=Math.max(0,Math.min(wheel.scrollHeight-wheel.clientHeight,target));
    }
    let scrollTimer;
    wheel.addEventListener("scroll",()=>{
     clearTimeout(scrollTimer);
     scrollTimer=setTimeout(()=>{
-     const center=wheel.scrollTop+wheel.clientHeight/2;let nearest=null,distance=Infinity;
-     [...wheel.querySelectorAll(".astro-picker-option")].forEach(button=>{const delta=Math.abs(button.offsetTop+button.offsetHeight/2-center);if(delta<distance){distance=delta;nearest=button;}});
+     const wheelRect=wheel.getBoundingClientRect(),center=wheelRect.top+wheelRect.height/2;let nearest=null,distance=Infinity;
+     [...wheel.querySelectorAll(".astro-picker-option")].forEach(button=>{const rect=button.getBoundingClientRect();const delta=Math.abs(rect.top+rect.height/2-center);if(delta<distance){distance=delta;nearest=button;}});
      if(nearest){
       state[key]=wheelValue(key,nearest.dataset.value);
       if(key==="month"&&state.day>daysInMonth()){state.day=daysInMonth();renderPanel(panel,keys);return;}
