@@ -138,3 +138,18 @@ img,video,audio{max-width:100%}
  .home-clone .brand{font-size:21px}
  .home-clone .site-header{gap:8px}
 }
+
+/* Complete consultation form and accessible navigation */
+.shared-consultation{width:min(820px,94%);margin:38px auto;padding:clamp(20px,4vw,38px);background:linear-gradient(145deg,#111d32,#1c2c45 58%,#172238);border:1px solid #d6b477;border-radius:22px;box-shadow:0 18px 48px #0008;color:#f8fafc;scroll-margin-top:110px}
+.shared-consultation-card{max-width:690px;margin:auto}.shared-consultation-kicker{text-align:center;color:#f5d889;font-size:11px;font-weight:700;letter-spacing:.13em;margin:0 0 10px}
+.shared-consultation-card h2{text-align:center;color:#ffe4a0;font-size:clamp(23px,4vw,32px);line-height:1.35;margin:0 0 8px}.shared-consultation-intro{text-align:center;color:#e8edf5;margin:0 0 24px;font-size:15px}
+.shared-consultation-form{display:block}.shared-consultation-form .form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 18px}.shared-consultation-form .form-field{min-width:0}
+.shared-consultation-form label{display:block;color:#fff;font-size:13px;font-weight:600;margin:0 0 7px}
+.shared-consultation-form input,.shared-consultation-form select{display:block;width:100%;min-width:0;height:49px;padding:10px 12px;border:1px solid #aab6c8;border-radius:10px;background:#fff;color:#172033;font:15px Poppins,Arial,sans-serif}
+.shared-consultation-form input:focus,.shared-consultation-form select:focus{outline:3px solid #f3d17c66;border-color:#f3d17c}
+.shared-consultation-note{margin:20px 0 14px;padding:14px 16px;border-left:4px solid #e7c46c;border-radius:10px;background:#293b54;color:#f8fafc;font-size:13px;line-height:1.75}.shared-consultation-note p{margin:3px 0;color:inherit}
+.shared-consultation-form button{width:100%;min-height:54px;border:0;border-radius:12px;background:linear-gradient(110deg,#c99b3d,#f5df9a);color:#171717;font:700 16px Poppins,Arial,sans-serif;cursor:pointer;box-shadow:0 9px 25px #d4af3738}
+header nav a,header nav .services>button{color:#f4f0e8;font-size:12px;font-weight:600}header nav a:hover,header nav a:focus-visible,header nav .services>button:hover{color:#ffe09a;text-decoration:underline;text-underline-offset:5px}
+header nav .drop{background:#172238;border:1px solid #d6b477;border-radius:0 0 12px 12px}header nav .drop a{color:#fff;padding:12px 14px}
+.menu{color:#fff;background:#25364f;border:1px solid #d6b477;min-width:44px;min-height:44px}
+@media(max-width:760px){.shared-consultation{width:94%;padding:20px 16px;margin:25px auto}.shared-consultation-form .form-grid{grid-template-columns:1fr;gap:12px}.shared-consultation-form label{font-size:14px}.shared-consultation-form input,.shared-consultation-form select{height:52px;font-size:16px}header nav{background:#142238!important;border-top:1px solid #d6b477}header nav a,header nav .services>button{display:block;width:100%;padding:12px 10px;color:#fff!important;font-size:15px!important;text-align:left}header nav .drop{position:static;display:block;box-shadow:none;border:0;background:#20334d;margin:0 0 8px 12px}header nav .drop a{font-size:14px!important}}
