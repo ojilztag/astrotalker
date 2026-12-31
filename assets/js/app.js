@@ -63,3 +63,62 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
  const group=link.closest(".services");
  if(group){group.classList.remove("open");group.querySelector("button")?.setAttribute("aria-expanded","false");}
 }));
+
+
+/* Custom swipe-wheel Date & Time selector for Astro Talker consultation form. */
+(()=>{
+ const modal=document.getElementById("astroWheelPicker");
+ const dob=document.getElementById("consultDob");
+ const time=document.getElementById("consultBirthTime");
+ if(!modal||!dob||!time)return;
+ const months=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+ const state={day:1,month:1,year:2000,hour:12,minute:0,ampm:"AM"};
+ const wheels={};
+ const pad=n=>String(n).padStart(2,"0");
+ const daysInMonth=()=>new Date(state.year,state.month,0).getDate();
+ function valuesFor(key){
+  if(key==="day")return Array.from({length:daysInMonth()},(_,i)=>i+1);
+  if(key==="month")return months.map((_,i)=>i+1);
+  if(key==="year")return Array.from({length:new Date().getFullYear()-1900+1},(_,i)=>new Date().getFullYear()-i);
+  if(key==="hour")return Array.from({length:12},(_,i)=>i+1);
+  if(key==="minute")return Array.from({length:60},(_,i)=>i);
+  return ["AM","PM"];
+ }
+ function renderWheel(key){
+  const el=wheels[key];if(!el)return;
+  const vals=valuesFor(key);el.innerHTML="";
+  vals.forEach(v=>{const b=document.createElement("button");b.type="button";b.className="astro-wheel-option";b.textContent=key==="month"?months[v-1]:key==="minute"?pad(v):v;b.dataset.value=v;b.addEventListener("click",()=>{state[key]=key==="ampm"?v:Number(v);if(key==="month"&&state.day>daysInMonth())state.day=daysInMonth();renderAll();});el.appendChild(b);});
+  const selected=[...el.children].find(b=>String(b.dataset.value)===String(state[key]));
+  if(selected)el.scrollTop=selected.offsetTop-el.clientHeight/2+selected.clientHeight/2;
+ }
+ function renderAll(){Object.keys(wheels).forEach(renderWheel);}
+ Object.keys(state).forEach(k=>wheels[k]=modal.querySelector('[data-wheel="'+k+'"]'));
+ function open(){
+  const d=dob.value?new Date(dob.value+"T12:00:00"):new Date(2000,0,1);
+  if(!Number.isNaN(d.getTime())){state.day=d.getDate();state.month=d.getMonth()+1;state.year=d.getFullYear();}
+  const tm=(time.value||"").match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i);
+  if(tm){let h=Number(tm[1]);state.ampm=(tm[3]|| (h>=12?"PM":"AM")).toUpperCase();state.hour=((h+11)%12)+1;state.minute=Number(tm[2]);}
+  renderAll();modal.hidden=false;modal.setAttribute("aria-hidden","false");document.body.classList.add("astro-wheel-open");
+ }
+ function close(){modal.hidden=true;modal.setAttribute("aria-hidden","true");document.body.classList.remove("astro-wheel-open");}
+ dob.addEventListener("click",open);time.addEventListener("click",open);
+ modal.querySelector("#astroWheelClose").addEventListener("click",close);
+ modal.querySelector("#astroWheelCancel").addEventListener("click",close);
+ modal.addEventListener("click",e=>{if(e.target===modal)close();});
+ modal.querySelector("#astroWheelSet").addEventListener("click",()=>{
+  if(state.day>daysInMonth())state.day=daysInMonth();
+  dob.value=state.year+"-"+pad(state.month)+"-"+pad(state.day);
+  time.value=pad(state.hour)+":"+pad(state.minute)+" "+state.ampm;
+  dob.dispatchEvent(new Event("change",{bubbles:true}));time.dispatchEvent(new Event("change",{bubbles:true}));close();
+ });
+ Object.keys(wheels).forEach(key=>{
+  let timer;wheels[key].addEventListener("scroll",()=>{
+   clearTimeout(timer);timer=setTimeout(()=>{
+    const el=wheels[key],center=el.scrollTop+el.clientHeight/2;
+    let best=null,dist=Infinity;
+    [...el.children].forEach(b=>{const d=Math.abs(b.offsetTop+b.offsetHeight/2-center);if(d<dist){dist=d;best=b;}});
+    if(best){state[key]=key==="ampm"?best.dataset.value:Number(best.dataset.value);if(key==="month"&&state.day>daysInMonth())state.day=daysInMonth();renderAll();}
+   },90);
+  },{passive:true});
+ });
+})();
