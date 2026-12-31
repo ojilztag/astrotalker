@@ -100,45 +100,61 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
   const top=option.offsetTop-(wheel.clientHeight-option.offsetHeight)/2;
   wheel.scrollTo({top:Math.max(0,Math.min(wheel.scrollHeight-wheel.clientHeight,top)),behavior:behavior||"auto"});
  }
- function renderPanel(panel,keys){
-  keys.forEach(key=>{
-   const wheel=panel.querySelector('[data-inline-wheel="'+key+'"]');if(!wheel)return;
-   wheel.innerHTML="";
-   const spacer=()=>{const el=document.createElement("div");el.className="astro-wheel-spacer";el.setAttribute("aria-hidden","true");wheel.appendChild(el);};
-   spacer();
-   optionsFor(key).forEach(value=>{
-    const button=document.createElement("button");button.type="button";button.className="astro-picker-option";
-    button.textContent=key==="month"?months[value-1]:key==="minute"?pad(value):value;
-    button.dataset.value=value;
-    const selected=String(value)===String(state[key]);
-    button.classList.toggle("is-selected",selected);button.setAttribute("aria-pressed",String(selected));
-    button.addEventListener("click",()=>{
-     state[key]=wheelValue(key,value);
-     if(key==="year"||key==="month")clampDate();
-     renderPanel(panel,keys);
-    });
-    wheel.appendChild(button);
+ function renderWheel(panel,key){
+  const wheel=panel.querySelector('[data-inline-wheel="'+key+'"]');if(!wheel)return;
+  wheel.replaceChildren();
+  const spacer=()=>{const el=document.createElement("div");el.className="astro-wheel-spacer";el.setAttribute("aria-hidden","true");wheel.appendChild(el);};
+  spacer();
+  optionsFor(key).forEach(value=>{
+   const button=document.createElement("button");button.type="button";button.className="astro-picker-option";
+   button.textContent=key==="month"?months[value-1]:key==="minute"?pad(value):value;
+   button.dataset.value=value;
+   const selected=String(value)===String(state[key]);
+   button.classList.toggle("is-selected",selected);button.setAttribute("aria-pressed",String(selected));
+   button.addEventListener("click",()=>{
+    state[key]=wheelValue(key,value);
+    if(key==="year"||key==="month"){
+     clampDate();
+     if(key==="year")renderWheel(panel,"month");
+     renderWheel(panel,"day");
+    }
+    updateSelected(wheel,key);
+    const chosen=[...wheel.querySelectorAll(".astro-picker-option")].find(item=>String(item.dataset.value)===String(state[key]));
+    centerOption(wheel,chosen,"smooth");
    });
-   spacer();
-   const selected=[...wheel.querySelectorAll(".astro-picker-option")].find(item=>String(item.dataset.value)===String(state[key]));
-   requestAnimationFrame(()=>centerOption(wheel,selected,"auto"));
-   let settleTimer=null;
+   wheel.appendChild(button);
+  });
+  spacer();
+  const selected=[...wheel.querySelectorAll(".astro-picker-option")].find(item=>String(item.dataset.value)===String(state[key]));
+  requestAnimationFrame(()=>centerOption(wheel,selected,"auto"));
+  if(wheel.dataset.scrollBound!=="true"){
+   wheel.dataset.scrollBound="true";
+   let settleTimer=0;
    wheel.addEventListener("scroll",()=>{
     clearTimeout(settleTimer);
     settleTimer=setTimeout(()=>{
-     const items=[...wheel.querySelectorAll(".astro-picker-option")];
-     if(!items.length)return;
-     const wheelCenter=wheel.getBoundingClientRect().top+wheel.clientHeight/2;
+     const items=[...wheel.querySelectorAll(".astro-picker-option")];if(!items.length)return;
+     const center=wheel.getBoundingClientRect().top+wheel.clientHeight/2;
      let nearest=items[0],distance=Infinity;
-     items.forEach(item=>{const rect=item.getBoundingClientRect();const d=Math.abs(rect.top+rect.height/2-wheelCenter);if(d<distance){distance=d;nearest=item;}});
-     centerOption(wheel,nearest,"auto");
+     items.forEach(item=>{const rect=item.getBoundingClientRect();const d=Math.abs(rect.top+rect.height/2-center);if(d<distance){distance=d;nearest=item;}});
      state[key]=wheelValue(key,nearest.dataset.value);
-     if(key==="year"||key==="month"){clampDate();renderPanel(panel,keys);}
-     else items.forEach(item=>{const active=item===nearest;item.classList.toggle("is-selected",active);item.setAttribute("aria-pressed",String(active));});
-    },90);
+     updateSelected(wheel,key);
+     if(key==="year"||key==="month"){
+      clampDate();
+      if(key==="year")renderWheel(panel,"month");
+      renderWheel(panel,"day");
+     }
+    },140);
    },{passive:true});
+  }
+ }
+ function updateSelected(wheel,key){
+  wheel.querySelectorAll(".astro-picker-option").forEach(item=>{
+   const active=String(item.dataset.value)===String(state[key]);
+   item.classList.toggle("is-selected",active);item.setAttribute("aria-pressed",String(active));
   });
  }
+ function renderPanel(panel,keys){keys.forEach(key=>renderWheel(panel,key));}
  function closePanels(){datePanel.hidden=true;timePanel.hidden=true;activePanel=null;}
  function openDate(){
   const current=now();let parsed=current;
