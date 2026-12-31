@@ -39,3 +39,17 @@ document.querySelectorAll(".shared-consultation-form").forEach(form=>{
  district.addEventListener("change",syncBirthPlace);
  syncBirthPlace();
 });
+
+/* Mobile navigation: keep Services submenu selectable and close cleanly */
+document.querySelectorAll("header nav .services > button").forEach(button=>{
+ button.setAttribute("aria-expanded","false");
+ button.addEventListener("click",()=>{
+  const group=button.closest(".services");
+  const expanded=group.classList.toggle("open");
+  button.setAttribute("aria-expanded",String(expanded));
+ });
+});
+document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("click",()=>{
+ const group=link.closest(".services");
+ if(group){group.classList.remove("open");group.querySelector("button")?.setAttribute("aria-expanded","false");}
+}));
