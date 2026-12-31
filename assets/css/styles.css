@@ -927,25 +927,18 @@ html body.home-clone #consultation.shared-consultation .shared-consultation-note
 }
 
 
-/* Astro Talker birth date/time swipe wheel picker */
-.astro-wheel-modal[hidden]{display:none!important}
-.astro-wheel-modal{position:fixed;inset:0;z-index:99999;background:rgba(5,8,15,.68);display:flex;align-items:center;justify-content:center;padding:16px}
-.astro-wheel-dialog{width:min(100%,520px);max-height:92vh;overflow:auto;background:#fff;color:#172033;border-radius:24px;padding:20px 18px 18px;box-shadow:0 18px 60px #0008}
-.astro-wheel-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.astro-wheel-head h3{margin:0;color:#172033;font-size:20px;font-weight:800}
-.astro-wheel-head button{border:0;background:#eef1f6;color:#172033;border-radius:50%;width:38px;height:38px;font-size:26px;line-height:1}
-.astro-wheel-hint{text-align:center;color:#64748b;font-size:13px;margin:6px 0 12px}
-.astro-wheel-labels,.astro-wheel-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.astro-wheel-labels{color:#8b6a12;font-weight:800;font-size:11px;letter-spacing:1px;text-align:center;margin:8px 0 4px}
-.astro-wheel-row{position:relative;margin-bottom:8px}
-.astro-wheel-row:after{content:"";position:absolute;left:0;right:0;top:50%;height:48px;transform:translateY(-50%);border-top:1px solid #e6c44b;border-bottom:1px solid #e6c44b;background:#f7f2df55;pointer-events:none;border-radius:8px}
-.astro-wheel{height:150px;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:none;text-align:center;background:linear-gradient(#eef1f6,#fff 25%,#fff 75%,#eef1f6);border-radius:10px}
-.astro-wheel::-webkit-scrollbar{display:none}
-.astro-wheel-option{display:block;width:100%;height:50px;border:0;background:transparent;color:#1e293b;font-size:19px;font-weight:650;scroll-snap-align:center}
-.astro-wheel-option:focus{outline:0;color:#a87900}
-.astro-wheel-actions{display:flex;gap:10px;margin-top:14px}
-.astro-wheel-actions button{flex:1;min-height:48px;border:0;border-radius:12px;font-size:16px;font-weight:800}
-#astroWheelCancel{background:#eef1f6;color:#334155}
-#astroWheelSet{background:#e9c94e;color:#171717}
-body.astro-wheel-open{overflow:hidden}
-@media(max-width:420px){.astro-wheel-dialog{padding:16px 12px}.astro-wheel-option{font-size:17px}.astro-wheel{height:140px}.astro-wheel-row:after{height:44px}}
+
+
+/* Inline expandable wheel selectors — rendered directly below the active field. */
+.astro-inline-picker[hidden]{display:none!important}
+.astro-inline-picker{position:relative;z-index:20;margin-top:10px;padding:14px 12px;background:#fff;color:#172033;border:1px solid #e6c44b;border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.18);width:100%;box-sizing:border-box}
+.astro-picker-caption{text-align:center;color:#8b6a12;font-size:12px;font-weight:800;letter-spacing:1.2px;margin:0 0 8px}
+.astro-picker-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.astro-picker-wheel{height:150px;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:thin;text-align:center;background:linear-gradient(#e9edf3,#fff 24%,#fff 76%,#e9edf3);border:1px solid #e2e8f0;border-radius:9px}
+.astro-picker-option{display:block;width:100%;height:50px;min-height:50px;padding:0 2px;border:0;border-bottom:1px solid #e9edf3;background:transparent;color:#172033!important;-webkit-text-fill-color:#172033;font-size:clamp(14px,4vw,18px);font-weight:700;scroll-snap-align:center}
+.astro-picker-option:focus,.astro-picker-option:active{background:#fff4c2;color:#805b00!important;-webkit-text-fill-color:#805b00;outline:0}
+.astro-picker-actions{display:flex;gap:9px;margin-top:12px}
+.astro-picker-actions button{flex:1;min-height:44px;border:0;border-radius:10px;font-size:14px;font-weight:800}
+.astro-picker-actions [data-picker-cancel]{background:#e9edf3;color:#334155}
+.astro-picker-actions [data-picker-set]{background:#e9c94e;color:#171717}
+@media(max-width:420px){.astro-inline-picker{padding:10px 8px}.astro-picker-columns{gap:5px}.astro-picker-wheel{height:135px}.astro-picker-option{height:45px;min-height:45px;font-size:15px}}
