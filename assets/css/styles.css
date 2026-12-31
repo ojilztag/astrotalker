@@ -285,3 +285,64 @@ html{scroll-behavior:smooth}
  .home-clone #consultation.shared-consultation{width:calc(100% - 30px);margin:22px auto;padding:20px 14px}
  .home-clone #consultation .shared-consultation-card{padding:18px 12px}
 }
+
+/* Final responsive header: clean logo proportions and balanced mobile menu */
+.site-header{
+  min-height:86px;height:86px;padding:0 clamp(16px,4vw,54px);
+  display:flex;align-items:center;justify-content:space-between;gap:22px;
+  background:#fff!important;color:#17172d!important;border-bottom:1px solid #e8e8e8;
+}
+.site-header .brand{
+  display:flex;align-items:center;justify-content:center;flex:0 1 270px;
+  min-width:0;margin:0;line-height:0;
+}
+.site-header .brand img{
+  display:block;width:auto;height:auto;max-width:100%;max-height:62px;
+  object-fit:contain;object-position:center;
+}
+.site-header .menu{
+  display:none;flex:0 0 46px;width:46px;height:46px;min-width:46px;min-height:46px;
+  align-items:center;justify-content:center;padding:0;border:0;border-radius:7px;
+  background:#243550;color:#fff;font-size:27px;line-height:1;cursor:pointer;
+}
+.site-header nav{
+  display:flex;align-items:center;justify-content:flex-end;gap:clamp(10px,1.5vw,21px);
+  position:static;background:transparent;color:#17172d;font-size:12px;
+}
+.site-header nav>a,.site-header nav .services>button{
+  color:#17172d!important;white-space:nowrap;
+}
+.site-header .drop{background:#fff;color:#17172d;border:1px solid #e3e3e3;border-radius:7px}
+@media(max-width:980px){
+ .site-header{height:78px;min-height:78px;padding:0 20px;gap:14px}
+ .site-header .menu{display:flex}
+ .site-header .brand{flex:1 1 auto;width:auto;max-width:none;margin:0}
+ .site-header .brand img{max-height:54px;max-width:min(62vw,290px)}
+ .site-header nav{
+   display:none;position:absolute;top:100%;left:0;right:0;z-index:80;
+   padding:12px 22px 20px;background:#fff;color:#17172d;
+   border-top:1px solid #eee;border-bottom:1px solid #ddd;
+   box-shadow:0 12px 24px rgba(0,0,0,.12);
+   align-items:stretch;flex-direction:column;gap:0;
+   max-height:calc(100dvh - 100px);overflow-y:auto;font-size:15px;
+ }
+ .site-header nav.open{display:flex}
+ .site-header nav>a,.site-header nav .services>button{
+   display:block;width:100%;text-align:left;padding:12px 4px;
+   border-bottom:1px solid #ededed;font-size:15px!important;
+ }
+ .site-header .services{width:100%}
+ .site-header .services>button{cursor:pointer}
+ .site-header .drop{
+   display:none;position:static;min-width:0;margin:0 0 8px 12px;
+   padding:3px 10px;background:#f7f7f7;border:0;border-left:2px solid #d6b477;
+   box-shadow:none;border-radius:0;
+ }
+ .site-header .services:focus-within .drop{display:block}
+ .site-header .drop a{padding:9px 10px}
+}
+@media(max-width:390px){
+ .site-header{height:72px;min-height:72px;padding:0 13px;gap:10px}
+ .site-header .menu{flex-basis:43px;width:43px;height:43px;min-width:43px;min-height:43px;font-size:25px}
+ .site-header .brand img{max-height:47px;max-width:calc(100% - 4px)}
+}
