@@ -15,8 +15,9 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
 document.querySelector("#year")?.replaceChildren(String(new Date().getFullYear()));
 document.querySelectorAll(".shared-consultation-form").forEach(form=>form.addEventListener("submit",event=>{
  event.preventDefault();const data=new FormData(form);const requiredNames=["name","gender","dob","birthTime","consultationType","district"];for(const key of requiredNames){const control=form.querySelector(`[name="${key}"]`);if(!control||!String(data.get(key)||"").trim()){control?.setCustomValidity("Please select or enter this detail.");control?.reportValidity();control?.addEventListener("input",()=>control.setCustomValidity(""),{once:true});control?.addEventListener("change",()=>control.setCustomValidity(""),{once:true});return;}control.setCustomValidity("");}if(!form.reportValidity())return;
- const district=(data.get("district")||"Not specified").trim();
+ const district=(data.get("district")||"").trim();
  const birthPlace=(data.get("birthPlace")||"").trim();
+ if(district==="Not from Kerala"&&!birthPlace){const place=form.querySelector("[name=\"birthPlace\"]");place?.setCustomValidity("Please enter your birth place.");place?.reportValidity();place?.addEventListener("input",()=>place.setCustomValidity(""),{once:true});return;}
  const fields=[["Name",data.get("name")],...(String(data.get("mobile")||"").trim()?[["Mobile",String(data.get("mobile")).trim()]]:[]),["Gender",data.get("gender")],["Date of Birth",data.get("dob")],["Time of Birth",data.get("birthTime")],["Consultation Type",data.get("consultationType")],["Birth District",district]];
  if(district==="Not from Kerala"&&birthPlace)fields.push(["Birth Place",birthPlace]);
  const isHoroscope=String(data.get("consultationType")||"").toLowerCase().includes("horoscope");
@@ -27,15 +28,6 @@ document.querySelectorAll(".shared-consultation-form").forEach(form=>form.addEve
 function shareSite(){const shareText="🌼 ASTRO TALKER 🌼\nBLACK • DEEP • PRECISE\nPersonalized Guidance • Career • Love • Business • Life\nhttps://astrotalker.in/";const data={title:"ASTRO TALKER",text:shareText,url:"https://astrotalker.in/"};if(navigator.share){navigator.share(data).catch(e=>{if(e?.name!=="AbortError")window.open("https://wa.me/?text="+encodeURIComponent(shareText),"_blank","noopener");});}else{window.open("https://wa.me/?text="+encodeURIComponent(shareText),"_blank","noopener");}}
 document.querySelector("#shareButton")?.addEventListener("click",shareSite);
 const players=document.querySelectorAll(".astro-media-player");players.forEach(current=>current.addEventListener("play",()=>players.forEach(other=>{if(other!==current){other.pause();try{other.currentTime=0;}catch(e){}}})));
-
-/* Backward-compatible submit for the compact name/mobile form on inner pages */
-document.querySelectorAll(".shared-consultation-form button[type='button']").forEach(button=>button.addEventListener("click",()=>{
- const form=button.closest("form");if(!form||!form.reportValidity())return;
- const name=form.querySelector("[name='name']")?.value.trim()||"";
- const mobile=form.querySelector("[name='mobile']")?.value.trim()||"";
- const message="ASTRO TALKER — CONSULTATION REQUEST\\nName: "+name+"\\nMobile: "+mobile+"\\nI would like to request an Astrology Consultation. Please contact me during consultation hours.";
- window.open("https://wa.me/919447342070?text="+encodeURIComponent(message),"_blank","noopener");
-}));
 
 /* Match the supplied district selector: Not from Kerala first, then Kerala districts.
    Show the outside-Kerala place field only for that selection. */
