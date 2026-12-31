@@ -988,3 +988,12 @@ html body.home-clone #consultation.shared-consultation .shared-consultation-note
 .astro-picker-wheel .astro-wheel-spacer{display:block!important;width:100%!important;height:72px!important;min-height:72px!important;max-height:72px!important;flex:none!important;pointer-events:none!important;scroll-snap-align:none!important}
 .astro-picker-wheel .astro-picker-option{flex:0 0 36px!important;cursor:pointer!important;touch-action:pan-y!important}
 @media(max-width:420px){.astro-picker-wheel .astro-wheel-spacer{height:63px!important;min-height:63px!important;max-height:63px!important}.astro-picker-wheel .astro-picker-option{flex-basis:32px!important;height:32px!important;min-height:32px!important;max-height:32px!important}}
+
+/* One continuous center selection band spans day/month/year and hour/minute/AM-PM. */
+.astro-picker-columns{position:relative!important;isolation:isolate!important;overflow:visible!important}
+.astro-picker-columns::after{content:"";position:absolute;z-index:8;pointer-events:none;left:0;right:0;top:50%;height:36px;transform:translateY(-50%);border-top:2px solid #a77b08;border-bottom:2px solid #a77b08;border-radius:9px;background:rgba(239,198,57,.20);box-shadow:0 0 0 1px rgba(167,123,8,.10),inset 0 0 0 1px rgba(167,123,8,.12)}
+.astro-picker-wheel::after{content:none!important}
+.astro-picker-wheel{z-index:1!important;scroll-behavior:auto!important;scroll-snap-type:y mandatory!important}
+.astro-picker-wheel .astro-picker-option{position:relative!important;z-index:2!important;scroll-snap-align:center!important;background:transparent!important}
+.astro-picker-wheel .astro-picker-option.is-selected{background:rgba(239,198,57,.34)!important;color:#171717!important;-webkit-text-fill-color:#171717!important;font-weight:900!important}
+.astro-picker-wheel .astro-picker-option.is-selected::after{content:none!important}
