@@ -942,3 +942,13 @@ html body.home-clone #consultation.shared-consultation .shared-consultation-note
 .astro-picker-actions [data-picker-cancel]{background:#e9edf3;color:#334155}
 .astro-picker-actions [data-picker-set]{background:#e9c94e;color:#171717}
 @media(max-width:420px){.astro-inline-picker{padding:10px 8px}.astro-picker-columns{gap:5px}.astro-picker-wheel{height:135px}.astro-picker-option{height:45px;min-height:45px;font-size:15px}}
+
+
+/* Compact wheel rows override global form-button styling. */
+.astro-inline-picker{display:block!important;max-width:100%!important;overflow:hidden!important}
+.astro-picker-columns{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;align-items:stretch!important}
+.astro-picker-wheel{height:180px!important;min-height:180px!important;max-height:180px!important;overflow-y:auto!important;display:block!important;padding:0!important;margin:0!important;scroll-snap-type:y mandatory!important;overscroll-behavior:contain!important}
+.astro-picker-wheel .astro-picker-option{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;margin:0!important;padding:0 2px!important;border:0!important;border-bottom:1px solid #e7ebf0!important;border-radius:0!important;background:transparent!important;color:#172033!important;-webkit-text-fill-color:#172033!important;font-size:16px!important;font-weight:650!important;box-shadow:none!important;scroll-snap-align:center!important}
+.astro-picker-wheel .astro-picker-option:focus,.astro-picker-wheel .astro-picker-option:active{background:#fff0b5!important;color:#765500!important;-webkit-text-fill-color:#765500!important}
+.astro-picker-actions button{height:44px!important;min-height:44px!important;max-height:44px!important}
+@media(max-width:420px){.astro-picker-columns{gap:4px!important}.astro-picker-wheel{height:162px!important;min-height:162px!important;max-height:162px!important}.astro-picker-wheel .astro-picker-option{height:32px!important;min-height:32px!important;max-height:32px!important;font-size:14px!important}}
