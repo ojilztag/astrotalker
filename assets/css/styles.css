@@ -561,3 +561,43 @@ html{scroll-behavior:smooth}
  .home-clone .site-header .brand img{max-height:38px}
  .home-clone .site-header nav{max-height:calc(100dvh - 100px)}
 }
+
+/* Homepage hero: restore original word colours and use a clean astrology-led backdrop */
+.home-clone .original-style-hero .red-word{color:#ed343b!important}
+.home-clone .original-style-hero .yellow-word{color:#ffe500!important}
+.home-clone .home-hero.original-style-hero{
+ background-color:#080d20;
+ background-image:
+  radial-gradient(circle at 50% 38%,rgba(218,177,76,.15) 0 1px,transparent 2px),
+  radial-gradient(circle at 50% 38%,transparent 0 112px,rgba(210,177,91,.19) 113px 114px,transparent 115px),
+  radial-gradient(circle at 50% 38%,transparent 0 165px,rgba(210,177,91,.10) 166px 167px,transparent 168px),
+  radial-gradient(ellipse at 50% 40%,rgba(38,48,83,.82),transparent 58%),
+  radial-gradient(ellipse at 12% 12%,rgba(155,112,42,.13),transparent 35%),
+  radial-gradient(ellipse at 88% 82%,rgba(155,112,42,.12),transparent 36%),
+  linear-gradient(145deg,#070b19 0%,#101a35 52%,#080d20 100%);
+ background-position:center;
+ background-size:100% 100%;
+ position:relative;isolation:isolate;overflow:hidden;
+}
+.home-clone .home-hero.original-style-hero:before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.34;
+ background-image:
+  radial-gradient(1.5px 1.5px at 12% 18%,#f4d98b 98%,transparent),
+  radial-gradient(1px 1px at 28% 72%,#fff 98%,transparent),
+  radial-gradient(1.5px 1.5px at 76% 22%,#f4d98b 98%,transparent),
+  radial-gradient(1px 1px at 88% 62%,#fff 98%,transparent),
+  radial-gradient(1px 1px at 61% 86%,#f4d98b 98%,transparent),
+  radial-gradient(1px 1px at 42% 12%,#fff 98%,transparent);
+ background-size:280px 240px;
+}
+.home-clone .original-style-hero .hero-copy{position:relative;z-index:1}
+@media(max-width:760px){
+ .home-clone .home-hero.original-style-hero{
+  background-image:
+   radial-gradient(circle at 50% 38%,transparent 0 100px,rgba(210,177,91,.16) 101px 102px,transparent 103px),
+   radial-gradient(circle at 50% 38%,transparent 0 148px,rgba(210,177,91,.09) 149px 150px,transparent 151px),
+   radial-gradient(ellipse at 50% 38%,rgba(38,48,83,.75),transparent 60%),
+   radial-gradient(ellipse at 10% 10%,rgba(155,112,42,.12),transparent 38%),
+   linear-gradient(145deg,#070b19 0%,#101a35 55%,#080d20 100%);
+ }
+}
