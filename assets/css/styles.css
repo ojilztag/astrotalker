@@ -929,178 +929,20 @@ html body.home-clone #consultation.shared-consultation .shared-consultation-note
 
 
 
-/* Inline expandable wheel selectors — rendered directly below the active field. */
+/* ASTRO TALKER — aligned date/time wheel picker.
+   One row = 36px; five rows = 180px; the shared gold band = exactly one row. */
 .astro-inline-picker[hidden]{display:none!important}
-.astro-inline-picker{position:relative;z-index:20;margin-top:10px;padding:14px 12px;background:#fff;color:#172033;border:1px solid #e6c44b;border-radius:16px;box-shadow:0 10px 28px rgba(0,0,0,.18);width:100%;box-sizing:border-box}
-.astro-picker-caption{text-align:center;color:#8b6a12;font-size:12px;font-weight:800;letter-spacing:1.2px;margin:0 0 8px}
-.astro-picker-columns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.astro-picker-wheel{height:150px;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:thin;text-align:center;background:linear-gradient(#e9edf3,#fff 24%,#fff 76%,#e9edf3);border:1px solid #e2e8f0;border-radius:9px}
-.astro-picker-option{display:block;width:100%;height:50px;min-height:50px;padding:0 2px;border:0;border-bottom:1px solid #e9edf3;background:transparent;color:#172033!important;-webkit-text-fill-color:#172033;font-size:clamp(14px,4vw,18px);font-weight:700;scroll-snap-align:center}
-.astro-picker-option:focus,.astro-picker-option:active{background:#fff4c2;color:#805b00!important;-webkit-text-fill-color:#805b00;outline:0}
-.astro-picker-actions{display:flex;gap:9px;margin-top:12px}
-.astro-picker-actions button{flex:1;min-height:44px;border:0;border-radius:10px;font-size:14px;font-weight:800}
-.astro-picker-actions [data-picker-cancel]{background:#e9edf3;color:#334155}
-.astro-picker-actions [data-picker-set]{background:#e9c94e;color:#171717}
-@media(max-width:420px){.astro-inline-picker{padding:10px 8px}.astro-picker-columns{gap:5px}.astro-picker-wheel{height:135px}.astro-picker-option{height:45px;min-height:45px;font-size:15px}}
-
-
-/* Compact wheel rows override global form-button styling. */
-.astro-inline-picker{display:block!important;max-width:100%!important;overflow:hidden!important}
-.astro-picker-columns{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;align-items:stretch!important}
-.astro-picker-wheel{height:180px!important;min-height:180px!important;max-height:180px!important;overflow-y:auto!important;display:block!important;padding:0!important;margin:0!important;scroll-snap-type:y mandatory!important;overscroll-behavior:contain!important}
-.astro-picker-wheel .astro-picker-option{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;margin:0!important;padding:0 2px!important;border:0!important;border-bottom:1px solid #e7ebf0!important;border-radius:0!important;background:transparent!important;color:#172033!important;-webkit-text-fill-color:#172033!important;font-size:16px!important;font-weight:650!important;box-shadow:none!important;scroll-snap-align:center!important}
-.astro-picker-wheel .astro-picker-option:focus,.astro-picker-wheel .astro-picker-option:active{background:#fff0b5!important;color:#765500!important;-webkit-text-fill-color:#765500!important}
-.astro-picker-actions button{height:44px!important;min-height:44px!important;max-height:44px!important}
-@media(max-width:420px){.astro-picker-columns{gap:4px!important}.astro-picker-wheel{height:162px!important;min-height:162px!important;max-height:162px!important}.astro-picker-wheel .astro-picker-option{height:32px!important;min-height:32px!important;max-height:32px!important;font-size:14px!important}}
-
-
-/* Strong visual marker for the currently selected wheel row. */
-.astro-picker-wheel .astro-picker-option.is-selected{
- background:linear-gradient(90deg,#f6df83,#f1ca45,#f6df83)!important;
- color:#171717!important;
- -webkit-text-fill-color:#171717!important;
- font-weight:900!important;
- font-size:18px!important;
- border-top:2px solid #b58a16!important;
- border-bottom:2px solid #b58a16!important;
- box-shadow:inset 0 0 0 1px rgba(120,83,0,.18)!important;
- position:relative!important;
- z-index:2!important;
-}
-.astro-picker-wheel .astro-picker-option.is-selected::after{
- content:"✓";
- margin-left:6px;
- color:#664900;
- font-size:13px;
-}
-.astro-picker-wheel{position:relative!important;border:2px solid #c99e2c!important}
-.astro-picker-caption{font-size:13px!important;font-weight:900!important;color:#785700!important}
-
-/* Center selection window for the inline wheel picker. */
-.astro-picker-wheel{position:relative!important;isolation:isolate!important;scroll-padding-block:72px!important}
-.astro-picker-wheel::after{content:"";position:absolute;z-index:5;left:0;right:0;top:50%;height:36px;transform:translateY(-50%);pointer-events:none;border-top:2px solid #b58a16;border-bottom:2px solid #b58a16;background:rgba(244,205,73,.23);box-shadow:inset 0 0 0 1px rgba(181,138,22,.10)}
-.astro-picker-wheel .astro-picker-option.is-selected{position:relative!important;z-index:3!important;background:linear-gradient(90deg,#f7e7a6,#f1d15e,#f7e7a6)!important;color:#171717!important;-webkit-text-fill-color:#171717!important;font-size:18px!important;font-weight:900!important;border-top:0!important;border-bottom:0!important;box-shadow:none!important}
-.astro-picker-wheel .astro-picker-option.is-selected::after{content:none!important}
-.astro-picker-caption{margin-bottom:12px!important}
-
-/* Real end-of-list scroll room keeps first and last wheel values selectable at center. */
-.astro-picker-wheel{padding:0!important;scroll-padding-top:72px!important;scroll-padding-bottom:72px!important;overscroll-behavior-y:contain!important;touch-action:pan-y!important}
-.astro-picker-wheel .astro-wheel-spacer{display:block!important;width:100%!important;height:72px!important;min-height:72px!important;max-height:72px!important;flex:none!important;pointer-events:none!important;scroll-snap-align:none!important}
-.astro-picker-wheel .astro-picker-option{flex:0 0 36px!important;cursor:pointer!important;touch-action:pan-y!important}
-@media(max-width:420px){.astro-picker-wheel .astro-wheel-spacer{height:63px!important;min-height:63px!important;max-height:63px!important}.astro-picker-wheel .astro-picker-option{flex-basis:32px!important;height:32px!important;min-height:32px!important;max-height:32px!important}}
-
-
-/* Clean, aligned wheel picker layout: three equal columns and one shared center selection band. */
-.astro-inline-picker{box-sizing:border-box!important;width:100%!important;max-width:100%!important;padding:18px 14px 16px!important;overflow:hidden!important;border:1.5px solid #dfc34d!important;border-radius:24px!important;background:#fff!important}
-.astro-picker-caption{display:block!important;text-align:center!important;margin:0 0 14px!important;padding:0!important;color:#735400!important;font-size:15px!important;line-height:22px!important;font-weight:900!important;letter-spacing:1.2px!important}
-.astro-picker-columns{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;position:relative!important;isolation:isolate!important;align-items:stretch!important;width:100%!important;height:216px!important;min-height:216px!important;max-height:216px!important;overflow:hidden!important}
-.astro-picker-columns::after{content:""!important;position:absolute!important;z-index:8!important;pointer-events:none!important;left:0!important;right:0!important;top:50%!important;height:44px!important;transform:translateY(-50%)!important;border:2px solid #b28a12!important;border-radius:10px!important;background:rgba(239,198,57,.18)!important;box-shadow:inset 0 0 0 1px rgba(167,123,8,.10)!important}
-.astro-picker-wheel{box-sizing:border-box!important;position:relative!important;z-index:1!important;display:block!important;width:100%!important;height:216px!important;min-height:216px!important;max-height:216px!important;margin:0!important;padding:0!important;overflow-y:auto!important;overflow-x:hidden!important;border:1px solid #d9dee7!important;border-radius:16px!important;background:#f8fafc!important;scroll-snap-type:y mandatory!important;scroll-padding:90px 0!important;overscroll-behavior:contain!important;touch-action:pan-y!important;scrollbar-width:thin!important;scroll-behavior:auto!important}
-.astro-picker-wheel .astro-wheel-spacer{display:block!important;width:100%!important;height:90px!important;min-height:90px!important;max-height:90px!important;margin:0!important;padding:0!important;border:0!important;pointer-events:none!important;scroll-snap-align:none!important}
-.astro-picker-wheel .astro-picker-option{box-sizing:border-box!important;position:relative!important;z-index:2!important;display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;flex:0 0 36px!important;margin:0!important;padding:0 2px!important;border:0!important;border-bottom:1px solid #e5e9ef!important;border-radius:0!important;background:transparent!important;color:#172033!important;-webkit-text-fill-color:#172033!important;font-size:16px!important;line-height:36px!important;font-weight:700!important;box-shadow:none!important;white-space:nowrap!important;scroll-snap-align:center!important}
-.astro-picker-wheel .astro-picker-option.is-selected{background:rgba(239,198,57,.30)!important;color:#171717!important;-webkit-text-fill-color:#171717!important;font-size:17px!important;font-weight:900!important}
-.astro-picker-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:12px!important;margin:16px 0 0!important}
-.astro-picker-actions button{box-sizing:border-box!important;width:100%!important;min-width:0!important;height:50px!important;min-height:50px!important;max-height:50px!important;margin:0!important;border:0!important;border-radius:14px!important;font-size:15px!important;font-weight:850!important}
+.astro-inline-picker{position:relative!important;z-index:20!important;display:block!important;box-sizing:border-box!important;width:100%!important;max-width:100%!important;margin-top:10px!important;padding:16px 12px 14px!important;overflow:hidden!important;background:#fff!important;color:#172033!important;border:1.5px solid #dfc34d!important;border-radius:20px!important;box-shadow:0 10px 28px rgba(0,0,0,.16)!important}
+.astro-picker-caption{display:block!important;margin:0 0 12px!important;padding:0!important;text-align:center!important;color:#735400!important;font-size:15px!important;line-height:22px!important;font-weight:900!important;letter-spacing:1.1px!important}
+.astro-picker-columns{position:relative!important;isolation:isolate!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;align-items:stretch!important;gap:7px!important;width:100%!important;height:180px!important;min-height:180px!important;max-height:180px!important;overflow:hidden!important}
+.astro-picker-columns::after{content:""!important;display:block!important;position:absolute!important;z-index:5!important;pointer-events:none!important;left:0!important;right:0!important;top:50%!important;transform:translateY(-50%)!important;box-sizing:border-box!important;height:36px!important;min-height:36px!important;max-height:36px!important;border:2px solid #b58a16!important;border-radius:8px!important;background:rgba(239,199,57,.22)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)!important}
+.astro-picker-wheel{position:relative!important;z-index:1!important;display:block!important;box-sizing:border-box!important;width:100%!important;height:180px!important;min-height:180px!important;max-height:180px!important;margin:0!important;padding:0!important;overflow-x:hidden!important;overflow-y:auto!important;border:1px solid #d9dee7!important;border-radius:13px!important;background:#f8fafc!important;scroll-snap-type:y mandatory!important;scroll-padding-block:72px!important;overscroll-behavior:contain!important;touch-action:pan-y!important;scrollbar-width:thin!important;scroll-behavior:auto!important}
+.astro-picker-wheel .astro-wheel-spacer{display:block!important;box-sizing:border-box!important;width:100%!important;height:72px!important;min-height:72px!important;max-height:72px!important;margin:0!important;padding:0!important;border:0!important;flex:0 0 72px!important;pointer-events:none!important;scroll-snap-align:none!important}
+.astro-picker-wheel .astro-picker-option,.astro-picker-wheel .astro-picker-option.is-selected{position:relative!important;z-index:2!important;display:flex!important;box-sizing:border-box!important;align-items:center!important;justify-content:center!important;width:100%!important;height:36px!important;min-height:36px!important;max-height:36px!important;flex:0 0 36px!important;margin:0!important;padding:0 2px!important;border:0!important;border-bottom:1px solid #e3e8ef!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:#172033!important;-webkit-text-fill-color:#172033!important;font-size:16px!important;line-height:36px!important;font-weight:700!important;white-space:nowrap!important;scroll-snap-align:center!important;scroll-snap-stop:always!important}
+.astro-picker-wheel .astro-picker-option.is-selected{color:#765500!important;-webkit-text-fill-color:#765500!important;font-size:17px!important;font-weight:950!important}
+.astro-picker-wheel .astro-picker-option:focus-visible{outline:2px solid #8b690b!important;outline-offset:-3px!important}
+.astro-picker-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:10px!important;margin:14px 0 0!important}
+.astro-picker-actions button{box-sizing:border-box!important;width:100%!important;min-width:0!important;height:48px!important;min-height:48px!important;max-height:48px!important;margin:0!important;border:0!important;border-radius:13px!important;font-size:15px!important;font-weight:850!important}
 .astro-picker-actions [data-picker-cancel]{background:#e9edf3!important;color:#263244!important}
 .astro-picker-actions [data-picker-set]{background:#edcf4d!important;color:#171717!important}
-@media(max-width:420px){
- .astro-inline-picker{padding:16px 10px 14px!important;border-radius:20px!important}
- .astro-picker-columns{gap:6px!important;height:204px!important;min-height:204px!important;max-height:204px!important}
- .astro-picker-wheel{height:204px!important;min-height:204px!important;max-height:204px!important;border-radius:14px!important}
- .astro-picker-wheel .astro-wheel-spacer{height:84px!important;min-height:84px!important;max-height:84px!important}
- .astro-picker-wheel .astro-picker-option{height:36px!important;min-height:36px!important;max-height:36px!important;flex-basis:36px!important;font-size:15px!important}
- .astro-picker-columns::after{height:42px!important}
- .astro-picker-actions{gap:10px!important;margin-top:14px!important}
-}
-
-/* Clear independent selection chips: each selected value is visibly filled;
-   remove the shared outline that crossed the three columns. */
-.astro-picker-columns::after{display:none!important;content:none!important}
-.astro-picker-wheel .astro-picker-option.is-selected{
- background:linear-gradient(180deg,#f8e7a0 0%,#edc943 100%)!important;
- color:#172033!important;-webkit-text-fill-color:#172033!important;
- border:2px solid #a77d08!important;border-radius:9px!important;
- font-size:17px!important;font-weight:950!important;
- box-shadow:0 2px 7px rgba(120,85,0,.20)!important;
- margin:0 2px!important;width:calc(100% - 4px)!important;
-}
-.astro-picker-wheel .astro-picker-option{transition:background-color .12s ease,color .12s ease!important}
-.astro-picker-wheel .astro-picker-option:focus-visible{outline:2px solid #8b690b!important;outline-offset:-2px!important}
-
-/* One continuous selection band across all three date/time columns.
-   Values remain transparent so the single gold band is the only selected area. */
-.astro-picker-columns{position:relative!important;isolation:isolate!important;overflow:hidden!important}
-.astro-picker-columns::after{
- display:block!important;content:""!important;position:absolute!important;
- z-index:4!important;pointer-events:none!important;
- left:0!important;right:0!important;top:50%!important;
- height:44px!important;transform:translateY(-50%)!important;
- border-top:3px solid #b78b0d!important;border-bottom:3px solid #b78b0d!important;
- border-radius:0!important;
- background:linear-gradient(90deg,rgba(239,199,57,.34),rgba(248,225,143,.48),rgba(239,199,57,.34))!important;
- box-shadow:inset 0 1px 0 rgba(255,255,255,.7),inset 0 -1px 0 rgba(255,255,255,.55)!important
-}
-.astro-picker-wheel{position:relative!important;z-index:2!important;background:transparent!important}
-.astro-picker-wheel .astro-picker-option,
-.astro-picker-wheel .astro-picker-option.is-selected{
- position:relative!important;z-index:2!important;background:transparent!important;
- border:0!important;border-bottom:1px solid rgba(220,225,232,.72)!important;
- border-radius:0!important;box-shadow:none!important;
- color:#172033!important;-webkit-text-fill-color:#172033!important;
- font-size:16px!important;font-weight:700!important;margin:0!important;width:100%!important
-}
-.astro-picker-wheel .astro-picker-option.is-selected{
- color:#6e4e00!important;-webkit-text-fill-color:#6e4e00!important;
- font-size:18px!important;font-weight:950!important
-}
-.astro-picker-wheel .astro-picker-option.is-selected::after{content:none!important}
-.astro-picker-wheel::after{display:none!important;content:none!important}
-.astro-picker-wheel:focus-within{outline:none!important}
-@media(max-width:420px){
- .astro-picker-columns::after{height:42px!important}
- .astro-picker-wheel .astro-picker-option.is-selected{font-size:17px!important}
-}
-
-/* Keep the selected row exactly aligned with the shared central gold band. */
-.astro-picker-columns{scroll-snap-type:none!important}
-.astro-picker-wheel{scroll-snap-type:y mandatory!important;scroll-padding-block:calc(50% - 18px)!important}
-.astro-picker-wheel .astro-picker-option{scroll-snap-align:center!important;scroll-snap-stop:always!important}
-.astro-picker-wheel .astro-wheel-spacer{scroll-snap-align:none!important}
-
-/* Final compact, single-row center indicator for date and time wheels. */
-.astro-picker-columns{position:relative!important;isolation:isolate!important}
-.astro-picker-columns::after{
- display:block!important;content:""!important;position:absolute!important;
- z-index:5!important;pointer-events:none!important;
- left:0!important;right:0!important;top:50%!important;
- height:36px!important;min-height:36px!important;max-height:36px!important;
- box-sizing:border-box!important;padding:0!important;margin:0!important;
- transform:translateY(-50%)!important;
- border:2px solid #b78b0d!important;border-radius:9px!important;
- background:rgba(239,199,57,.20)!important;
- box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)!important
-}
-.astro-picker-wheel .astro-picker-option,
-.astro-picker-wheel .astro-picker-option.is-selected{
- box-sizing:border-box!important;min-height:36px!important;max-height:36px!important;
- height:36px!important;flex:0 0 36px!important;
- margin:0!important;padding:0 2px!important;width:100%!important;
- border:0!important;border-bottom:1px solid rgba(190,198,208,.55)!important;
- border-radius:0!important;background:transparent!important;box-shadow:none!important;
- display:flex!important;align-items:center!important;justify-content:center!important;
- line-height:1.15!important;white-space:nowrap!important;
- color:#172033!important;-webkit-text-fill-color:#172033!important;
- font-size:16px!important;font-weight:750!important
-}
-.astro-picker-wheel .astro-picker-option.is-selected{
- color:#674900!important;-webkit-text-fill-color:#674900!important;
- font-size:17px!important;font-weight:950!important
-}
-.astro-picker-wheel .astro-picker-option.is-selected::after{display:none!important;content:none!important}
-.astro-picker-wheel{scroll-snap-type:y mandatory!important;scroll-padding-block:calc(50% - 18px)!important}
-.astro-picker-wheel .astro-picker-option{scroll-snap-align:center!important;scroll-snap-stop:always!important}
-@media(max-width:420px){
- .astro-picker-columns::after{height:36px!important;min-height:36px!important;max-height:36px!important}
- .astro-picker-wheel .astro-picker-option,
- .astro-picker-wheel .astro-picker-option.is-selected{height:36px!important;min-height:36px!important;max-height:36px!important;flex-basis:36px!important}
-}
+@media(max-width:420px){.astro-inline-picker{padding:14px 9px 12px!important;border-radius:18px!important}.astro-picker-columns{gap:5px!important}.astro-picker-wheel{border-radius:11px!important}.astro-picker-actions{gap:8px!important}.astro-picker-actions button{height:46px!important;min-height:46px!important;max-height:46px!important}}
