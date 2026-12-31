@@ -80,24 +80,30 @@ function shareSite(){const shareText="🌼 ASTRO TALKER 🌼\nBLACK • DEEP •
 document.querySelector("#shareButton")?.addEventListener("click",shareSite);
 const players=document.querySelectorAll(".astro-media-player");players.forEach(current=>current.addEventListener("play",()=>players.forEach(other=>{if(other!==current){other.pause();try{other.currentTime=0;}catch(e){}}})));
 
-/* Match the supplied district selector: Not from Kerala first, then Kerala districts.
-   Show the outside-Kerala place field only for that selection. */
+/* Outside-Kerala birth place: reveal and enable the input when selected. */
 document.querySelectorAll(".shared-consultation-form").forEach(form=>{
  const district=form.querySelector("#consultDistrict");
  const placeField=form.querySelector("#birthPlaceField");
  const place=form.querySelector("#consultBirthPlace");
  if(!district||!placeField||!place)return;
  const syncBirthPlace=()=>{
-  const outside=district.value==="Not from Kerala";
+  const outside=String(district.value||"").trim()==="Not from Kerala";
   placeField.hidden=!outside;
+  placeField.style.setProperty("display",outside?"flex":"none","important");
   place.disabled=!outside;
   place.required=outside;
-  if(!outside)place.value="";
+  if(!outside){
+   place.value="";
+   place.setCustomValidity("");
+   place.removeAttribute("aria-invalid");
+   placeField.classList.remove("has-validation-error");
+   placeField.querySelector(".field-validation-error")?.remove();
+  }
  };
  district.addEventListener("change",syncBirthPlace);
+ district.addEventListener("input",syncBirthPlace);
  syncBirthPlace();
 });
-
 /* Mobile navigation: keep Services submenu selectable and close cleanly */
 document.querySelectorAll("header nav .services > button").forEach(button=>{
  button.setAttribute("aria-expanded","false");
