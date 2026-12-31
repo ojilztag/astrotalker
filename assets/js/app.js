@@ -99,6 +99,7 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
    wheel.style.setProperty("border-radius","12px","important");
    wheel.style.setProperty("scroll-snap-type","y mandatory","important");
    wheel.style.setProperty("scrollbar-width","thin","important");
+   const topSpacer=document.createElement("div");topSpacer.className="astro-wheel-spacer";topSpacer.setAttribute("aria-hidden","true");wheel.appendChild(topSpacer);
    optionsFor(key).forEach(value=>{
     const button=document.createElement("button");button.type="button";button.className="astro-picker-option";
     button.textContent=key==="month"?months[value-1]:key==="minute"?pad(value):value;
@@ -113,18 +114,19 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
     });
     wheel.appendChild(button);
    });
-   const selected=[...wheel.children].find(button=>String(button.dataset.value)===String(state[key]));
+   const bottomSpacer=document.createElement("div");bottomSpacer.className="astro-wheel-spacer";bottomSpacer.setAttribute("aria-hidden","true");wheel.appendChild(bottomSpacer);
+   const selected=[...wheel.querySelectorAll(".astro-picker-option")].find(button=>String(button.dataset.value)===String(state[key]));
    if(selected)wheel.scrollTop=Math.max(0,selected.offsetTop-wheel.clientHeight/2+selected.clientHeight/2);
    let scrollTimer;
    wheel.addEventListener("scroll",()=>{
     clearTimeout(scrollTimer);
     scrollTimer=setTimeout(()=>{
      const center=wheel.scrollTop+wheel.clientHeight/2;let nearest=null,distance=Infinity;
-     [...wheel.children].forEach(button=>{const delta=Math.abs(button.offsetTop+button.offsetHeight/2-center);if(delta<distance){distance=delta;nearest=button;}});
+     [...wheel.querySelectorAll(".astro-picker-option")].forEach(button=>{const delta=Math.abs(button.offsetTop+button.offsetHeight/2-center);if(delta<distance){distance=delta;nearest=button;}});
      if(nearest){
       state[key]=wheelValue(key,nearest.dataset.value);
-      if(key==="month"&&state.day>daysInMonth())state.day=daysInMonth();
-      [...wheel.children].forEach(item=>{
+      if(key==="month"&&state.day>daysInMonth()){state.day=daysInMonth();renderPanel(panel,keys);return;}
+      [...wheel.querySelectorAll(".astro-picker-option")].forEach(item=>{
        const active=item===nearest;
        item.classList.toggle("is-selected",active);
        item.setAttribute("aria-pressed",String(active));
