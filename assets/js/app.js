@@ -79,7 +79,7 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
  function valuesFor(key){
   if(key==="day")return Array.from({length:daysInMonth()},(_,i)=>i+1);
   if(key==="month")return months.map((_,i)=>i+1);
-  if(key==="year")return Array.from({length:new Date().getFullYear()-1900+1},(_,i)=>new Date().getFullYear()-i);
+  if(key==="year"){const currentYear=new Date().getFullYear();return Array.from({length:201},(_,i)=>currentYear-100+i);}
   if(key==="hour")return Array.from({length:12},(_,i)=>i+1);
   if(key==="minute")return Array.from({length:60},(_,i)=>i);
   return ["AM","PM"];
@@ -94,10 +94,14 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
  function renderAll(){Object.keys(wheels).forEach(renderWheel);}
  Object.keys(state).forEach(k=>wheels[k]=modal.querySelector('[data-wheel="'+k+'"]'));
  function open(){
-  const d=dob.value?new Date(dob.value+"T12:00:00"):new Date(2000,0,1);
+  const now=new Date();
+  const d=dob.value?new Date(dob.value+"T12:00:00"):now;
   if(!Number.isNaN(d.getTime())){state.day=d.getDate();state.month=d.getMonth()+1;state.year=d.getFullYear();}
+  const currentHour=now.getHours();
+  const defaultHour=((currentHour+11)%12)+1;
   const tm=(time.value||"").match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i);
   if(tm){let h=Number(tm[1]);state.ampm=(tm[3]|| (h>=12?"PM":"AM")).toUpperCase();state.hour=((h+11)%12)+1;state.minute=Number(tm[2]);}
+  else{state.hour=defaultHour;state.minute=now.getMinutes();state.ampm=currentHour>=12?"PM":"AM";}
   renderAll();modal.hidden=false;modal.setAttribute("aria-hidden","false");document.body.classList.add("astro-wheel-open");
  }
  function close(){modal.hidden=true;modal.setAttribute("aria-hidden","true");document.body.classList.remove("astro-wheel-open");}
