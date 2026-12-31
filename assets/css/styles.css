@@ -850,3 +850,35 @@ html{scroll-behavior:smooth}
   .home-clone .site-header nav .services>button,
   .home-clone .site-header nav .drop a{transition:background-color .18s ease,color .18s ease}
 }
+
+
+/* Consistent, high-contrast navigation across every Astro Talker clone page */
+.site-header{position:sticky;top:0;z-index:1000;background:#fff!important;color:#17203a!important;border-bottom:1px solid #e5e7eb;box-shadow:0 3px 12px rgba(10,20,40,.08)}
+.site-header .brand{display:flex;align-items:center;min-width:0}
+.site-header .brand img{display:block;width:auto;height:auto;max-width:min(310px,42vw);max-height:54px;object-fit:contain}
+.site-header nav{display:flex;align-items:center;gap:clamp(8px,1.3vw,18px);background:#fff;color:#17203a}
+.site-header nav>a,.site-header nav .services>button{display:inline-flex;align-items:center;min-height:42px;padding:8px 5px;color:#17203a!important;font-family:Poppins,"Noto Sans Malayalam",Arial,sans-serif;font-size:12px;font-weight:600;line-height:1.4;text-decoration:none;white-space:nowrap}
+.site-header nav>a:hover,.site-header nav .services>button:hover,.site-header nav>a:focus-visible,.site-header nav .services>button:focus-visible{color:#a51f2b!important;background:#f7f3e9;outline:2px solid #d6b477;outline-offset:-2px}
+.site-header nav .services{position:relative}
+.site-header nav .services>button{background:transparent;border:0;cursor:pointer}
+.site-header nav .drop{display:none;position:absolute;top:100%;left:0;z-index:1002;min-width:190px;padding:6px;background:#fff;color:#17203a;border:1px solid #e1d6bd;border-radius:0 0 10px 10px;box-shadow:0 12px 28px rgba(7,15,35,.18)}
+.site-header nav .services:hover .drop,.site-header nav .services:focus-within .drop,.site-header nav .services.open .drop{display:block}
+.site-header nav .drop a{display:block;padding:10px 12px;color:#263653!important;font-size:13px;font-weight:500;border-radius:6px}
+.site-header nav .drop a:hover,.site-header nav .drop a:focus-visible{background:#f3efe6;color:#921f2a!important}
+@media(max-width:980px){
+ .site-header{height:62px!important;min-height:62px;padding:0 12px!important;display:grid!important;grid-template-columns:40px minmax(0,1fr);gap:10px!important}
+ .site-header .menu{display:flex!important;align-items:center;justify-content:center;width:38px;height:38px;min-width:38px;padding:0;border:0;border-radius:7px;background:transparent;color:#17203a;font-size:27px;line-height:1;cursor:pointer}
+ .site-header .menu:focus-visible{outline:2px solid #c7a45e;outline-offset:2px}
+ .site-header .brand{justify-content:center;max-width:100%;padding:1px 3px}
+ .site-header .brand img{max-width:min(100%,280px);max-height:44px}
+ .site-header nav{display:none!important;position:absolute!important;top:100%;left:0;right:0;z-index:1001;width:100%;max-height:calc(100dvh - 110px);overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:8px 16px 16px!important;background:#fff!important;color:#17203a!important;border-top:1px solid #e8e8e8;border-bottom:2px solid #d6b477;box-shadow:0 14px 28px rgba(7,15,35,.2)}
+ .site-header nav.open{display:flex!important}
+ .site-header nav>a,.site-header nav .services>button{display:flex!important;justify-content:space-between;width:100%;min-height:44px;padding:10px 9px!important;margin:0;color:#17203a!important;background:#fff!important;border:0;border-bottom:1px solid #e9e6df;border-radius:0;text-align:left;font-size:15px!important;line-height:1.45;white-space:normal}
+ .site-header nav .services{display:block;width:100%}
+ .site-header nav .services>button{cursor:pointer}
+ .site-header nav .drop{display:none;position:static;width:calc(100% - 12px);min-width:0;margin:4px 0 8px 12px;padding:4px 8px;background:#f4f5f7!important;border:0;border-left:3px solid #d6b477;border-radius:0 8px 8px 0;box-shadow:none}
+ .site-header nav .services.open .drop{display:block}
+ .site-header nav .drop a{display:block;min-height:40px;padding:9px 12px;color:#263653!important;background:transparent;border-bottom:1px solid #e1e4e8;font-size:14px;line-height:1.45}
+ .site-header nav .drop a:last-child{border-bottom:0}
+}
+@media(max-width:390px){.site-header{height:58px!important;min-height:58px;padding:0 9px!important;grid-template-columns:36px minmax(0,1fr)}.site-header .menu{width:34px;height:34px;min-width:34px;font-size:25px}.site-header .brand img{max-height:40px}}
