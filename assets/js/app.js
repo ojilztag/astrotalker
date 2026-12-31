@@ -102,7 +102,9 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
   const tm=(time.value||"").match(/^(\d{1,2}):(\d{2})\s*(AM|PM)?$/i);
   if(tm){let h=Number(tm[1]);state.ampm=(tm[3]|| (h>=12?"PM":"AM")).toUpperCase();state.hour=((h+11)%12)+1;state.minute=Number(tm[2]);}
   else{state.hour=defaultHour;state.minute=now.getMinutes();state.ampm=currentHour>=12?"PM":"AM";}
-  renderAll();modal.hidden=false;modal.setAttribute("aria-hidden","false");document.body.classList.add("astro-wheel-open");
+  modal.hidden=false;modal.setAttribute("aria-hidden","false");document.body.classList.add("astro-wheel-open");
+  renderAll();
+  requestAnimationFrame(()=>renderAll());
  }
  function close(){modal.hidden=true;modal.setAttribute("aria-hidden","true");document.body.classList.remove("astro-wheel-open");}
  dob.addEventListener("click",open);time.addEventListener("click",open);
