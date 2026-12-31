@@ -601,3 +601,62 @@ html{scroll-behavior:smooth}
    linear-gradient(145deg,#070b19 0%,#101a35 55%,#080d20 100%);
  }
 }
+
+/* Mobile home-page section rhythm: compact, aligned and readable */
+@media(max-width:760px){
+ .home-clone main>section{
+   margin-top:0!important;margin-bottom:0!important;
+   padding-top:20px!important;padding-bottom:20px!important;
+ }
+ .home-clone main>section+section{margin-top:0!important}
+ .home-clone .home-hero.original-style-hero{
+   padding:24px 18px 26px!important;
+ }
+ .home-clone .original-style-hero h1{margin-bottom:12px!important}
+ .home-clone .original-style-hero .hero-sub{margin-bottom:14px!important}
+ .home-clone .original-style-hero .rating-strip{margin:12px auto 14px!important;padding:10px 8px!important}
+ .home-clone .original-style-hero .hero-personalized{margin:14px auto 6px!important}
+ .home-clone .original-style-hero .guiding-line{margin:8px auto 18px!important}
+ .home-clone .original-style-hero .dakshina-button{margin:0 auto!important}
+ .home-clone #consultation.shared-consultation{
+   width:calc(100% - 28px)!important;max-width:620px;
+   margin:16px auto!important;padding:18px 12px!important;
+   background:#f1f1f1!important;color:#242424!important;
+ }
+ .home-clone #consultation .shared-consultation-card{
+   padding:18px 14px!important;background:#fff!important;color:#242424!important;
+   border-radius:20px!important;
+ }
+ .home-clone #consultation .shared-consultation-card h2,
+ .home-clone #consultation .shared-consultation-intro,
+ .home-clone #consultation .shared-consultation-form label,
+ .home-clone #consultation .shared-consultation-note p{
+   color:#242424!important;
+ }
+ .home-clone .home-section{
+   width:calc(100% - 28px)!important;max-width:620px;
+   margin:14px auto!important;padding:18px 14px!important;
+   border-radius:16px!important;
+ }
+ .home-clone .home-section h2,
+ .home-clone .home-section h3{margin-top:0!important;margin-bottom:10px!important;line-height:1.25}
+ .home-clone .home-section p{line-height:1.55;margin:7px 0 10px!important}
+ .home-clone .home-section img,
+ .home-clone .home-section video{max-width:100%;height:auto;object-fit:contain}
+ .home-clone .dakshina-cta,.home-clone .quick-links,
+ .home-clone .media-section,.home-clone .compact-share-section{
+   width:calc(100% - 28px)!important;max-width:620px;
+   margin:14px auto!important;padding:16px 12px!important;
+ }
+ .home-clone .astro-media-box{margin-bottom:10px!important;padding:10px!important}
+ .home-clone .compact-share-box{padding:14px!important}
+}
+@media(max-width:390px){
+ .home-clone main>section{padding-top:16px!important;padding-bottom:16px!important}
+ .home-clone .home-hero.original-style-hero{padding:20px 14px 22px!important}
+ .home-clone #consultation.shared-consultation{width:calc(100% - 22px)!important;padding:14px 9px!important}
+ .home-clone #consultation .shared-consultation-card{padding:15px 10px!important}
+ .home-clone .home-section,.home-clone .dakshina-cta,
+ .home-clone .quick-links,.home-clone .media-section,
+ .home-clone .compact-share-section{width:calc(100% - 22px)!important;padding:14px 10px!important}
+}
