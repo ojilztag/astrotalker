@@ -220,32 +220,23 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
  document.addEventListener("keydown",event=>{if(event.key==="Escape")closePanels();});
 })();;
 
-/* Mobile navigation selection: highlight only the item the visitor just chose. */
-document.querySelectorAll("header nav").forEach(nav=>{
- const links=[...nav.querySelectorAll(":scope > a")];
- const markCurrent=link=>{
-  links.forEach(item=>item.classList.toggle("is-current",item===link));
- };
- links.forEach(link=>link.addEventListener("click",()=>markCurrent(link)));
-});
-
-
-/* Set the navigation highlight from the actual loaded URL, not from a permanent Home style. */
+/* VERIFIED NAV ACTIVE STATE v20270101: derive highlight from the destination URL on every page load. */
 (()=>{
- const normalizePath=value=>{
-  const path=new URL(value,window.location.href).pathname.replace(/\\/+$/,"");
-  return path.endsWith("/index.html")?path.slice(0,-11):path||"/";
+ const normalizePath=raw=>{
+  let path=new URL(raw,window.location.href).pathname;
+  path=path.replace(/\\/+$/,"");
+  if(path.endsWith("/index.html")) path=path.slice(0,-11);
+  return path||"/";
  };
+ const currentPath=normalizePath(window.location.href);
+ const currentHash=window.location.hash;
  document.querySelectorAll("header nav").forEach(nav=>{
-  const currentPath=normalizePath(window.location.href);
-  const currentHash=window.location.hash;
   nav.querySelectorAll(":scope > a").forEach(link=>{
    const target=new URL(link.getAttribute("href"),window.location.href);
-   const samePage=normalizePath(target.href)===currentPath;
-   const sameSection=target.hash && target.hash===currentHash;
-   const isCurrent=samePage && (!target.hash || sameSection);
-   link.classList.toggle("is-current",Boolean(isCurrent));
-   if(isCurrent)link.setAttribute("aria-current","page");
+   const targetPath=normalizePath(target.href);
+   const isCurrent=targetPath===currentPath && (!target.hash || target.hash===currentHash);
+   link.classList.toggle("is-current",isCurrent);
+   if(isCurrent) link.setAttribute("aria-current","page");
    else link.removeAttribute("aria-current");
   });
  });
