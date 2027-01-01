@@ -626,3 +626,66 @@
     margin-top: 0 !important;
   }
 }
+
+
+/* ALL INNER PAGES: shared masthead lives inside .home-clone wrapper.
+   Keep it fixed at the top and reserve its exact height before page content. */
+@media screen and (max-width: 980px) {
+  html body > .home-clone {
+    display: contents !important;
+  }
+  html body > .home-clone > .topline {
+    position: fixed !important;
+    top: 0 !important; left: 0 !important; right: 0 !important;
+    width: 100% !important; height: 42px !important;
+    min-height: 42px !important; max-height: 42px !important;
+    margin: 0 !important; padding: 0 8px !important;
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    box-sizing: border-box !important; z-index: 14010 !important;
+  }
+  html body > .home-clone > header.site-header {
+    position: fixed !important;
+    top: 42px !important; left: 0 !important; right: 0 !important;
+    width: 100% !important; height: 62px !important;
+    min-height: 62px !important; max-height: 62px !important;
+    margin: 0 !important; padding: 0 12px !important;
+    box-sizing: border-box !important;
+    display: flex !important; align-items: center !important;
+    background: #fff !important; z-index: 14009 !important;
+  }
+  html body > .home-clone > header.site-header > .brand {
+    position: absolute !important; left: 50% !important; top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: calc(100% - 104px) !important; max-width: 270px !important;
+    height: 100% !important; margin: 0 !important; padding: 0 !important;
+    display: flex !important; align-items: center !important; justify-content: center !important;
+  }
+  html body > .home-clone > header.site-header > .brand img {
+    width: auto !important; height: auto !important;
+    max-width: 100% !important; max-height: 38px !important;
+    object-fit: contain !important;
+  }
+  html body > .home-clone > header.site-header > .menu {
+    position: relative !important; z-index: 2 !important;
+    width: 38px !important; min-width: 38px !important;
+    height: 38px !important; min-height: 38px !important;
+    margin: 0 !important; padding: 0 !important;
+  }
+  html body > .home-clone + .container,
+  html body > .home-clone + main,
+  html body > .home-clone + section,
+  html body > .home-clone + .hero {
+    margin-top: 104px !important;
+  }
+}
+@media screen and (max-width: 390px) {
+  html body > .home-clone > header.site-header {
+    height: 58px !important; min-height: 58px !important; max-height: 58px !important;
+  }
+  html body > .home-clone + .container,
+  html body > .home-clone + main,
+  html body > .home-clone + section,
+  html body > .home-clone + .hero {
+    margin-top: 100px !important;
+  }
+}
