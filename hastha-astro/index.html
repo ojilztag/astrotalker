@@ -1,113 +1,14 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Astro Talker | Hastha Astro</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Poppins,sans-serif;background:linear-gradient(-45deg,#eef2ff,#f3f5f8,#fff,#ece7ff);background-size:400% 400%;animation:bg 12s ease infinite;color:#222}
-@keyframes bg{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
-.hero{background:linear-gradient(180deg,#fff,#f3f5f8);display:flex;justify-content:center;align-items:center;padding:12px}
-.hero img{width:100%;height:auto;object-fit:contain;border-radius:18px;box-shadow:0 15px 40px rgba(0,0,0,.15);animation:zoom 8s ease-in-out infinite alternate}
-@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.04)}}
-.wrap{max-width:860px;margin:18px auto;padding:0 14px}
-.card{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 10px 28px rgba(0,0,0,.08);opacity:0;transform:translateY(30px);transition:.6s}
-.card.show{opacity:1;transform:none}
-.badge{display:inline-block;padding:6px 12px;border-radius:30px;color:#fff;background:linear-gradient(90deg,#5b21b6,#9333ea);margin-bottom:10px}
-h1{font-size:26px;margin-bottom:8px}h2{margin-bottom:10px}p{line-height:1.7;color:#555}
-label{display:block;margin:12px 0 6px;font-weight:600}
-input,select{width:100%;padding:13px;border:1px solid #d6d6d6;border-radius:10px;font-size:15px}
-input:focus,select:focus{outline:none;border-color:#7c3aed;box-shadow:0 0 0 4px rgba(124,58,237,.15)}
-button{width:100%;margin-top:16px;padding:14px;border:none;border-radius:10px;background:linear-gradient(90deg,#22c55e,#25D366,#16a34a);color:#fff;font-weight:700;cursor:pointer}
-ul{padding-left:20px;line-height:1.9}.footer{text-align:center;padding:20px;color:#666}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="0; url=../hastha-astro.html">
+<link rel="canonical" href="../hastha-astro.html">
+<title>Hastha Astro | Astro Talker</title>
+<script>window.location.replace("../hastha-astro.html");</script>
 </head>
 <body>
-<div class="hero"><img src="https://assets.zyrosite.com/M3Qoc7Xd1AxAK7KG/hastha-astro-COcmMQ6nkepmVLAx.png" alt="Hastha Astro"></div>
-<div class="wrap">
-<div class="card">
-<span class="badge">Hastha Astro Analysis</span>
-<h1>Hastha Astro Consultation</h1>
-<p>നിങ്ങളുടെ <b>Palm Lines</b>, <b>Mounts</b>, <b>Finger Structure</b>, <b>Palm Shape</b> എന്നിവയുടെ അടിസ്ഥാനത്തിൽ നടത്തുന്ന <b>Personalized Hastha Astro Analysis</b> ആണ് ഇത്.</p>
-</div>
-<div class="card">
-<form id="form">
-<label>Full Name</label>
-<input id="fullName" name="fullName" type="text" autocomplete="name" required>
-
-<label>Mobile Number</label>
-<input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="Enter mobile number" pattern="[+]?[0-9()\\s-]{8,18}" required>
-
-<label>Gender</label>
-<select id="gender" required><option value="">Select Gender</option><option>Male</option><option>Female</option></select>
-
-<label>Age</label>
-<select id="age" required><option value="">Select Age</option></select>
-
-<label>Consultation Type</label>
-<select id="type" required>
-<option value="">Select Consultation Type</option>
-<option>Complete Palm Reading</option>
-<option>Career & Finance</option>
-<option>Marriage & Relationship</option>
-<option>Business & Professional Growth</option>
-<option>Health Indicators</option>
-<option>Personality Analysis</option>
-<option>Life Path Guidance</option>
-<option>General Consultation</option>
-</select>
-
-<button type="submit">Submit via WhatsApp</button>
-</form>
-</div>
-
-<div class="card"><h2>📸 Hand Photo Guidelines</h2><ul><li>👨 Male – Right Hand Photograph അയയ്ക്കുക.</li><li>👩 Female – Left Hand Photograph അയയ്ക്കുക.</li><li>Natural Light-ൽ Photo എടുക്കുക.</li><li>Full Palm & Fingers വ്യക്തമായി കാണണം.</li><li>Photo Crop ചെയ്യരുത്.</li><li>Blur ഇല്ലാത്ത High Quality Image ഉപയോഗിക്കുക.</li><li>Form Submit ചെയ്തതിന് ശേഷം Hand Photo WhatsApp വഴി പ്രത്യേകം അയയ്ക്കുക.</li></ul></div>
-<div class="card"><h2>🔒 Privacy & Confidentiality</h2><p>നിങ്ങൾ നൽകുന്ന വിവരങ്ങൾ Consultation-നായി മാത്രം ഉപയോഗിക്കുന്നതാണ്.</p></div>
-<div class="footer"><strong>Hastha Astro</strong><br>Professional Hastha Astro Consultation & Palm Analysis</div>
-</div>
-
-<script>
-const age=document.getElementById("age");
-for(let i=1;i<=100;i++){
- const o=document.createElement("option");
- o.value=i;
- o.textContent=i;
- age.appendChild(o);
-}
-
-document.getElementById("form").addEventListener("submit",function(e){
- e.preventDefault();
-
- const fullName=document.getElementById("fullName").value.trim();
- const mobile=document.getElementById("mobile").value.trim();
- const gender=document.getElementById("gender").value;
- const ageValue=document.getElementById("age").value;
- const consultationType=document.getElementById("type").value;
-
- const msg=`Hi Astro Talker 🪐
-I Need Hastha ✋ Consultation.
-
-Name: ${fullName}
-Mobile Number: ${mobile}
-Gender: ${gender}
-Age: ${ageValue}
-Consultation Type: ${consultationType}
-
-📸 I will send my hand photograph separately through WhatsApp. Please wait for my hand photo before starting the consultation.
-
-If You Found This Consultation Helpful, Please Recommend It To Your Friends And Family Using This Link: https://astrotalker.in Dakshina Can Be Offered Via Payment Link.`;
-
- window.open("https://wa.me/919447342070?text="+encodeURIComponent(msg),"_blank");
-});
-
-const ob=new IntersectionObserver(entries=>{
- entries.forEach(entry=>{
-  if(entry.isIntersecting) entry.target.classList.add("show");
- });
-});
-document.querySelectorAll(".card").forEach(card=>ob.observe(card));
-</script>
+<p>Opening <a href="../hastha-astro.html">Hastha Astro — Astro Talker</a>…</p>
 </body>
 </html>
