@@ -226,8 +226,8 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
 (()=>{
  const normalize=value=>{
   const url=new URL(value,window.location.href);
-  let path=url.pathname.replace(/\\/+/g,"/");
-  if(path.length>1)path=path.replace(/\\/+$/,"");
+  let path=url.pathname;
+  while(path.length>1&&path.endsWith("/"))path=path.slice(0,-1);
   if(path.endsWith("/index.html"))path=path.slice(0,-11)||"/";
   if(path==="")path="/";
   return {path,hash:url.hash};
