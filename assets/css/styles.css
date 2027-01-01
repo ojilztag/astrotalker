@@ -994,3 +994,85 @@ html body.home-clone #consultation.shared-consultation .shared-consultation-note
     padding-top: 12px !important;
   }
 }
+
+
+/* MOBILE NAV INTERACTION REPAIR — compact panel with reliable touch scrolling and taps */
+@media (max-width: 980px) {
+  html body .site-header nav,
+  html body .site-header nav.open {
+    position: fixed !important;
+    top: 62px !important;
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+    max-width: none !important;
+    height: auto !important;
+    max-height: calc(100dvh - 76px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-y: contain !important;
+    touch-action: pan-y !important;
+    pointer-events: auto !important;
+    z-index: 99999 !important;
+    box-sizing: border-box !important;
+    padding: 8px 12px 14px !important;
+    background: #fff !important;
+    color: #17203a !important;
+    border: 1px solid #e5d7b8 !important;
+    border-radius: 12px !important;
+    box-shadow: 0 16px 36px rgba(0,0,0,.28) !important;
+  }
+  html body .site-header nav:not(.open) {
+    display: none !important;
+    pointer-events: none !important;
+  }
+  html body .site-header nav.open {
+    display: flex !important;
+  }
+  html body .site-header nav.open > a,
+  html body .site-header nav.open .services > button,
+  html body .site-header nav.open .drop a {
+    position: relative !important;
+    z-index: 1 !important;
+    pointer-events: auto !important;
+    touch-action: manipulation !important;
+    cursor: pointer !important;
+  }
+  html body .site-header nav.open > a.home-nav-link {
+    min-height: 42px !important;
+    height: auto !important;
+    padding: 9px 10px !important;
+    margin: 0 !important;
+    border-radius: 6px !important;
+    background: #f4f0e7 !important;
+    color: #17203a !important;
+    -webkit-text-fill-color: #17203a !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+  }
+  html body .site-header nav.open > a:not(.home-nav-link),
+  html body .site-header nav.open .services > button {
+    min-height: 42px !important;
+    padding: 9px 10px !important;
+    box-sizing: border-box !important;
+    background: #fff !important;
+    color: #17203a !important;
+    -webkit-text-fill-color: #17203a !important;
+    font-size: 14px !important;
+  }
+  html body .site-header nav.open .drop {
+    max-height: none !important;
+    overflow: visible !important;
+    pointer-events: auto !important;
+  }
+}
+@media (max-width: 390px) {
+  html body .site-header nav,
+  html body .site-header nav.open {
+    top: 58px !important;
+    left: 7px !important;
+    right: 7px !important;
+    max-height: calc(100dvh - 68px) !important;
+  }
+}
