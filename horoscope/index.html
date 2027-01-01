@@ -23,6 +23,19 @@ input[type="submit"]{background:linear-gradient(135deg,#c62828,#e53935);color:#f
 </style>
 </head>
 <body>
+<style>
+.site-nav{background:#090a0d;color:#f5f1e8;padding:12px 16px;font-family:Arial,sans-serif;position:sticky;top:0;z-index:20;border-bottom:2px solid #c9a56b}
+.site-nav-inner{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.site-nav-brand{font-weight:800;letter-spacing:.08em;color:#e33;text-decoration:none;white-space:nowrap}
+.site-nav-toggle{background:transparent;color:#f5f1e8;border:1px solid #c9a56b;border-radius:7px;padding:7px 11px;font-size:20px}
+.site-nav-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 16px}
+.site-nav-links a{color:#f5f1e8;text-decoration:none;font-size:13px;font-weight:600;padding:6px 0}
+.site-nav-links a:hover{color:#f4c430}
+@media(max-width:760px){.site-nav-inner{flex-wrap:wrap}.site-nav-links{display:none;flex-direction:column;align-items:stretch;width:100%;gap:0;padding:8px 0}.site-nav-links.open{display:flex}.site-nav-links a{padding:10px 4px;border-top:1px solid #ffffff18}}
+</style>
+<header class="site-nav"><div class="site-nav-inner"><a class="site-nav-brand" href="../index.html">ASTRO TALKER</a><button class="site-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="site-nav-links" aria-label="Primary navigation">
+<a href="../index.html">Home</a><a href="../about.html">About</a><a href="../pricing.html">Pricing</a><a href="../why-astro-talker.html">Why Choose Us</a><a href="../services.html">Services</a><a href="../remedies.html">Remedies</a><a href="../exam-stress.html">Exam Stress</a><a href="./">Horoscope</a><a href="../dakshina.html">Dakshina</a><a href="../hastha-astro.html">Hastha Astro</a><a href="../testimonials.html">Testimonials</a><a href="../index.html#media">Media</a>
+</nav></div></header>
 <div class="frame">
 <div class="inner">
 <div class="header-box">
@@ -122,6 +135,9 @@ Consultation Type: ${consultVal}
 If You Found This Consultation Helpful, Please Recommend It To Your Friends And Family Using This Link: https://astrotalker.in Dakshina Can Be Offered Via The QR Code.`;
 window.open("https://wa.me/919447342070?text="+encodeURIComponent(message),"_blank");
 };
+</script>
+<script>
+(()=>{const b=document.querySelector(".site-nav-toggle"),n=document.querySelector(".site-nav-links");b?.addEventListener("click",()=>{const open=n.classList.toggle("open");b.setAttribute("aria-expanded",String(open));b.setAttribute("aria-label",open?"Close navigation":"Open navigation");});n?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{n.classList.remove("open");b?.setAttribute("aria-expanded","false");}));})();
 </script>
 </body>
 </html>
