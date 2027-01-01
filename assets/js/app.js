@@ -24,7 +24,7 @@ document.querySelectorAll(".shared-consultation-form").forEach(form=>{
 document.querySelectorAll(".shared-consultation-form").forEach(form=>form.addEventListener("submit",event=>{
  event.preventDefault();
  const data=new FormData(form);
- const requiredNames=["name","gender","dob","birthTime","consultationType","district"];
+ const requiredNames=["name","mobile","gender","dob","birthTime","consultationType","district"];
  const district=String(data.get("district")||"").trim();
  const birthPlace=String(data.get("birthPlace")||"").trim();
  const checks=requiredNames.map(key=>({control:form.querySelector(`[name="${key}"]`),message:"Please complete this field before submitting."}));
