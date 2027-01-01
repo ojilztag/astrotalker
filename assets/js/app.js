@@ -1,8 +1,33 @@
-const menuButton=document.querySelector(".menu");
-const nav=document.querySelector("header nav");
-/* Navigation is authored once in each page header; do not inject duplicate Home links. */
-menuButton?.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open));menuButton.setAttribute("aria-label",open?"Close navigation":"Open navigation");});
-document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");menuButton?.setAttribute("aria-expanded","false");}));
+/* Unified navigation controller: one active link, accessible toggle, close on selection/outside/Escape. */
+(()=>{
+ const header=document.querySelector(".site-header");
+ const button=header?.querySelector(".menu");
+ const nav=header?.querySelector(":scope > nav");
+ if(!header||!button||!nav)return;
+ const normalize=raw=>{
+  const u=new URL(raw,location.href);let p=u.pathname;
+  while(p.length>1&&p.endsWith("/"))p=p.slice(0,-1);
+  if(p.endsWith("/index.html"))p=p.slice(0,-11)||"/";
+  return {path:p||"/",hash:u.hash};
+ };
+ const here=normalize(location.href);let active=null;
+ nav.querySelectorAll(":scope > a[href]").forEach(a=>{
+  a.classList.remove("is-current");a.removeAttribute("aria-current");
+  const to=normalize(a.getAttribute("href"));
+  if(to.path===here.path&&(!to.hash||to.hash===here.hash))active=a;
+ });
+ if(active){active.classList.add("is-current");active.setAttribute("aria-current","page");}
+ const setOpen=open=>{
+  nav.classList.toggle("open",open);button.setAttribute("aria-expanded",String(open));
+  button.setAttribute("aria-label",open?"Close navigation":"Open navigation");
+  button.textContent=open?"×":"☰";
+ };
+ button.addEventListener("click",()=>setOpen(!nav.classList.contains("open")));
+ nav.addEventListener("click",event=>{if(event.target.closest("a"))setOpen(false);});
+ document.addEventListener("click",event=>{if(nav.classList.contains("open")&&!header.contains(event.target))setOpen(false);});
+ document.addEventListener("keydown",event=>{if(event.key==="Escape")setOpen(false);});
+ window.addEventListener("resize",()=>{if(window.innerWidth>980)setOpen(false);});
+})();
 document.querySelector("#year")?.replaceChildren(String(new Date().getFullYear()));
 /* Clear each inline validation message as soon as its own field is corrected. */
 document.querySelectorAll(".shared-consultation-form").forEach(form=>{
