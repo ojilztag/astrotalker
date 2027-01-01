@@ -57,6 +57,9 @@ ul{padding-left:20px;line-height:1.9}.footer{text-align:center;padding:20px;colo
 <label>Full Name</label>
 <input id="fullName" name="fullName" type="text" autocomplete="name" required>
 
+<label>Mobile Number</label>
+<input id="mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="Enter mobile number" pattern="[+]?[0-9()\\s-]{8,18}" required>
+
 <label>Gender</label>
 <select id="gender" required><option value="">Select Gender</option><option>Male</option><option>Female</option></select>
 
@@ -98,6 +101,7 @@ document.getElementById("form").addEventListener("submit",function(e){
  e.preventDefault();
 
  const fullName=document.getElementById("fullName").value.trim();
+ const mobile=document.getElementById("mobile").value.trim();
  const gender=document.getElementById("gender").value;
  const ageValue=document.getElementById("age").value;
  const consultationType=document.getElementById("type").value;
@@ -125,7 +129,7 @@ const ob=new IntersectionObserver(entries=>{
 document.querySelectorAll(".card").forEach(card=>ob.observe(card));
 </script>
 <footer style="max-width:480px;margin:6px auto 0;padding:12px 15px;background:linear-gradient(135deg,#0f172a,#1e293b);border:1px solid rgba(255,255,255,.08);border-radius:14px;box-shadow:0 4px 15px rgba(0,0,0,.35);text-align:center;font-family:Poppins,sans-serif;font-size:12px;line-height:1.7;color:#f1f5f9;">© <strong style="color:#FFD700;">Astro Talker</strong> | Spiritual Guidance &amp; Clarity | All Rights Reserved By <strong style="color:#FFD700;">OJILZTAG.COM</strong></footer>
-<script src="assets/js/app.js?v=nav-state-20270101"></script>
+<script src="assets/js/app.js?v=contact-field-20270101"></script>
 
 </body>
 </html>
