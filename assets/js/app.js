@@ -60,7 +60,7 @@ document.querySelectorAll(".shared-consultation-form").forEach(form=>form.addEve
   first.focus({preventScroll:true});
   return;
  }
- const fields=[["Name",data.get("name")],["Gender",data.get("gender")],["Date of Birth",data.get("dob")],["Time of Birth",data.get("birthTime")],["Consultation Type",data.get("consultationType")],["Birth District",district]];
+ const fields=[["Name",data.get("name")],["Mobile Number",data.get("mobile")],["Gender",data.get("gender")],["Date of Birth",data.get("dob")],["Time of Birth",data.get("birthTime")],["Consultation Type",data.get("consultationType")],["Birth District",district]];
  if(district==="Not from Kerala"&&birthPlace)fields.push(["Birth Place",birthPlace]);
  const isHoroscope=String(data.get("consultationType")||"").toLowerCase().includes("horoscope");
  const heading=isHoroscope?"ASTRO TALKER — HOROSCOPE CONSULTATION REQUEST":"ASTRO TALKER — CONSULTATION REQUEST";
