@@ -146,9 +146,7 @@ window.open("https://wa.me/919447342070?text="+encodeURIComponent(message),"_bla
 (()=>{const b=document.querySelector(".site-nav-toggle"),n=document.querySelector(".site-nav-links");b?.addEventListener("click",()=>{const open=n.classList.toggle("open");b.setAttribute("aria-expanded",String(open));b.setAttribute("aria-label",open?"Close navigation":"Open navigation");});n?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{n.classList.remove("open");b?.setAttribute("aria-expanded","false");}));const norm=u=>{let p=new URL(u,location.href).pathname;while(p.length>1&&p.endsWith("/"))p=p.slice(0,-1);if(p.endsWith("/index.html"))p=p.slice(0,-11);return p||"/";};const here=norm(location.href);n?.querySelectorAll(":scope > a").forEach(a=>{const u=new URL(a.getAttribute("href"),location.href);const active=norm(u.href)===here&&(!u.hash||u.hash===location.hash);a.classList.toggle("is-current",active);if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});})();
 </script>
 
-<script>
-(()=>{const nav=document.querySelector(".site-nav-links");if(!nav)return;const norm=u=>{const p=new URL(u,location.href).pathname.replace(/\\/+$/,"");return p.endsWith("/index.html")?p.slice(0,-11):p||"/";};const here=norm(location.href);nav.querySelectorAll(":scope > a").forEach(a=>{const u=new URL(a.getAttribute("href"),location.href);const active=norm(u.href)===here&&(!u.hash||u.hash===location.hash);a.classList.toggle("is-current",active);if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});})();
-</script>
+
 
 </body>
 </html>
