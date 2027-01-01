@@ -219,3 +219,12 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
  document.addEventListener("click",event=>{if(activePanel&&!activePanel.contains(event.target)&&event.target!==dob&&event.target!==time)closePanels();});
  document.addEventListener("keydown",event=>{if(event.key==="Escape")closePanels();});
 })();;
+
+/* Mobile navigation selection: highlight only the item the visitor just chose. */
+document.querySelectorAll("header nav").forEach(nav=>{
+ const links=[...nav.querySelectorAll(":scope > a")];
+ const markCurrent=link=>{
+  links.forEach(item=>item.classList.toggle("is-current",item===link));
+ };
+ links.forEach(link=>link.addEventListener("click",()=>markCurrent(link)));
+});
