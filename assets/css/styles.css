@@ -1143,3 +1143,42 @@ html body.home-clone #consultation.shared-consultation .shared-consultation-note
     box-shadow: inset 0 0 0 1px rgba(135,95,32,.12) !important;
   }
 }
+
+
+/* SINGLE SOURCE OF TRUTH — active navigation state */
+html body .site-header nav > a,
+html body .site-header nav > a.home-nav-link {
+  background: transparent !important;
+  color: #17203a !important;
+  -webkit-text-fill-color: #17203a !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+html body .site-header nav > a.is-current,
+html body .site-header nav > a[aria-current="page"] {
+  background: linear-gradient(110deg,#d6b477,#f0d7a3) !important;
+  color: #17130d !important;
+  -webkit-text-fill-color: #17130d !important;
+  border-radius: 7px !important;
+  font-weight: 800 !important;
+  box-shadow: inset 0 0 0 1px rgba(135,95,32,.12) !important;
+}
+@media (max-width: 980px) {
+  html body .site-header nav.open > a {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    padding: 10px 12px !important;
+    margin: 0 !important;
+    border-bottom: 1px solid #e9e6df !important;
+    text-align: left !important;
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+  }
+  html body .site-header nav.open > a.is-current,
+  html body .site-header nav.open > a[aria-current="page"] {
+    margin: 3px 0 !important;
+    border-bottom-color: transparent !important;
+  }
+}
