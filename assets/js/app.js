@@ -220,12 +220,14 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
  document.addEventListener("keydown",event=>{if(event.key==="Escape")closePanels();});
 })();;
 
-/* VERIFIED NAV ACTIVE STATE v20270101: derive highlight from the destination URL on every page load. */
+
+
+/* Canonical navigation: exactly one active link, derived from the current URL. */
 (()=>{
  const normalizePath=raw=>{
   let path=new URL(raw,window.location.href).pathname;
-  while(path.length>1 && path.endsWith("/")) path=path.slice(0,-1);
-  if(path.endsWith("/index.html")) path=path.slice(0,-11);
+  while(path.length>1&&path.endsWith("/"))path=path.slice(0,-1);
+  if(path.endsWith("/index.html"))path=path.slice(0,-11);
   return path||"/";
  };
  const currentPath=normalizePath(window.location.href);
@@ -234,9 +236,9 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
   nav.querySelectorAll(":scope > a").forEach(link=>{
    const target=new URL(link.getAttribute("href"),window.location.href);
    const targetPath=normalizePath(target.href);
-   const isCurrent=targetPath===currentPath && (!target.hash || target.hash===currentHash);
-   link.classList.toggle("is-current",isCurrent);
-   if(isCurrent) link.setAttribute("aria-current","page");
+   const active=targetPath===currentPath&&(target.hash?target.hash===currentHash:!currentHash);
+   link.classList.toggle("is-current",active);
+   if(active)link.setAttribute("aria-current","page");
    else link.removeAttribute("aria-current");
   });
  });
