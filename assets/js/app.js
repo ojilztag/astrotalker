@@ -228,3 +228,25 @@ document.querySelectorAll("header nav").forEach(nav=>{
  };
  links.forEach(link=>link.addEventListener("click",()=>markCurrent(link)));
 });
+
+
+/* Set the navigation highlight from the actual loaded URL, not from a permanent Home style. */
+(()=>{
+ const normalizePath=value=>{
+  const path=new URL(value,window.location.href).pathname.replace(/\\/+$/,"");
+  return path.endsWith("/index.html")?path.slice(0,-11):path||"/";
+ };
+ document.querySelectorAll("header nav").forEach(nav=>{
+  const currentPath=normalizePath(window.location.href);
+  const currentHash=window.location.hash;
+  nav.querySelectorAll(":scope > a").forEach(link=>{
+   const target=new URL(link.getAttribute("href"),window.location.href);
+   const samePage=normalizePath(target.href)===currentPath;
+   const sameSection=target.hash && target.hash===currentHash;
+   const isCurrent=samePage && (!target.hash || sameSection);
+   link.classList.toggle("is-current",Boolean(isCurrent));
+   if(isCurrent)link.setAttribute("aria-current","page");
+   else link.removeAttribute("aria-current");
+  });
+ });
+})();
