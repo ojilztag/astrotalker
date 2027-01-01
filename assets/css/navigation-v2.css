@@ -607,3 +607,22 @@
     max-height: 38px !important;
   }
 }
+
+
+/* MOBILE: replace the dark strip below the white masthead with brand green.
+   Keep the hero section itself unchanged. */
+@media screen and (max-width: 980px) {
+  html body,
+  html body.home-clone {
+    background-color: #174b3a !important;
+  }
+  html body > main,
+  html body.home-clone > main {
+    background-color: #174b3a !important;
+    padding-top: 0 !important;
+  }
+  html body > main > :first-child,
+  html body.home-clone > main > :first-child {
+    margin-top: 0 !important;
+  }
+}
