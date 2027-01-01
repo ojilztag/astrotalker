@@ -958,283 +958,57 @@ html body.home-clone #consultation.shared-consultation .shared-consultation-note
 #birthPlaceField[hidden]{display:none!important}
 
 
-/* MOBILE NAV FIX — keep the Home text link unmistakably visible as the first menu row. */
-@media (max-width: 980px) {
-  html body .site-header nav.open > a.home-nav-link,
-  html body .site-header nav.open > a.home-nav-link:first-child {
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    position: relative !important;
-    order: -1 !important;
-    flex: 0 0 auto !important;
-    width: 100% !important;
-    min-height: 50px !important;
-    align-items: center !important;
-    justify-content: flex-start !important;
-    padding: 12px 14px !important;
-    margin: 0 0 4px !important;
-    color: #17130d !important;
-    -webkit-text-fill-color: #17130d !important;
-    background: linear-gradient(110deg, #d6b477, #f0d7a3) !important;
-    border: 0 !important;
-    border-radius: 8px !important;
-    font-size: 16px !important;
-    font-weight: 800 !important;
-    line-height: 1.4 !important;
-    text-align: left !important;
-    z-index: 2 !important;
-  }
-  html body .site-header nav.open {
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    max-height: calc(100dvh - 70px) !important;
-    overflow-y: auto !important;
-    padding-top: 12px !important;
-  }
-}
 
-
-/* MOBILE NAV INTERACTION REPAIR — compact panel with reliable touch scrolling and taps */
-@media (max-width: 980px) {
-  html body .site-header nav,
-  html body .site-header nav.open {
-    position: fixed !important;
-    top: 62px !important;
-    left: 10px !important;
-    right: 10px !important;
-    width: auto !important;
-    max-width: none !important;
-    height: auto !important;
-    max-height: calc(100dvh - 76px) !important;
-    overflow-x: hidden !important;
-    overflow-y: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-    overscroll-behavior-y: contain !important;
-    touch-action: pan-y !important;
-    pointer-events: auto !important;
-    z-index: 99999 !important;
-    box-sizing: border-box !important;
-    padding: 8px 12px 14px !important;
-    background: #fff !important;
-    color: #17203a !important;
-    border: 1px solid #e5d7b8 !important;
-    border-radius: 12px !important;
-    box-shadow: 0 16px 36px rgba(0,0,0,.28) !important;
-  }
-  html body .site-header nav:not(.open) {
-    display: none !important;
-    pointer-events: none !important;
-  }
-  html body .site-header nav.open {
-    display: flex !important;
-  }
-  html body .site-header nav.open > a,
-  html body .site-header nav.open .services > button,
-  html body .site-header nav.open .drop a {
-    position: relative !important;
-    z-index: 1 !important;
-    pointer-events: auto !important;
-    touch-action: manipulation !important;
-    cursor: pointer !important;
-  }
-  html body .site-header nav.open > a.home-nav-link {
-    min-height: 42px !important;
-    height: auto !important;
-    padding: 9px 10px !important;
-    margin: 0 !important;
-    border-radius: 6px !important;
-    background: #f4f0e7 !important;
-    color: #17203a !important;
-    -webkit-text-fill-color: #17203a !important;
-    font-size: 14px !important;
-    font-weight: 700 !important;
-  }
-  html body .site-header nav.open > a:not(.home-nav-link),
-  html body .site-header nav.open .services > button {
-    min-height: 42px !important;
-    padding: 9px 10px !important;
-    box-sizing: border-box !important;
-    background: #fff !important;
-    color: #17203a !important;
-    -webkit-text-fill-color: #17203a !important;
-    font-size: 14px !important;
-  }
-  html body .site-header nav.open .drop {
-    max-height: none !important;
-    overflow: visible !important;
-    pointer-events: auto !important;
-  }
-}
-@media (max-width: 390px) {
-  html body .site-header nav,
-  html body .site-header nav.open {
-    top: 58px !important;
-    left: 7px !important;
-    right: 7px !important;
-    max-height: calc(100dvh - 68px) !important;
-  }
-}
-
-
-/* NAV ACTIVE STATE — no permanently highlighted Home item */
-@media (max-width: 980px) {
-  html body .site-header nav.open > a.home-nav-link,
-  html body .site-header nav.open > a:not(.is-current) {
-    background: transparent !important;
-    color: #17203a !important;
-    -webkit-text-fill-color: #17203a !important;
-    border-radius: 0 !important;
-    font-weight: 600 !important;
-    box-shadow: none !important;
-  }
-  html body .site-header nav.open > a.is-current {
-    background: linear-gradient(110deg,#d6b477,#f0d7a3) !important;
-    color: #17130d !important;
-    -webkit-text-fill-color: #17130d !important;
-    border-radius: 7px !important;
-    font-weight: 800 !important;
-    box-shadow: inset 0 0 0 1px rgba(135,95,32,.12) !important;
-  }
-}
-
-
-/* FINAL NAV STATE: no default Home highlight; only the current page/section is highlighted. */
-@media (max-width: 980px) {
-  html body .site-header nav.open > a,
-  html body .site-header nav.open > a.home-nav-link {
-    background: transparent !important;
-    color: #17203a !important;
-    -webkit-text-fill-color: #17203a !important;
-    border-radius: 0 !important;
-    font-weight: 600 !important;
-    box-shadow: none !important;
-  }
-  html body .site-header nav.open > a.is-current {
-    background: linear-gradient(110deg,#d6b477,#f0d7a3) !important;
-    color: #17130d !important;
-    -webkit-text-fill-color: #17130d !important;
-    border-radius: 7px !important;
-    font-weight: 800 !important;
-    box-shadow: inset 0 0 0 1px rgba(135,95,32,.12) !important;
-  }
-}
-
-
-/* VERIFIED NAV ACTIVE STATE v20270101 — exactly one current destination, never a permanently highlighted Home. */
-@media (max-width: 980px) {
-  html body .site-header nav.open > a,
-  html body .site-header nav.open > a.home-nav-link {
-    background: transparent !important;
-    color: #17203a !important;
-    -webkit-text-fill-color: #17203a !important;
-    border-radius: 0 !important;
-    font-weight: 600 !important;
-    box-shadow: none !important;
-  }
-  html body .site-header nav.open > a.is-current,
-  html body .site-header nav.open > a[aria-current="page"] {
-    background: linear-gradient(110deg,#d6b477,#f0d7a3) !important;
-    color: #17130d !important;
-    -webkit-text-fill-color: #17130d !important;
-    border-radius: 7px !important;
-    font-weight: 800 !important;
-    box-shadow: inset 0 0 0 1px rgba(135,95,32,.12) !important;
-  }
-}
-
-
-/* SINGLE SOURCE OF TRUTH — active navigation state */
-html body .site-header nav > a,
-html body .site-header nav > a.home-nav-link {
-  background: transparent !important;
-  color: #17203a !important;
-  -webkit-text-fill-color: #17203a !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-}
-html body .site-header nav > a.is-current,
-html body .site-header nav > a[aria-current="page"] {
-  background: linear-gradient(110deg,#d6b477,#f0d7a3) !important;
-  color: #17130d !important;
-  -webkit-text-fill-color: #17130d !important;
-  border-radius: 7px !important;
-  font-weight: 800 !important;
-  box-shadow: inset 0 0 0 1px rgba(135,95,32,.12) !important;
-}
-@media (max-width: 980px) {
-  html body .site-header nav.open > a {
-    display: flex !important;
-    align-items: center !important;
-    width: 100% !important;
-    min-height: 44px !important;
-    padding: 10px 12px !important;
-    margin: 0 !important;
-    border-bottom: 1px solid #e9e6df !important;
-    text-align: left !important;
-    font-size: 15px !important;
-    line-height: 1.4 !important;
-  }
-  html body .site-header nav.open > a.is-current,
-  html body .site-header nav.open > a[aria-current="page"] {
-    margin: 3px 0 !important;
-    border-bottom-color: transparent !important;
-  }
-}
-
-/* Never allow form-field layout rules to override conditional hidden fields. */
-.shared-consultation-form [hidden] { display: none !important; }
-
-/* Shared consultation form: identical, single-column field stack on every page and screen. */
+/* Shared consultation form: preserve hidden conditional fields and a single-column layout. */
+.shared-consultation-form [hidden],
+.shared-consultation-form #birthPlaceField[hidden] { display:none !important; }
 .shared-consultation-form .form-grid {
-  display: grid !important;
-  grid-template-columns: minmax(0, 1fr) !important;
-  gap: 16px !important;
-  width: 100% !important;
+ display:grid !important; grid-template-columns:minmax(0,1fr) !important;
+ gap:16px !important; width:100% !important;
 }
 .shared-consultation-form .form-grid > .form-field {
-  display: block !important;
-  grid-column: 1 / -1 !important;
-  width: 100% !important;
-  min-width: 0 !important;
+ display:block !important; grid-column:1 / -1 !important;
+ width:100% !important; min-width:0 !important;
 }
-.shared-consultation-form #birthPlaceField {
-  display: block !important;
-  width: 100% !important;
-}
-.shared-consultation-form #birthPlaceField[hidden] {
-  display: none !important;
-}
+.shared-consultation-form #birthPlaceField,
 .shared-consultation-form #birthPlaceField label,
 .shared-consultation-form #birthPlaceField input {
-  display: block !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  box-sizing: border-box !important;
+ width:100% !important; max-width:100% !important; box-sizing:border-box !important;
 }
+.shared-consultation-form #birthPlaceField[hidden] { display:none !important; }
 
-/* FINAL ACTIVE-LINK FIX: never pin the Home link to the gold selected state.
-   Only the URL-matched .is-current link may receive the gold highlight. */
-@media (max-width: 980px) {
-  html body .site-header nav.open > a.home-nav-link:not(.is-current):not([aria-current="page"]) {
-    background: transparent !important;
-    background-image: none !important;
-    color: #17203a !important;
-    -webkit-text-fill-color: #17203a !important;
-    font-weight: 600 !important;
-    border: 0 !important;
-    border-bottom: 1px solid #e9e6df !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-  }
-  html body .site-header nav.open > a.is-current,
-  html body .site-header nav.open > a[aria-current="page"] {
-    background: linear-gradient(110deg,#d6b477,#f0d7a3) !important;
-    background-image: linear-gradient(110deg,#d6b477,#f0d7a3) !important;
-    color: #17130d !important;
-    -webkit-text-fill-color: #17130d !important;
-    border-radius: 7px !important;
-    font-weight: 800 !important;
-  }
+/* CLEAN NAV SYSTEM — neutral links by default; only .is-current is highlighted. */
+.site-header nav > a,
+.site-header nav > a.home-nav-link {
+ background:transparent !important; background-image:none !important;
+ color:#17203a !important; -webkit-text-fill-color:#17203a !important;
+ border:0 !important; border-bottom:1px solid #e9e6df !important;
+ border-radius:0 !important; box-shadow:none !important;
+ font-weight:600 !important; text-decoration:none !important;
+}
+.site-header nav > a.is-current,
+.site-header nav > a[aria-current="page"] {
+ background:linear-gradient(110deg,#d6b477,#f0d7a3) !important;
+ background-image:linear-gradient(110deg,#d6b477,#f0d7a3) !important;
+ color:#17130d !important; -webkit-text-fill-color:#17130d !important;
+ border:0 !important; border-radius:7px !important;
+ box-shadow:inset 0 0 0 1px rgba(135,95,32,.12) !important;
+ font-weight:800 !important;
+}
+@media(max-width:980px){
+ .site-header nav.open > a { display:flex !important; align-items:center !important;
+  width:100% !important; min-height:44px !important; padding:10px 12px !important;
+  margin:0 !important; box-sizing:border-box !important; font-size:15px !important;
+  line-height:1.4 !important; }
+ .site-header nav.open > a:not(.is-current) {
+  background:transparent !important; background-image:none !important;
+  color:#17203a !important; -webkit-text-fill-color:#17203a !important;
+  border-radius:0 !important; border-bottom:1px solid #e9e6df !important;
+  box-shadow:none !important; font-weight:600 !important;
+ }
+ .site-header nav.open > a.is-current {
+  background:linear-gradient(110deg,#d6b477,#f0d7a3) !important;
+  color:#17130d !important; -webkit-text-fill-color:#17130d !important;
+  border:0 !important; border-radius:7px !important; font-weight:800 !important;
+ }
 }
