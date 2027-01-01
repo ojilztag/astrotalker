@@ -114,3 +114,8 @@ body .site-header>nav{z-index:14001!important}
  body .topline{font-size:12px!important}
  body .container,body .wrap,body .content,body .page-content{width:calc(100% - 24px)!important}
 }
+
+/* Let the two sticky masthead rows remain in the page scroll context on every inner page. */
+@media(max-width:980px){
+ body>.home-clone{display:contents!important}
+}
