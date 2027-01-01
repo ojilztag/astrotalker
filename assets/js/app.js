@@ -222,24 +222,27 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
 
 
 
-/* Canonical navigation: exactly one active link, derived from the current URL. */
+/* Single source of truth: compute exactly one active navigation link from the current URL. */
 (()=>{
- const normalizePath=raw=>{
-  let path=new URL(raw,window.location.href).pathname;
-  while(path.length>1&&path.endsWith("/"))path=path.slice(0,-1);
-  if(path.endsWith("/index.html"))path=path.slice(0,-11);
-  return path||"/";
+ const normalize=value=>{
+  const url=new URL(value,window.location.href);
+  let path=url.pathname.replace(/\\/+/g,"/");
+  if(path.length>1)path=path.replace(/\\/+$/,"");
+  if(path.endsWith("/index.html"))path=path.slice(0,-11)||"/";
+  if(path==="")path="/";
+  return {path,hash:url.hash};
  };
- const currentPath=normalizePath(window.location.href);
- const currentHash=window.location.hash;
- document.querySelectorAll("header nav").forEach(nav=>{
-  nav.querySelectorAll(":scope > a").forEach(link=>{
-   const target=new URL(link.getAttribute("href"),window.location.href);
-   const targetPath=normalizePath(target.href);
-   const active=targetPath===currentPath&&(target.hash?target.hash===currentHash:!currentHash);
-   link.classList.toggle("is-current",active);
-   if(active)link.setAttribute("aria-current","page");
-   else link.removeAttribute("aria-current");
+ const current=normalize(window.location.href);
+ document.querySelectorAll(".site-header nav").forEach(nav=>{
+  let match=null;
+  nav.querySelectorAll(":scope > a[href]").forEach(link=>{
+   link.classList.remove("is-current");
+   link.removeAttribute("aria-current");
+   const target=normalize(link.getAttribute("href"));
+   const samePath=target.path===current.path;
+   const hashMatches=target.hash?target.hash===current.hash:!current.hash;
+   if(samePath&&hashMatches)match=link;
   });
+  if(match){match.classList.add("is-current");match.setAttribute("aria-current","page");}
  });
 })();
