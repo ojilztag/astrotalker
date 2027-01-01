@@ -1185,3 +1185,31 @@ html body .site-header nav > a[aria-current="page"] {
 
 /* Never allow form-field layout rules to override conditional hidden fields. */
 .shared-consultation-form [hidden] { display: none !important; }
+
+/* Shared consultation form: identical, single-column field stack on every page and screen. */
+.shared-consultation-form .form-grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  gap: 16px !important;
+  width: 100% !important;
+}
+.shared-consultation-form .form-grid > .form-field {
+  display: block !important;
+  grid-column: 1 / -1 !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+.shared-consultation-form #birthPlaceField {
+  display: block !important;
+  width: 100% !important;
+}
+.shared-consultation-form #birthPlaceField[hidden] {
+  display: none !important;
+}
+.shared-consultation-form #birthPlaceField label,
+.shared-consultation-form #birthPlaceField input {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
