@@ -96,21 +96,51 @@
 <div style="padding:8px;border-radius:18px;background:linear-gradient(135deg,rgba(255,152,0,.15),rgba(255,87,34,.10));">
 <video class="astro-media-player" controls playsinline preload="metadata" style="width:100%;display:block;border-radius:14px;background:#000;"><source src="https://assets.zyrosite.com/M3Qoc7Xd1AxAK7KG/videoplayback-1-jeEmdfSEisgjCk3d.mp4" type="video/mp4"></video>
 </div></div></div></section>
-<section class="share-section compact-share-section">
+<section class="share-section compact-share-section" aria-labelledby="shareTitle">
 <style>
-.compact-share-section{font-family:'Inter',sans-serif;background:linear-gradient(135deg,#0b1120,#111827);padding:6px!important;}
-.compact-share-box{width:100%;max-width:360px;margin:auto;padding:16px;border-radius:20px;background:rgba(255,255,255,.05);backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 25px rgba(0,0,0,.25);text-align:center;}
-.compact-share-icon{width:54px;height:54px;margin:0 auto 12px;border-radius:15px;display:flex;justify-content:center;align-items:center;font-size:24px;background:linear-gradient(135deg,#d4af37,#f7dc6f);color:#111;}
-.compact-share-box h2{font-size:22px;color:#fff;margin:0 0 5px;}
-.compact-share-box p{font-size:14px;line-height:1.5;color:#cbd5e1;margin:0 0 14px;}
-.compact-share-btn{width:100%;padding:14px;border:0;cursor:pointer;border-radius:14px;font-size:15px;font-weight:700;background:linear-gradient(135deg,#d4af37,#f8e38d);color:#111;box-shadow:0 10px 25px rgba(212,175,55,.28);}
-.compact-share-btn:focus-visible{outline:3px solid #fff;outline-offset:3px;}
+.compact-share-section{
+ width:min(100% - 28px,620px)!important;margin:30px auto 26px!important;
+ padding:0!important;background:transparent!important;
+}
+.compact-share-box{
+ position:relative;overflow:hidden;width:100%;margin:0 auto;padding:26px 20px 22px;
+ border-radius:26px;background:linear-gradient(145deg,#17263b 0%,#102f2b 100%);
+ border:1px solid rgba(241,207,85,.48);
+ box-shadow:0 16px 38px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.08);
+ text-align:center;
+}
+.compact-share-box:before,.compact-share-box:after{
+ content:"";position:absolute;border:1px solid rgba(242,207,85,.16);
+ border-radius:50%;pointer-events:none;
+}
+.compact-share-box:before{width:190px;height:190px;top:-112px;right:-72px}
+.compact-share-box:after{width:130px;height:130px;bottom:-85px;left:-48px}
+.compact-share-icon{
+ position:relative;z-index:1;width:64px;height:64px;margin:0 auto 12px;
+ border-radius:50%;display:grid;place-items:center;font-size:29px;
+ color:#142238;background:linear-gradient(145deg,#f8e38d,#d7ad3e);
+ border:4px solid rgba(255,255,255,.16);box-shadow:0 8px 22px rgba(0,0,0,.25);
+}
+.compact-share-box h2{position:relative;z-index:1;font-size:clamp(21px,5vw,25px)!important;color:#f7d96c!important;margin:0 0 7px!important}
+.compact-share-box p{position:relative;z-index:1;font-size:15px!important;line-height:1.6!important;color:#e1e8ef!important;margin:0 auto 18px!important;max-width:440px}
+.compact-share-actions{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.compact-share-btn{
+ min-height:54px;padding:13px 12px;border:0;cursor:pointer;border-radius:16px;
+ font-size:15px;font-weight:800;background:linear-gradient(135deg,#f8df7d,#d9b44a);
+ color:#172033;box-shadow:0 8px 20px rgba(0,0,0,.20);
+}
+.compact-share-btn.comment{background:linear-gradient(135deg,#e6f7f0,#9ddbc4);color:#103c31}
+.compact-share-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:420px){.compact-share-box{padding:22px 14px 18px}.compact-share-actions{grid-template-columns:1fr}.compact-share-btn{min-height:50px}}
 </style>
 <div class="compact-share-box">
-<div class="compact-share-icon" aria-hidden="true">🪀</div>
-<h2>Share This Service</h2>
-<p>Send ASTRO TALKER to friends &amp; family</p>
-<button id="shareButton" class="compact-share-btn" type="button">🪀 SHARE NOW</button>
+ <div class="compact-share-icon" aria-hidden="true">✦</div>
+ <h2 id="shareTitle">Share Your Astro Talker Experience</h2>
+ <p>ഈ പേജ് സുഹൃത്തുക്കളുമായി പങ്കിടൂ. നിങ്ങളുടെ അഭിപ്രായവും നിർദേശവും ഞങ്ങളുമായി പങ്കുവെക്കൂ.</p>
+ <div class="compact-share-actions">
+  <button id="shareButton" class="compact-share-btn" type="button">↗ SHARE THIS PAGE</button>
+  <button id="commentButton" class="compact-share-btn comment" type="button">✎ SEND YOUR COMMENT</button>
+ </div>
 </div>
 </section>
 </main>
