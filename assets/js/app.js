@@ -1,15 +1,6 @@
 const menuButton=document.querySelector(".menu");
 const nav=document.querySelector("header nav");
-/* Keep one explicit Home link at the top of every page menu. */
-if(nav){
- // Keep the Home link visible; it is the first item in every shared navigation menu.
- const home=document.createElement("a");
- home.className="home-nav-link";
- home.textContent="Home";
- home.href="https://astrotalker.ojilztag.com/";
- home.style.cssText="display:flex!important;visibility:visible!important;opacity:1!important;";
- nav.insertBefore(home,nav.firstElementChild);
-}
+/* Navigation is authored once in each page header; do not inject duplicate Home links. */
 menuButton?.addEventListener("click",()=>{const open=nav.classList.toggle("open");menuButton.setAttribute("aria-expanded",String(open));menuButton.setAttribute("aria-label",open?"Close navigation":"Open navigation");});
 document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("click",()=>{nav.classList.remove("open");menuButton?.setAttribute("aria-expanded","false");}));
 document.querySelector("#year")?.replaceChildren(String(new Date().getFullYear()));
