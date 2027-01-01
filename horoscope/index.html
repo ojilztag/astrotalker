@@ -31,6 +31,8 @@ input[type="submit"]{background:linear-gradient(135deg,#c62828,#e53935);color:#f
 .site-nav-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px 16px}
 .site-nav-links a{color:#f5f1e8;text-decoration:none;font-size:13px;font-weight:600;padding:6px 0}
 .site-nav-links a:hover{color:#f4c430}
+.site-nav-links a.is-current,.site-nav-links a[aria-current="page"]{color:#17130d;background:linear-gradient(110deg,#d6b477,#f0d7a3);border-radius:6px;padding:8px 10px;font-weight:800}
+.site-nav-links a:not(.is-current):not([aria-current="page"]){background:transparent;color:#f5f1e8}
 @media(max-width:760px){.site-nav-inner{flex-wrap:wrap}.site-nav-links{display:none;flex-direction:column;align-items:stretch;width:100%;gap:0;padding:8px 0}.site-nav-links.open{display:flex}.site-nav-links a{padding:10px 4px;border-top:1px solid #ffffff18}}
 </style>
 <header class="site-nav"><div class="site-nav-inner"><a class="site-nav-brand" href="../index.html">ASTRO TALKER</a><button class="site-nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button><nav class="site-nav-links" aria-label="Primary navigation">
@@ -137,7 +139,7 @@ window.open("https://wa.me/919447342070?text="+encodeURIComponent(message),"_bla
 };
 </script>
 <script>
-(()=>{const b=document.querySelector(".site-nav-toggle"),n=document.querySelector(".site-nav-links");b?.addEventListener("click",()=>{const open=n.classList.toggle("open");b.setAttribute("aria-expanded",String(open));b.setAttribute("aria-label",open?"Close navigation":"Open navigation");});n?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{n.classList.remove("open");b?.setAttribute("aria-expanded","false");}));})();
+(()=>{const b=document.querySelector(".site-nav-toggle"),n=document.querySelector(".site-nav-links");b?.addEventListener("click",()=>{const open=n.classList.toggle("open");b.setAttribute("aria-expanded",String(open));b.setAttribute("aria-label",open?"Close navigation":"Open navigation");});n?.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{n.classList.remove("open");b?.setAttribute("aria-expanded","false");}));const norm=u=>{let p=new URL(u,location.href).pathname.replace(/\\/+$/,"");if(p.endsWith("/index.html"))p=p.slice(0,-11);return p||"/";};const here=norm(location.href);n?.querySelectorAll(":scope > a").forEach(a=>{const u=new URL(a.getAttribute("href"),location.href);const active=norm(u.href)===here&&(!u.hash||u.hash===location.hash);a.classList.toggle("is-current",active);if(active)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});})();
 </script>
 
 <script>
