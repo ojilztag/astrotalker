@@ -40,3 +40,61 @@
  }
 }
 @media(max-width:380px){.site-header>nav>a{flex-basis:100%!important}}
+
+/* High-specificity reset for older page-specific header rules. */
+@media(max-width:980px){
+ html body.home-clone .site-header,
+ html body:not(.home-clone) .site-header{
+  position:relative!important;height:auto!important;min-height:76px!important;max-height:none!important;
+  display:flex!important;grid-template-columns:none!important;align-items:center!important;
+  padding:8px 12px!important;gap:8px!important;overflow:visible!important;z-index:11000!important;
+ }
+ html body.home-clone .site-header>.menu,
+ html body:not(.home-clone) .site-header>.menu{
+  display:flex!important;position:relative!important;inset:auto!important;order:0!important;
+  flex:0 0 44px!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+  margin:0 8px 0 0!important;padding:0!important;background:#fff!important;color:#17213a!important;
+  border:1px solid #d9b979!important;border-radius:9px!important;font-size:25px!important;line-height:1!important;
+ }
+ html body.home-clone .site-header>.brand,
+ html body:not(.home-clone) .site-header>.brand{display:flex!important;flex:1 1 auto!important;width:auto!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important}
+ html body.home-clone .site-header>.brand img,
+ html body:not(.home-clone) .site-header>.brand img{width:auto!important;height:auto!important;max-width:min(100%,300px)!important;max-height:54px!important;object-fit:contain!important}
+ html body.home-clone .site-header>nav,
+ html body:not(.home-clone) .site-header>nav,
+ html body.home-clone .site-header>nav.open,
+ html body:not(.home-clone) .site-header>nav.open{
+  display:none!important;position:absolute!important;top:100%!important;bottom:auto!important;left:0!important;right:0!important;
+  transform:none!important;width:100%!important;height:auto!important;min-height:0!important;max-height:calc(100dvh - 150px)!important;
+  margin:0!important;padding:12px!important;box-sizing:border-box!important;
+  background:#fff!important;background-image:none!important;color:#17213a!important;
+  border:1px solid #e5dfd1!important;border-top:2px solid #d9b979!important;border-radius:0 0 14px 14px!important;
+  box-shadow:0 16px 34px rgba(10,18,35,.22)!important;
+  flex-direction:row!important;flex-wrap:wrap!important;align-content:flex-start!important;align-items:stretch!important;
+  justify-content:stretch!important;gap:7px!important;overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior:contain!important;z-index:11001!important
+ }
+ html body.home-clone .site-header>nav.open,
+ html body:not(.home-clone) .site-header>nav.open{display:flex!important}
+ html body.home-clone .site-header>nav>a,
+ html body:not(.home-clone) .site-header>nav>a{
+  display:flex!important;align-items:center!important;justify-content:flex-start!important;
+  flex:1 1 calc(50% - 7px)!important;width:auto!important;min-width:0!important;min-height:46px!important;
+  margin:0!important;padding:10px 12px!important;box-sizing:border-box!important;
+  background:#f7f8fa!important;background-image:none!important;color:#17213a!important;-webkit-text-fill-color:#17213a!important;
+  border:1px solid #e8e9ed!important;border-radius:9px!important;box-shadow:none!important;
+  font-size:14px!important;font-weight:650!important;line-height:1.25!important;text-align:left!important;
+  white-space:normal!important;position:relative!important;inset:auto!important;transform:none!important;opacity:1!important;visibility:visible!important
+ }
+ html body.home-clone .site-header>nav>a.is-current,
+ html body:not(.home-clone) .site-header>nav>a.is-current,
+ html body.home-clone .site-header>nav>a[aria-current="page"],
+ html body:not(.home-clone) .site-header>nav>a[aria-current="page"]{
+  background:linear-gradient(110deg,#d6b477,#f0d7a3)!important;color:#17130d!important;-webkit-text-fill-color:#17130d!important;
+  border-color:#c5a365!important;font-weight:800!important
+ }
+}
+@media(max-width:380px){
+ html body.home-clone .site-header>nav>a,
+ html body:not(.home-clone) .site-header>nav>a{flex-basis:100%!important}
+}
