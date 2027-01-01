@@ -71,18 +71,18 @@ function shareSite(){const shareText="🌼 ASTRO TALKER 🌼\nBLACK • DEEP •
 document.querySelector("#shareButton")?.addEventListener("click",shareSite);
 const players=document.querySelectorAll(".astro-media-player");players.forEach(current=>current.addEventListener("play",()=>players.forEach(other=>{if(other!==current){other.pause();try{other.currentTime=0;}catch(e){}}})));
 
-/* Outside-Kerala birth place: reveal and enable the input when selected. */
+/* Outside-Kerala birth place: keep this field separate and reveal it only for the outside option. */
 document.querySelectorAll(".shared-consultation-form").forEach(form=>{
- const district=form.querySelector("#consultDistrict");
+ const district=form.querySelector('[name="district"]');
  const placeField=form.querySelector("#birthPlaceField");
- const place=form.querySelector("#consultBirthPlace");
+ const place=form.querySelector('[name="birthPlace"]');
  if(!district||!placeField||!place)return;
  const syncBirthPlace=()=>{
-  const outside=String(district.value||"").trim()==="Not from Kerala";
+  const outside=district.value.trim()==="Not from Kerala";
   placeField.hidden=!outside;
-  placeField.style.setProperty("display",outside?"flex":"none","important");
   place.disabled=!outside;
   place.required=outside;
+  place.setAttribute("aria-hidden",String(!outside));
   if(!outside){
    place.value="";
    place.setCustomValidity("");
