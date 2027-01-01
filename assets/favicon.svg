@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="#c91f2b"/><circle cx="32" cy="32" r="27" fill="none" stroke="#fff" stroke-width="2"/><path d="M32 32V12H52M32 32H52V52M32 32V52H12M32 32H12V12" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs><path id="top" d="M 92,256 A 164,164 0 0,1 420,256"/><path id="bottom" d="M 420,256 A 164,164 0 0,1 92,256"/></defs>
+<circle cx="256" cy="256" r="250" fill="#080808"/><circle cx="256" cy="256" r="224" fill="#d50912" stroke="#fff" stroke-width="10"/>
+<circle cx="256" cy="256" r="145" fill="#c9000a" stroke="#fff" stroke-width="8"/>
+<circle cx="256" cy="256" r="132" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="3 12"/>
+<g fill="#fff" font-family="Arial,sans-serif" font-size="64" font-weight="800" letter-spacing="5"><text><textPath href="#top" startOffset="50%" text-anchor="middle">ASTRO</textPath></text><text><textPath href="#bottom" startOffset="50%" text-anchor="middle">TALKER</textPath></text></g>
+<path d="M256 166v180M166 256h180M192 192l128 128M320 192L192 320" stroke="#fff" stroke-width="26" stroke-linecap="square" fill="none"/>
+<circle cx="256" cy="256" r="26" fill="#fff"/>
+</svg>
