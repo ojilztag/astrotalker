@@ -1182,3 +1182,6 @@ html body .site-header nav > a[aria-current="page"] {
     border-bottom-color: transparent !important;
   }
 }
+
+/* Never allow form-field layout rules to override conditional hidden fields. */
+.shared-consultation-form [hidden] { display: none !important; }
