@@ -224,7 +224,7 @@ document.querySelectorAll("header nav a").forEach(link=>link.addEventListener("c
 (()=>{
  const normalizePath=raw=>{
   let path=new URL(raw,window.location.href).pathname;
-  path=path.replace(/\\/+$/,"");
+  while(path.length>1 && path.endsWith("/")) path=path.slice(0,-1);
   if(path.endsWith("/index.html")) path=path.slice(0,-11);
   return path||"/";
  };
