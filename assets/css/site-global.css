@@ -1,0 +1,116 @@
+/* ASTRO TALKER — GLOBAL DESIGN SYSTEM
+   Shared visual rules for every page. Loaded last to neutralise legacy page CSS. */
+:root{
+ --at-bg:#0b1020;--at-surface:#151d30;--at-surface-2:#1c2940;
+ --at-ink:#f5f7fb;--at-muted:#c7cfdb;--at-gold:#f2cf55;
+ --at-green:#174b3a;--at-line:rgba(220,190,110,.30);
+ --at-content:1080px;
+}
+html{scroll-behavior:smooth;scroll-padding-top:118px}
+body{
+ margin:0!important;padding:0!important;min-width:320px;
+ background:var(--at-bg)!important;color:var(--at-ink)!important;
+ font-family:"Poppins","Noto Sans Malayalam",Arial,sans-serif!important;
+ font-size:16px!important;line-height:1.7!important;overflow-x:hidden;
+}
+body *{box-sizing:border-box}
+body .container,body main,body .wrap,body .content,body .page-content{
+ width:min(100% - 32px,var(--at-content))!important;
+ max-width:var(--at-content)!important;
+ margin-left:auto!important;margin-right:auto!important;
+}
+body .container,body .wrap,body .content,body .page-content{padding:28px 0!important}
+body main{padding:28px 0!important}
+body h1,body main h1,body .container h1{
+ font-family:"Poppins","Noto Sans Malayalam",Arial,sans-serif!important;
+ font-size:clamp(26px,4.2vw,38px)!important;
+ line-height:1.25!important;font-weight:800!important;
+ letter-spacing:0!important;color:var(--at-gold)!important;
+ text-align:center;margin:0 0 18px!important;
+}
+body h2,body main h2,body .container h2{
+ font-family:"Poppins","Noto Sans Malayalam",Arial,sans-serif!important;
+ font-size:clamp(20px,3vw,26px)!important;
+ line-height:1.35!important;font-weight:700!important;
+ color:var(--at-gold)!important;margin:0 0 12px!important;
+}
+body h3{font-size:clamp(17px,2.3vw,21px)!important;line-height:1.4!important;font-weight:700!important}
+body p,body li{font-size:16px!important;line-height:1.8!important;color:var(--at-muted)!important}
+body .subtitle,body .sub-title{font-size:clamp(15px,2vw,18px)!important;line-height:1.65!important;color:var(--at-muted)!important;text-align:center;margin:0 auto 24px!important}
+body .section,body .card,body .block,body .highlight,body .price{
+ border-radius:14px!important;
+}
+body .section,body .card,body .block{
+ background:var(--at-surface)!important;color:var(--at-ink)!important;
+ border:1px solid var(--at-line)!important;
+ box-shadow:0 8px 24px rgba(0,0,0,.16)!important;
+}
+body .section{padding:22px!important;margin:0 0 18px!important}
+body .card{padding:20px!important}
+body input,body select,body textarea,body button{font:inherit}
+body img{max-width:100%;height:auto}
+body footer{background:var(--at-surface)!important;color:var(--at-muted)!important}
+body .topline{
+ background:#050505!important;color:#ffe45c!important;
+ font-family:"Poppins",Arial,sans-serif!important;
+ font-size:14px!important;font-weight:800!important;letter-spacing:.04em!important;
+ line-height:1.2!important;text-align:center!important;
+ padding:9px 12px!important;
+}
+body .site-header{
+ position:sticky!important;top:0!important;z-index:14000!important;
+ width:100%!important;height:72px!important;min-height:72px!important;max-height:72px!important;
+ margin:0!important;padding:0 18px!important;
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ background:#fff!important;border:0!important;border-bottom:1px solid #e6e8ed!important;
+ box-shadow:0 3px 12px rgba(0,0,0,.10)!important;
+}
+body .site-header>.menu{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 42px!important;width:42px!important;height:42px!important;
+ margin:0!important;padding:0!important;
+ background:#fff!important;color:#17213a!important;
+ border:1px solid #d9b979!important;border-radius:9px!important;font-size:24px!important;
+}
+body .site-header>.brand{
+ position:absolute!important;left:50%!important;top:50%!important;
+ transform:translate(-50%,-50%)!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:calc(100% - 120px)!important;max-width:330px!important;height:100%!important;
+ margin:0!important;padding:0!important;
+}
+body .site-header>.brand img{
+ display:block!important;width:auto!important;height:auto!important;
+ max-width:100%!important;max-height:46px!important;object-fit:contain!important;
+}
+body .site-header>nav{z-index:14001!important}
+@media(max-width:980px){
+ body .topline{
+  position:sticky!important;top:0!important;z-index:14002!important;
+  height:40px!important;min-height:40px!important;max-height:40px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  padding:0 8px!important;
+ }
+ body .site-header{
+  position:sticky!important;top:40px!important;z-index:14001!important;
+  height:62px!important;min-height:62px!important;max-height:62px!important;
+  padding:0 12px!important;
+ }
+ body .site-header>.brand{width:calc(100% - 100px)!important;max-width:300px!important}
+ body .site-header>.brand img{max-height:40px!important}
+ body .container,body .wrap,body .content,body .page-content{width:calc(100% - 28px)!important;padding:22px 0!important}
+ body main{width:100%!important;max-width:none!important;padding:22px 0!important}
+ body main> :first-child{margin-top:0!important}
+ body h1,body main h1,body .container h1{font-size:clamp(24px,6vw,32px)!important;margin-bottom:14px!important}
+ body h2,body main h2,body .container h2{font-size:clamp(19px,4.8vw,23px)!important}
+ body p,body li{font-size:15px!important;line-height:1.75!important}
+ body .section{padding:18px!important;margin-bottom:16px!important}
+ body .card{padding:16px!important}
+ body .topline{font-size:13px!important}
+}
+@media(max-width:390px){
+ body .site-header{height:58px!important;min-height:58px!important;max-height:58px!important}
+ body .site-header>.brand img{max-height:36px!important}
+ body .topline{font-size:12px!important}
+ body .container,body .wrap,body .content,body .page-content{width:calc(100% - 24px)!important}
+}
