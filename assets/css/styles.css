@@ -1213,3 +1213,28 @@ html body .site-header nav > a[aria-current="page"] {
   max-width: 100% !important;
   box-sizing: border-box !important;
 }
+
+/* FINAL ACTIVE-LINK FIX: never pin the Home link to the gold selected state.
+   Only the URL-matched .is-current link may receive the gold highlight. */
+@media (max-width: 980px) {
+  html body .site-header nav.open > a.home-nav-link:not(.is-current):not([aria-current="page"]) {
+    background: transparent !important;
+    background-image: none !important;
+    color: #17203a !important;
+    -webkit-text-fill-color: #17203a !important;
+    font-weight: 600 !important;
+    border: 0 !important;
+    border-bottom: 1px solid #e9e6df !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+  html body .site-header nav.open > a.is-current,
+  html body .site-header nav.open > a[aria-current="page"] {
+    background: linear-gradient(110deg,#d6b477,#f0d7a3) !important;
+    background-image: linear-gradient(110deg,#d6b477,#f0d7a3) !important;
+    color: #17130d !important;
+    -webkit-text-fill-color: #17130d !important;
+    border-radius: 7px !important;
+    font-weight: 800 !important;
+  }
+}
